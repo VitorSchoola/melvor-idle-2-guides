@@ -3,6 +3,29 @@
   "guides": [
     {
       "schema_version": 2,
+      "id": "beastcrafting-1-50",
+      "game": "Melvor Idle 2",
+      "skill": "Beastcrafting",
+      "slug": "beastcrafting",
+      "level_start": 1,
+      "level_end": 50,
+      "title": "Beastcrafting from level 1 to 50",
+      "summary": "About 35 h 37 min with gathering and trap crafting. Save Rope while making Bone Casing, then turn both Swamp Snake drops into XP.",
+      "updated_on": "2026-11-29",
+      "status": "reference",
+      "artifact": "beastcrafting/1-50/guide.html",
+      "calculations": "beastcrafting/1-50/calculations.json",
+      "tags": [
+        "gathering included",
+        "hunting",
+        "combat drops",
+        "no starting stock",
+        "trapless alternative"
+      ],
+      "metadata": "beastcrafting/1-50/metadata.json"
+    },
+    {
+      "schema_version": 2,
       "id": "fletching-1-50",
       "game": "Melvor Idle 2",
       "skill": "Fletching",
