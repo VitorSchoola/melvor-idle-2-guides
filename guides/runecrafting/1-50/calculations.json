@@ -21,7 +21,8 @@
     "Base route uses deterministic artisan recipes without bonuses and times all active supply and processing.",
     "Sell the first 15 Air Runes for initial sand. Sell crafted gear to fund further purchases. Shop and action switching time are treated as zero.",
     "Mining time is an expectation. Account for whole Mining breaks and carry excess essence between stages.",
-    "For each stage, compare whole level-gated active recipe chains with no passive or quest supplies and no starting guild ranks. Minimize unit-cost chain time within that bracket, then account for whole rock breaks.",
+    "Reserve Chaos Runes made at levels 25–35 for Fire Battlewands. Count their crafting time and XP only at levels 25–35. Sale GP for each stage is gross, and the route total excludes these reused runes.",
+    "For each stage, compare whole level-gated active recipe chains with no passive or quest supplies and no starting guild ranks. From levels 41–45, compare the Fire Battlewand chain using the reserved Chaos Runes against Body Rune and round Mining to whole breaks. For other stages compare unit-cost chain time before rounding Mining.",
     "Ready Wool and Silk are conditional scenarios. Cloak and shield scenarios start with raw Nightreed ready and include making Nightreed Braid.",
     "The optional pickaxe head route keeps the same craft quantities. Production and XP bonuses from other sources can change the ranking."
   ],
@@ -3727,33 +3728,35 @@
       "xp_gained": 20340,
       "bootstrap_air_runes_sold": 0,
       "raw_materials": {
-        "UnpoweredOrb": 92,
-        "RuneEssence": 2792
+        "UnpoweredOrb": 120,
+        "RuneEssence": 2410
       },
       "produced_final_items": {
-        "FireBattlewand": 92,
-        "BodyRune": 32
+        "FireBattlewand": 120,
+        "BodyRune": 10
       },
       "runecrafting_actions": {
-        "FireRune": 1840,
-        "ChaosRune": 920,
-        "FireBattlewand": 92,
-        "BodyRune": 32
+        "FireRune": 2400,
+        "FireBattlewand": 120,
+        "BodyRune": 10
       },
-      "mining_breaks": 1396,
+      "mining_breaks": 1205,
       "leftover_rune_essence": 1,
-      "sand_buckets": 276,
-      "sand_gp_spent": 1380,
-      "full_sale_gp_including_runic_output": 32296,
+      "sand_buckets": 360,
+      "sand_gp_spent": 1800,
+      "full_sale_gp_including_runic_output": 42030,
       "seconds_by_skill": {
-        "Mining": 4420.829535660001,
-        "Smithing": 690.0,
-        "Crafting": 184.0,
-        "Runecrafting": 6504.0,
+        "Mining": 3815.9739186750007,
+        "Smithing": 900.0,
+        "Crafting": 240.0,
+        "Runecrafting": 6020.0,
         "Woodcutting": 0
       },
-      "total_seconds": 11798.829535660001,
-      "effective_xp_per_hour": 6206.039317602872
+      "total_seconds": 10975.973918675001,
+      "effective_xp_per_hour": 6671.298651267154,
+      "prior_stage_runes_used": {
+        "ChaosRune": 1200
+      }
     },
     {
       "level_start": 45,
@@ -3791,14 +3794,14 @@
     }
   ],
   "totals": {
-    "mining_breaks": 7784,
-    "sand_buckets": 561,
-    "sand_gp_spent": 2805,
-    "full_sale_gp_including_runic_output": 77685,
-    "total_seconds": 59050.74147964,
+    "mining_breaks": 7593,
+    "sand_buckets": 645,
+    "sand_gp_spent": 3225,
+    "full_sale_gp_including_runic_output": 85019,
+    "total_seconds": 58227.885862655006,
     "raw_materials": {
-      "UnpoweredOrb": 187,
-      "RuneEssence": 15567
+      "UnpoweredOrb": 215,
+      "RuneEssence": 15185
     },
     "produced_final_items": {
       "AirWand": 6,
@@ -3810,8 +3813,8 @@
       "FireWand": 34,
       "ChaosRune": 2913,
       "FireRune": 1,
-      "BodyRune": 3159,
-      "FireBattlewand": 92,
+      "BodyRune": 3137,
+      "FireBattlewand": 120,
       "DeathRune": 4977
     },
     "runecrafting_actions": {
@@ -3822,23 +3825,26 @@
       "WaterWand": 11,
       "EarthRune": 534,
       "EarthWand": 44,
-      "FireRune": 2249,
+      "FireRune": 2809,
       "FireWand": 34,
-      "ChaosRune": 3833,
-      "BodyRune": 3159,
-      "FireBattlewand": 92,
+      "ChaosRune": 2913,
+      "BodyRune": 3137,
+      "FireBattlewand": 120,
       "DeathRune": 4977
     },
     "seconds_by_skill": {
-      "Mining": 24650.241479640008,
-      "Smithing": 1402.5,
-      "Crafting": 374.0,
-      "Runecrafting": 32624.0,
+      "Mining": 24045.385862655006,
+      "Smithing": 1612.5,
+      "Crafting": 430.0,
+      "Runecrafting": 32140.0,
       "Woodcutting": 0
     },
     "ending_xp": 101331,
-    "effective_xp_per_hour": 6177.5955874453475,
-    "leftover_rune_essence": 1
+    "effective_xp_per_hour": 6264.895154539046,
+    "leftover_rune_essence": 1,
+    "prior_stage_runes_used": {
+      "ChaosRune": 1200
+    }
   },
   "alternatives": {
     "runes_only": {
@@ -4150,7 +4156,7 @@
         "effective_xp_per_hour": 6056.6783515701,
         "leftover_rune_essence": 0
       },
-      "seconds_over_base": 1178.9056677000044
+      "seconds_over_base": 2001.7612846849952
     },
     "pickaxe_heads_at_runecrafting_20": {
       "requirements": {
@@ -4223,7 +4229,7 @@
         {
           "level_start": 41,
           "level_end": 45,
-          "mining_seconds_saved": 392.5988236912506
+          "mining_seconds_saved": 338.883655120313
         },
         {
           "level_start": 45,
@@ -4231,9 +4237,9 @@
           "mining_seconds_saved": 699.9845789165636
         }
       ],
-      "mining_seconds_saved": 2028.5209994878155,
-      "total_seconds": 57274.20048015218,
-      "net_seconds_saved": 1776.5409994878137
+      "mining_seconds_saved": 1974.805830916878,
+      "total_seconds": 56505.060031738125,
+      "net_seconds_saved": 1722.825830916878
     },
     "wool_break_even": [
       {
