@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T17:21:05.408Z",
+  "title": "Design System: Melvor Idle 2 Route Library",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Citron",
+        "tonalRamp": [
+          "oklch(15% 0.0389 115.1)",
+          "oklch(26% 0.0633 115.1)",
+          "oklch(38% 0.0866 115.1)",
+          "oklch(50% 0.1022 115.1)",
+          "oklch(62% 0.1110 115.1)",
+          "oklch(74% 0.0999 115.1)",
+          "oklch(85% 0.0733 115.1)",
+          "oklch(95% 0.0311 115.1)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0042 116.8)",
+          "oklch(26% 0.0069 116.8)",
+          "oklch(38% 0.0094 116.8)",
+          "oklch(50% 0.0111 116.8)",
+          "oklch(62% 0.0121 116.8)",
+          "oklch(74% 0.0109 116.8)",
+          "oklch(85% 0.0080 116.8)",
+          "oklch(95% 0.0034 116.8)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0028 114.2)",
+          "oklch(26% 0.0045 114.2)",
+          "oklch(38% 0.0062 114.2)",
+          "oklch(50% 0.0073 114.2)",
+          "oklch(62% 0.0080 114.2)",
+          "oklch(74% 0.0072 114.2)",
+          "oklch(85% 0.0053 114.2)",
+          "oklch(95% 0.0022 114.2)"
+        ]
+      },
+      "pine": {
+        "role": "primary",
+        "displayName": "Deep Pine",
+        "tonalRamp": [
+          "oklch(15% 0.0102 195.6)",
+          "oklch(26% 0.0166 195.6)",
+          "oklch(38% 0.0227 195.6)",
+          "oklch(50% 0.0267 195.6)",
+          "oklch(62% 0.0291 195.6)",
+          "oklch(74% 0.0262 195.6)",
+          "oklch(85% 0.0192 195.6)",
+          "oklch(95% 0.0081 195.6)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Forest Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0099 180.6)",
+          "oklch(26% 0.0161 180.6)",
+          "oklch(38% 0.0220 180.6)",
+          "oklch(50% 0.0259 180.6)",
+          "oklch(62% 0.0282 180.6)",
+          "oklch(74% 0.0254 180.6)",
+          "oklch(85% 0.0186 180.6)",
+          "oklch(95% 0.0079 180.6)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0093 167.6)",
+          "oklch(26% 0.0152 167.6)",
+          "oklch(38% 0.0208 167.6)",
+          "oklch(50% 0.0246 167.6)",
+          "oklch(62% 0.0267 167.6)",
+          "oklch(74% 0.0240 167.6)",
+          "oklch(85% 0.0176 167.6)",
+          "oklch(95% 0.0075 167.6)"
+        ]
+      },
+      "link": {
+        "role": "neutral",
+        "displayName": "Forest Link",
+        "tonalRamp": [
+          "oklch(15% 0.0218 162.2)",
+          "oklch(26% 0.0356 162.2)",
+          "oklch(38% 0.0487 162.2)",
+          "oklch(50% 0.0574 162.2)",
+          "oklch(62% 0.0624 162.2)",
+          "oklch(74% 0.0562 162.2)",
+          "oklch(85% 0.0412 162.2)",
+          "oklch(95% 0.0175 162.2)"
+        ]
+      },
+      "link-hover": {
+        "role": "neutral",
+        "displayName": "Deep Forest",
+        "tonalRamp": [
+          "oklch(15% 0.0174 165.5)",
+          "oklch(26% 0.0283 165.5)",
+          "oklch(38% 0.0388 165.5)",
+          "oklch(50% 0.0457 165.5)",
+          "oklch(62% 0.0497 165.5)",
+          "oklch(74% 0.0447 165.5)",
+          "oklch(85% 0.0328 165.5)",
+          "oklch(95% 0.0139 165.5)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Paper Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0070 140.5)",
+          "oklch(26% 0.0114 140.5)",
+          "oklch(38% 0.0156 140.5)",
+          "oklch(50% 0.0184 140.5)",
+          "oklch(62% 0.0200 140.5)",
+          "oklch(74% 0.0180 140.5)",
+          "oklch(85% 0.0132 140.5)",
+          "oklch(95% 0.0056 140.5)"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control Stroke",
+        "tonalRamp": [
+          "oklch(15% 0.0103 155.5)",
+          "oklch(26% 0.0168 155.5)",
+          "oklch(38% 0.0230 155.5)",
+          "oklch(50% 0.0271 155.5)",
+          "oklch(62% 0.0294 155.5)",
+          "oklch(74% 0.0265 155.5)",
+          "oklch(85% 0.0194 155.5)",
+          "oklch(95% 0.0082 155.5)"
+        ]
+      },
+      "cover-text": {
+        "role": "neutral",
+        "displayName": "Warm Ivory",
+        "tonalRamp": [
+          "oklch(15% 0.0060 99.6)",
+          "oklch(26% 0.0098 99.6)",
+          "oklch(38% 0.0135 99.6)",
+          "oklch(50% 0.0159 99.6)",
+          "oklch(62% 0.0173 99.6)",
+          "oklch(74% 0.0155 99.6)",
+          "oklch(85% 0.0114 99.6)",
+          "oklch(95% 0.0048 99.6)"
+        ]
+      },
+      "cover-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ivory",
+        "tonalRamp": [
+          "oklch(15% 0.0057 148.4)",
+          "oklch(26% 0.0092 148.4)",
+          "oklch(38% 0.0126 148.4)",
+          "oklch(50% 0.0149 148.4)",
+          "oklch(62% 0.0162 148.4)",
+          "oklch(74% 0.0146 148.4)",
+          "oklch(85% 0.0107 148.4)",
+          "oklch(95% 0.0045 148.4)"
+        ]
+      },
+      "cover-line": {
+        "role": "neutral",
+        "displayName": "Cover Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0109 170.4)",
+          "oklch(26% 0.0178 170.4)",
+          "oklch(38% 0.0243 170.4)",
+          "oklch(50% 0.0287 170.4)",
+          "oklch(62% 0.0311 170.4)",
+          "oklch(74% 0.0280 170.4)",
+          "oklch(85% 0.0206 170.4)",
+          "oklch(95% 0.0087 170.4)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Forest Focus",
+        "tonalRamp": [
+          "oklch(15% 0.0276 152.0)",
+          "oklch(26% 0.0449 152.0)",
+          "oklch(38% 0.0614 152.0)",
+          "oklch(50% 0.0724 152.0)",
+          "oklch(62% 0.0787 152.0)",
+          "oklch(74% 0.0709 152.0)",
+          "oklch(85% 0.0520 152.0)",
+          "oklch(95% 0.0220 152.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Main title."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Index entry titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, summaries and field values."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, primary actions and level ranges. The same size at regular weight carries metadata."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "two-column-index",
+        "value": "48rem"
+      },
+      {
+        "name": "stacked-cover",
+        "value": "42rem"
+      },
+      {
+        "name": "stacked-index",
+        "value": "34rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Browse Link",
+      "kind": "nav",
+      "refersTo": "browse-link",
+      "description": "Citron wayfinding for a pine surface.",
+      "html": "<div class=\"ds-browse-surface\"><a class=\"ds-browse-link\" href=\"#guides\">Browse guides <svg width=\"16\" height=\"14\" aria-hidden=\"true\" viewBox=\"0 0 16 14\" fill=\"none\" stroke=\"currentColor\"><path d=\"M8 1v12m-4.5-4.5L8 13l4.5-4.5\"/></svg></a></div>",
+      "css": ".ds-browse-surface{background:var(--pine,#142b2b);padding:0 0.75rem}.ds-browse-link{display:inline-flex;align-items:center;gap:0.75rem;min-height:2.75rem;color:var(--accent,#d9e58e);font:650 0.875rem/1.55 system-ui,sans-serif;text-decoration:none;text-underline-offset:0.2em}.ds-browse-link:hover{color:var(--cover-text,#f7f5e8);text-decoration:underline}.ds-browse-link:focus-visible{outline:2px solid var(--accent,#d9e58e);outline-offset:4px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "A labelled native search control with room for a search icon.",
+      "html": "<div class=\"ds-search-field\"><label for=\"ds-search\">Search guides</label><div class=\"ds-search-control\"><svg class=\"ds-search-icon\" width=\"16\" height=\"16\" aria-hidden=\"true\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"6.5\" cy=\"6.5\" r=\"5.25\"/><path d=\"m10.4 10.4 4 4\"/></svg><input id=\"ds-search\" class=\"ds-search\" type=\"search\" placeholder=\"Fletching, feathers, base rates\"></div></div>",
+      "css": ".ds-search-field{display:block;color:var(--ink,#172c28)}.ds-search-field label{display:block;margin-block-end:0.375rem;font:650 0.875rem/1.55 system-ui,sans-serif}.ds-search{box-sizing:border-box;width:100%;min-width:0;min-height:2.875rem;border:1px solid var(--control,#74877a);border-radius:0.25rem;padding:0.625rem 0.75rem 0.625rem 2.5rem;background:var(--field,#f8f9f3);color:inherit;font:1rem/1.55 system-ui,sans-serif}.ds-search:hover{border-color:var(--ink,#172c28)}.ds-search:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}.ds-search-control{position:relative}.ds-search-icon{position:absolute;top:50%;left:0.875rem;transform:translateY(-50%);pointer-events:none;color:var(--muted,#485b53)}.ds-search{caret-color:var(--link,#285641)}.ds-search::placeholder{color:var(--muted,#485b53);opacity:1}"
+    },
+    {
+      "name": "Topic Select",
+      "kind": "input",
+      "refersTo": "topic-select",
+      "description": "A labelled native select for narrowing entries by topic.",
+      "html": "<div class=\"ds-topic-field\"><label for=\"ds-topic\">Topic</label><select id=\"ds-topic\" class=\"ds-topic\"><option>All topics</option><option>Fletching</option><option>Money-making</option></select></div>",
+      "css": ".ds-topic-field{display:block;color:var(--ink,#172c28)}.ds-topic-field label{display:block;margin-block-end:0.375rem;font:650 0.875rem/1.55 system-ui,sans-serif}.ds-topic{box-sizing:border-box;width:100%;min-width:0;min-height:2.875rem;border:1px solid var(--control,#74877a);border-radius:0.25rem;padding:0.625rem 0.75rem;background:var(--field,#f8f9f3);color:inherit;font:1rem/1.55 system-ui,sans-serif}.ds-topic:hover{border-color:var(--ink,#172c28)}.ds-topic:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}.ds-topic{cursor:pointer}"
+    },
+    {
+      "name": "Guide Action",
+      "kind": "button",
+      "refersTo": "guide-action",
+      "description": "A filled link for opening an entry.",
+      "html": "<a class=\"ds-guide-action\" href=\"#guide\" aria-label=\"Open guide: Fletching\">Open guide <svg width=\"16\" height=\"14\" aria-hidden=\"true\" viewBox=\"0 0 16 14\" fill=\"none\" stroke=\"currentColor\"><path d=\"M1 7h13M9.5 2.5 14 7l-4.5 4.5\"/></svg></a>",
+      "css": ".ds-guide-action{display:inline-flex;align-items:center;justify-content:space-between;gap:0.75rem;min-height:2.75rem;padding:0 0.75rem;border-radius:0.25rem;background:var(--pine,#142b2b);color:var(--cover-text,#f7f5e8);font:650 0.875rem/1.55 system-ui,sans-serif;text-decoration:none}.ds-guide-action:hover{background:var(--link-hover,#13382a);color:var(--cover-text,#f7f5e8)}.ds-guide-action:active{background:var(--accent,#d9e58e);color:var(--pine,#142b2b)}.ds-guide-action:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}@media(forced-colors:active){.ds-guide-action{border:1px solid LinkText}}"
+    },
+    {
+      "name": "Clear Filters",
+      "kind": "button",
+      "refersTo": "clear-filters",
+      "description": "Names the reset action while keeping the outline and focus treatment of an interactive control.",
+      "html": "<button class=\"ds-clear-filters\" type=\"button\">Clear filters</button>",
+      "css": ".ds-clear-filters{min-height:2.75rem;padding:0;border:0;background:none;color:var(--link,#285641);font:650 0.875rem/1.55 system-ui,sans-serif;text-decoration:underline;text-underline-offset:0.2em;cursor:pointer}.ds-clear-filters:hover{color:var(--link-hover,#13382a)}.ds-clear-filters:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}"
+    },
+    {
+      "name": "Ruled Guide Entry",
+      "kind": "custom",
+      "refersTo": "guide-entry",
+      "description": "A full-width entry with separate title, summary and action groups.",
+      "html": "<ul class=\"ds-entry-list\" role=\"list\"><li class=\"ds-entry\"><div class=\"ds-entry-heading\"><h3>Fletching</h3><p class=\"ds-entry-range\">Levels 1–50</p></div><div class=\"ds-entry-details\"><p>About 20 h 17 min at base rates, including gathering and processing.</p><p class=\"ds-entry-meta\">Calculated reference · Updated <time datetime=\"2026-11-27\">2026-11-27</time></p></div><div class=\"ds-entry-links\"><a class=\"ds-entry-action\" href=\"#guide\" aria-label=\"Open guide: Fletching\">Open guide <svg width=\"16\" height=\"14\" aria-hidden=\"true\" viewBox=\"0 0 16 14\" fill=\"none\" stroke=\"currentColor\"><path d=\"M1 7h13M9.5 2.5 14 7l-4.5 4.5\"/></svg></a><a class=\"ds-entry-calculations\" href=\"#calculations\" aria-label=\"View calculations for Fletching (JSON)\">View calculations</a></div></li></ul>",
+      "css": ".ds-entry-list{margin:0;padding:0;background:var(--paper,#eff1e8);color:var(--ink,#172c28);font:1rem/1.55 system-ui,sans-serif;border-block-start:1px solid var(--ink,#172c28);list-style:none}.ds-entry{display:grid;grid-template-columns:var(--index-columns,minmax(0,1.1fr) minmax(0,1.55fr) minmax(11rem,0.7fr));align-items:start;gap:0.625rem var(--column-gap,clamp(1rem,3vw,2.5rem));padding-block:1.375rem;border-block-end:1px solid var(--line,#b6c0b4)}.ds-entry h3,.ds-entry p{margin:0}.ds-entry h3{font:500 clamp(1.75rem,2.9vw,2.25rem)/1.02 var(--display,Alegreya,Georgia,serif);letter-spacing:-0.025em;text-wrap:pretty}.ds-entry .ds-entry-range{margin-block-start:0.375rem;color:var(--link,#285641);font:650 0.875rem/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-entry-details{max-width:68ch}.ds-entry .ds-entry-meta{margin-block-start:0.5rem;color:var(--muted,#485b53);font-size:0.875rem}.ds-entry-meta time{font-variant-numeric:tabular-nums}.ds-entry-links{display:flex;flex-direction:column;align-items:start;font-size:0.875rem}.ds-entry-action{display:inline-flex;align-items:center;justify-content:space-between;gap:0.75rem;min-height:2.75rem;padding:0 0.75rem;border-radius:0.25rem;background:var(--pine,#142b2b);color:var(--cover-text,#f7f5e8);font:650 0.875rem/1.55 system-ui,sans-serif;text-decoration:none}.ds-entry-action:hover{background:var(--link-hover,#13382a);color:var(--cover-text,#f7f5e8)}.ds-entry-action:active{background:var(--accent,#d9e58e);color:var(--pine,#142b2b)}.ds-entry-action:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}@media(forced-colors:active){.ds-entry-action{border:1px solid LinkText}}.ds-entry-calculations{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--link,#285641);text-underline-offset:0.2em}.ds-entry-calculations:hover{color:var(--link-hover,#13382a)}.ds-entry-calculations:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}@media(max-width:48rem){.ds-entry{grid-template-columns:minmax(0,1fr) minmax(11rem,0.36fr)}.ds-entry-heading,.ds-entry-details{grid-column:1}.ds-entry-links{grid-column:2;grid-row:1/3}}@media(max-width:34rem){.ds-entry{grid-template-columns:1fr;padding-block:1.125rem}.ds-entry-links{grid-column:auto;grid-row:auto;flex-direction:row;flex-wrap:wrap;gap:0 1rem}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Specimen Index",
+    "overview": "Deep pine and landscape photography suggest the cover of a natural-history reference. Cool paper, fine rules and a steady type hierarchy bring the same care to scanning and comparing entries.\n\nThe [route library](guides/index.html) is the reference surface. Its composition and content priorities belong in the [surface brief](.impeccable/surfaces/guides-index-html.md). Individual guides have separate styles.",
+    "keyCharacteristics": [
+      "Pine cover, cool paper and a focused citron accent.",
+      "Locally hosted Alegreya for headings and system sans for reading and controls.",
+      "Ruled rows and shared column alignment for comparison."
+    ],
+    "rules": [
+      {
+        "name": "The Focus Rule",
+        "body": "Draw a 2px outline with a 4px offset in forest green on paper and citron on pine.",
+        "section": "colors"
+      },
+      {
+        "name": "The Comparison Rule",
+        "body": "Use tabular figures for counts, level ranges and update dates.",
+        "section": "typography"
+      }
+    ],
+    "dos": [],
+    "donts": []
+  }
+}
