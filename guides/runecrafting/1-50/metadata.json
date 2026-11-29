@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "id": "runecrafting-1-50",
+  "game": "Melvor Idle 2",
+  "skill": "Runecrafting",
+  "slug": "runecrafting",
+  "level_start": 1,
+  "level_end": 50,
+  "title": "Runecrafting from level 1 to 50",
+  "summary": "Craft wands and standard runes in about 16 h 24 min at base rates or 15 h 55 min with a self-funded Mining upgrade. Includes a runes-only route.",
+  "updated_on": "2026-11-28",
+  "status": "reference",
+  "artifact": "guide.html",
+  "calculations": "calculations.json",
+  "tags": [
+    "gathering included",
+    "base rates",
+    "rune essence",
+    "wands",
+    "no starting stock"
+  ]
+}
