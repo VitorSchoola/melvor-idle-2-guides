@@ -6136,7 +6136,7 @@
       "same_batches": true
     },
     "late_elk_antlers": {
-      "scope": "Same start, then hunt Wild Elk with Basic Snare and craft Elk Antler Chisel from 44 to 50.",
+      "scope": "Same start, then hunt Wild Elk at Hunting 47 with Basic Snare and craft Elk Antler Chisel from Beastcrafting 44 to 50. Hunting training is outside the timing.",
       "total": {
         "final_crafting_seconds": 33162.0,
         "supply_crafting_seconds": 6236.0,
