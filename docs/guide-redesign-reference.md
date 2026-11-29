@@ -1,6 +1,6 @@
 # Guide redesign reference
 
-The Route Library uses the Specimen Index design. Its visual tokens, type scale and component states are recorded in the design system and its Impeccable sidecar. [Rendered library](../guides/index.html) · [Design system](../DESIGN.md) · [Component examples](../.impeccable/design.json) · [Landing page brief](../.impeccable/surfaces/guides-index-html.md)
+The Route Library uses the Specimen Index design. Its visual tokens, type scale and component states are recorded in the design system and its Impeccable sidecar. Use the guide page design for the implemented reading layout and authoring workflow. [Rendered library](../guides/index.html) · [Design system](../DESIGN.md) · [Component examples](../.impeccable/design.json) · [Landing page brief](../.impeccable/surfaces/guides-index-html.md) · [Guide page design](guide-page-design.md)
 
 ## What shipped on the landing page
 

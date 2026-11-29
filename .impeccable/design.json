@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T17:21:05.408Z",
+  "generatedAt": "2026-11-29T15:12:30.105Z",
   "title": "Design System: Melvor Idle 2 Route Library",
   "extensions": {
     "colorMeta": {
@@ -199,6 +199,20 @@
           "oklch(85% 0.0520 152.0)",
           "oklch(95% 0.0220 152.0)"
         ]
+      },
+      "print-paper": {
+        "role": "neutral",
+        "displayName": "Print Paper",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
       }
     },
     "typographyMeta": {
@@ -221,6 +235,34 @@
       "label": {
         "displayName": "Label",
         "purpose": "Field labels, primary actions and level ranges. The same size at regular weight carries metadata."
+      },
+      "guide-display": {
+        "displayName": "Guide Display",
+        "purpose": "Guide page title."
+      },
+      "guide-headline": {
+        "displayName": "Guide Headline",
+        "purpose": "Article section headings."
+      },
+      "guide-title": {
+        "displayName": "Guide Title",
+        "purpose": "Article subsection headings."
+      },
+      "guide-body": {
+        "displayName": "Guide Body",
+        "purpose": "Long-form guide prose and lists."
+      },
+      "guide-lead": {
+        "displayName": "Guide Lead",
+        "purpose": "Opening route recommendation or character status on pine."
+      },
+      "guide-table-text": {
+        "displayName": "Guide Table Text",
+        "purpose": "Body cells with tabular figures and end-aligned numeric columns."
+      },
+      "guide-formula": {
+        "displayName": "Guide Formula",
+        "purpose": "Displayed equations with wrapping for long expressions."
       }
     },
     "shadows": [],
@@ -237,6 +279,14 @@
       {
         "name": "stacked-index",
         "value": "34rem"
+      },
+      {
+        "name": "stacked-guide-layout",
+        "value": "60rem"
+      },
+      {
+        "name": "compact-guide-layout",
+        "value": "42rem"
       }
     ]
   },
@@ -288,11 +338,43 @@
       "description": "A full-width entry with separate title, summary and action groups.",
       "html": "<ul class=\"ds-entry-list\" role=\"list\"><li class=\"ds-entry\"><div class=\"ds-entry-heading\"><h3>Fletching</h3><p class=\"ds-entry-range\">Levels 1–50</p></div><div class=\"ds-entry-details\"><p>About 20 h 17 min at base rates, including gathering and processing.</p><p class=\"ds-entry-meta\">Calculated reference · Updated <time datetime=\"2026-11-27\">2026-11-27</time></p></div><div class=\"ds-entry-links\"><a class=\"ds-entry-action\" href=\"#guide\" aria-label=\"Open guide: Fletching\">Open guide <svg width=\"16\" height=\"14\" aria-hidden=\"true\" viewBox=\"0 0 16 14\" fill=\"none\" stroke=\"currentColor\"><path d=\"M1 7h13M9.5 2.5 14 7l-4.5 4.5\"/></svg></a><a class=\"ds-entry-calculations\" href=\"#calculations\" aria-label=\"View calculations for Fletching (JSON)\">View calculations</a></div></li></ul>",
       "css": ".ds-entry-list{margin:0;padding:0;background:var(--paper,#eff1e8);color:var(--ink,#172c28);font:1rem/1.55 system-ui,sans-serif;border-block-start:1px solid var(--ink,#172c28);list-style:none}.ds-entry{display:grid;grid-template-columns:var(--index-columns,minmax(0,1.1fr) minmax(0,1.55fr) minmax(11rem,0.7fr));align-items:start;gap:0.625rem var(--column-gap,clamp(1rem,3vw,2.5rem));padding-block:1.375rem;border-block-end:1px solid var(--line,#b6c0b4)}.ds-entry h3,.ds-entry p{margin:0}.ds-entry h3{font:500 clamp(1.75rem,2.9vw,2.25rem)/1.02 var(--display,Alegreya,Georgia,serif);letter-spacing:-0.025em;text-wrap:pretty}.ds-entry .ds-entry-range{margin-block-start:0.375rem;color:var(--link,#285641);font:650 0.875rem/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-entry-details{max-width:68ch}.ds-entry .ds-entry-meta{margin-block-start:0.5rem;color:var(--muted,#485b53);font-size:0.875rem}.ds-entry-meta time{font-variant-numeric:tabular-nums}.ds-entry-links{display:flex;flex-direction:column;align-items:start;font-size:0.875rem}.ds-entry-action{display:inline-flex;align-items:center;justify-content:space-between;gap:0.75rem;min-height:2.75rem;padding:0 0.75rem;border-radius:0.25rem;background:var(--pine,#142b2b);color:var(--cover-text,#f7f5e8);font:650 0.875rem/1.55 system-ui,sans-serif;text-decoration:none}.ds-entry-action:hover{background:var(--link-hover,#13382a);color:var(--cover-text,#f7f5e8)}.ds-entry-action:active{background:var(--accent,#d9e58e);color:var(--pine,#142b2b)}.ds-entry-action:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}@media(forced-colors:active){.ds-entry-action{border:1px solid LinkText}}.ds-entry-calculations{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--link,#285641);text-underline-offset:0.2em}.ds-entry-calculations:hover{color:var(--link-hover,#13382a)}.ds-entry-calculations:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}@media(max-width:48rem){.ds-entry{grid-template-columns:minmax(0,1fr) minmax(11rem,0.36fr)}.ds-entry-heading,.ds-entry-details{grid-column:1}.ds-entry-links{grid-column:2;grid-row:1/3}}@media(max-width:34rem){.ds-entry{grid-template-columns:1fr;padding-block:1.125rem}.ds-entry-links{grid-column:auto;grid-row:auto;flex-direction:row;flex-wrap:wrap;gap:0 1rem}}"
+    },
+    {
+      "name": "Guide Cover",
+      "kind": "custom",
+      "refersTo": "guide-cover",
+      "description": "A compact pine masthead above the recommendation and ruled guide facts.",
+      "html": "<header class=\"ds-guide-cover\"><div class=\"ds-guide-masthead\"><span>Melvor Idle 2</span><a href=\"#library\">Route library</a></div><div class=\"ds-guide-heading\"><div><h1>Fletching from level 1 to 50</h1><p class=\"ds-guide-lead\"><strong>Arrows to 30, Willow Bow to 45, Maple Bow to 50.</strong> If feathers are slow to obtain, use Oak Bow from level 15.</p><p class=\"ds-guide-context\">Base rates, no starting materials or bonuses.</p></div><dl class=\"ds-guide-facts\"><div><dt>Gathering and crafting time</dt><dd>≈ 20 h 17 min</dd></div></dl></div></header>",
+      "css": ".ds-guide-cover{padding-inline:1.25rem;background:var(--pine,#142b2b);color:var(--cover-text,#f7f5e8);border-block-end:3px solid var(--accent,#d9e58e);font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.ds-guide-masthead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 1rem;min-height:3.75rem;border-block-end:1px solid var(--cover-line,#657d74)}.ds-guide-masthead span{font:500 1.5rem/1.15 var(--display,Alegreya,Georgia,serif)}.ds-guide-masthead a{display:inline-flex;align-items:center;gap:0.65rem;min-height:2.75rem;color:var(--accent,#d9e58e);font-size:0.875rem;font-weight:650;text-decoration:none}.ds-guide-masthead a::before{content:\"\";width:0.55em;height:0.55em;border-inline-start:1.5px solid;border-block-end:1.5px solid;rotate:45deg}.ds-guide-masthead a:hover{color:var(--cover-text,#f7f5e8);text-decoration:underline}.ds-guide-masthead a:focus-visible{outline:2px solid var(--accent,#d9e58e);outline-offset:4px}.ds-guide-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,22%);align-items:end;gap:1.25rem clamp(1.5rem,5vw,5rem);padding-block:clamp(1.75rem,4.5vw,3.25rem)}.ds-guide-heading h1{margin:0;font:500 clamp(2.65rem,5.2vw,4.8rem)/0.98 var(--display,Alegreya,Georgia,serif);letter-spacing:-0.04em;text-wrap:balance}.ds-guide-lead{max-inline-size:58ch;margin:0.9rem 0 0;font-size:clamp(1rem,1.6vw,1.125rem)}.ds-guide-context{max-inline-size:68ch;margin:0.45rem 0 0;color:var(--cover-muted,#d6e0d7);font-size:0.875rem}.ds-guide-facts{margin:0;border-block-start:1px solid var(--cover-line,#657d74)}.ds-guide-facts>div{display:grid;grid-template-columns:1.2fr 1fr;align-items:baseline;gap:0.25rem 0.75rem;padding-block:0.45rem;border-block-end:1px solid var(--cover-line,#657d74)}.ds-guide-facts dt{color:var(--cover-muted,#d6e0d7);font-size:0.875rem}.ds-guide-facts dd{margin:0;color:var(--accent,#d9e58e);font-weight:650;text-align:end}@media(max-width:42rem){.ds-guide-heading{grid-template-columns:minmax(0,1fr)}}"
+    },
+    {
+      "name": "Guide Contents",
+      "kind": "nav",
+      "refersTo": "guide-contents",
+      "description": "The primary section and a native disclosure for other links and files on phones.",
+      "html": "<aside class=\"ds-guide-contents\"><p id=\"ds-guide-contents-label\">On this page</p><nav aria-labelledby=\"ds-guide-contents-label\"><a class=\"ds-guide-primary\" href=\"#route\">Recommended route</a><details class=\"ds-guide-jump\" open><summary>More sections and files</summary><div class=\"ds-guide-secondary\"><a href=\"#materials\">Materials</a><a href=\"#comparison\">Comparison</a><a href=\"#adjustments\">Adjustments and bonuses</a><a href=\"#method\">Method</a><a href=\"#sources\">Sources</a></div><div class=\"ds-guide-resources\"><a href=\"#calculations\">Calculations JSON</a><button type=\"button\">Print / save as PDF</button></div></details></nav></aside>",
+      "css": ".ds-guide-contents{width:11.5rem;padding:0.375rem;background:var(--paper,#eff1e8);font:650 0.875rem/1.6 system-ui,sans-serif}.ds-guide-contents p{margin:0 0 0.4rem;color:var(--muted,#485b53)}.ds-guide-contents nav,.ds-guide-secondary,.ds-guide-resources{display:grid}.ds-guide-contents a,.ds-guide-resources button{box-sizing:border-box;display:flex;align-items:center;width:fit-content;min-height:2.5rem;padding-block:0.3rem;color:var(--link,#285641);font:inherit;line-height:1.3;text-underline-offset:0.2em}.ds-guide-contents nav a{text-decoration:none}.ds-guide-contents nav a:hover{text-decoration:underline}.ds-guide-jump>summary{display:none;box-sizing:border-box;min-height:2.75rem;padding-block:0.6rem;color:var(--link,#285641);cursor:pointer}.ds-guide-jump[open]>summary{color:var(--ink,#172c28)}.ds-guide-resources{border-block-start:1px solid var(--line,#b6c0b4);margin-block-start:0.6rem;padding-block-start:0.5rem}.ds-guide-resources button{border:0;padding-inline:0;background:transparent;cursor:pointer;text-decoration:underline}.ds-guide-contents a:hover,.ds-guide-jump>summary:hover,.ds-guide-resources button:hover{color:var(--link-hover,#13382a);text-decoration-thickness:2px}.ds-guide-jump>summary:hover{text-decoration:underline;text-underline-offset:0.2em}.ds-guide-contents :focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}@media(max-width:60rem){.ds-guide-contents{width:auto}.ds-guide-contents nav,.ds-guide-secondary,.ds-guide-resources{display:flex;flex-wrap:wrap;column-gap:1.25rem}.ds-guide-jump{flex:1 1 auto}}@media(max-width:42rem){.ds-guide-contents nav{display:block}.ds-guide-contents p{display:none}.ds-guide-jump>summary{display:list-item}.ds-guide-contents nav .ds-guide-primary{text-decoration:underline}.ds-guide-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 0.75rem}.ds-guide-contents a,.ds-guide-resources button{min-height:2.75rem}}"
+    },
+    {
+      "name": "Guide Comparison Table",
+      "kind": "custom",
+      "refersTo": "guide-table",
+      "description": "A ruled table with units in the headings and a scroll instruction when columns overflow.",
+      "html": "<div class=\"ds-guide-table-preview\"><p class=\"ds-guide-table-hint\">Scroll sideways to see more columns.</p><div class=\"ds-guide-table\" role=\"region\" aria-label=\"Recommended money-making methods\" tabindex=\"0\"><table><thead><tr><th scope=\"col\">Milestone</th><th scope=\"col\">Method</th><th scope=\"col\" class=\"ds-guide-number\">Base GP/h</th><th scope=\"col\">How to use it</th></tr></thead><tbody><tr><th scope=\"row\">Starting from level 1</th><td>Normal Tree</td><td class=\"ds-guide-number\">3,600</td><td>Sell spare logs.</td></tr><tr><th scope=\"row\">First manufacturing</th><td>Copper Platebody</td><td class=\"ds-guide-number\">10,511</td><td>Keep enough Copper Bars for upgrades.</td></tr></tbody></table></div></div>",
+      "css": ".ds-guide-table-preview{container:ds-guide-table-preview/inline-size}.ds-guide-table-hint{display:none;margin:0.75rem 0 0.4rem;color:var(--muted,#485b53);font:0.875rem/1.6 system-ui,sans-serif}.ds-guide-table{position:relative;max-width:100%;overflow-x:auto;scrollbar-color:var(--control,#74877a) var(--paper,#eff1e8)}.ds-guide-table:focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}.ds-guide-table table{width:100%;min-width:42rem;border-collapse:collapse;background:var(--field,#f8f9f3);color:var(--ink,#172c28);font:0.9375rem/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-guide-table th,.ds-guide-table td{padding:0.65rem 0.8rem;border-block-end:1px solid var(--line,#b6c0b4);text-align:start;vertical-align:top}.ds-guide-table th{font-weight:650}.ds-guide-table thead th{background:var(--pine,#142b2b);color:var(--cover-text,#f7f5e8);font-size:0.875rem}.ds-guide-table .ds-guide-number{text-align:end}.ds-guide-table td.ds-guide-number{white-space:nowrap}@container ds-guide-table-preview (width<42rem){.ds-guide-table-hint{display:block}}@media(max-width:42rem){.ds-guide-table th,.ds-guide-table td{padding:0.55rem 0.6rem}.ds-guide-table tr>:first-child{position:sticky;inset-inline-start:0;width:8rem;border-inline-end:1px solid var(--line,#b6c0b4)}.ds-guide-table tbody th{background:var(--field,#f8f9f3)}}"
+    },
+    {
+      "name": "Session Calculator",
+      "kind": "custom",
+      "refersTo": "session-calculator",
+      "description": "Labeled number inputs and a filled action for measuring GP per hour.",
+      "html": "<div class=\"ds-session-calculator\" role=\"group\" aria-label=\"Session calculator\"><label>Elapsed minutes <input name=\"minutes\" type=\"number\" min=\"0.01\" step=\"any\" required></label><label>Direct GP earned <input name=\"direct\" type=\"number\" min=\"0\" step=\"any\" value=\"0\" required></label><label>Loot sale GP <input name=\"loot\" type=\"number\" min=\"0\" step=\"any\" value=\"0\" required></label><label>GP costs <input name=\"cost\" type=\"number\" min=\"0\" step=\"any\" value=\"0\" required></label><label>Compare to GP/h <input name=\"benchmark\" type=\"number\" min=\"0\" step=\"any\" value=\"10000\" required></label><button type=\"button\">Calculate GP/h</button></div>",
+      "css": ".ds-session-calculator{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));align-items:end;gap:0.85rem;padding:1rem;background:var(--field,#f8f9f3);color:var(--ink,#172c28);border-block:1px solid var(--line,#b6c0b4);font:1rem/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-session-calculator label{display:grid;gap:0.375rem;font-size:0.875rem;font-weight:650}.ds-session-calculator input,.ds-session-calculator button{box-sizing:border-box;min-height:2.75rem;border-radius:0.25rem;font:inherit}.ds-session-calculator input{min-width:0;width:100%;padding:0.45rem 0.65rem;background:var(--field,#f8f9f3);color:var(--ink,#172c28);border:1px solid var(--control,#74877a);caret-color:var(--link,#285641)}.ds-session-calculator input:hover{border-color:var(--ink,#172c28)}.ds-session-calculator button{border:1px solid transparent;padding:0.4rem 0.65rem;background:var(--pine,#142b2b);color:var(--cover-text,#f7f5e8);font-weight:650;cursor:pointer}.ds-session-calculator button:hover{background:var(--link-hover,#13382a)}.ds-session-calculator button:active{background:var(--accent,#d9e58e);color:var(--pine,#142b2b)}.ds-session-calculator :focus-visible{outline:2px solid var(--focus,#366845);outline-offset:4px}"
     }
   ],
   "narrative": {
     "northStar": "The Specimen Index",
-    "overview": "Deep pine and landscape photography suggest the cover of a natural-history reference. Cool paper, fine rules and a steady type hierarchy bring the same care to scanning and comparing entries.\n\nThe [route library](guides/index.html) is the reference surface. Its composition and content priorities belong in the [surface brief](.impeccable/surfaces/guides-index-html.md). Individual guides have separate styles.",
+    "overview": "Deep pine and landscape photography suggest the cover of a natural-history reference. Cool paper, fine rules and a steady type hierarchy bring the same care to scanning and comparing entries.\n\nThe route library uses the landscape cover to introduce the collection. Reading pages carry the same palette and type hierarchy into a compact pine masthead, ruled facts and wide comparison tables. [Route library](guides/index.html) · [Library brief](.impeccable/surfaces/guides-index-html.md) · [Reading page brief](.impeccable/surfaces/guide-reading-pages.md)",
     "keyCharacteristics": [
       "Pine cover, cool paper and a focused citron accent.",
       "Locally hosted Alegreya for headings and system sans for reading and controls.",
@@ -306,7 +388,7 @@
       },
       {
         "name": "The Comparison Rule",
-        "body": "Use tabular figures for counts, level ranges and update dates.",
+        "body": "Use tabular figures for counts, level ranges, update dates and numeric table values.",
         "section": "typography"
       }
     ],

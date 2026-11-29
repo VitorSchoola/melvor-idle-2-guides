@@ -6,7 +6,7 @@ The [early money-making guide](guides/money-making/1-40/guide.html) covers Comba
 
 ## Design reference
 
-Use the [guide redesign reference](docs/guide-redesign-reference.md) to carry the landing page's visual language into the guide pages. It records the shipped layout, the public and personalized templates, and the behavior to verify during redesign.
+Follow the [guide page design](docs/guide-page-design.md) when creating or updating a guide. The [landing page redesign reference](docs/guide-redesign-reference.md) records the library's layout and visual language.
 
 ## GitHub Pages
 
