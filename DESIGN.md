@@ -151,62 +151,17 @@ components:
 
 # Design System: Melvor Idle 2 Route Library
 
-## Overview
-
-**Creative North Star: "The Specimen Index"**
-
-Deep pine and landscape photography suggest the cover of a natural-history reference. Cool paper, fine rules and a steady type hierarchy bring the same care to scanning and comparing entries.
-
-The route library uses the landscape cover to introduce the collection. Reading pages carry the same palette and type hierarchy into a compact pine masthead, ruled facts and wide comparison tables. [Route library](guides/index.html) · [Library brief](.impeccable/surfaces/guides-index-html.md) · [Reading page brief](.impeccable/surfaces/guide-reading-pages.md)
-
-**Key Characteristics:**
-
-- Pine cover, cool paper and a focused citron accent.
-- Locally hosted Alegreya for headings and system sans for reading and controls.
-- Ruled rows and shared column alignment for comparison.
-
-## Colors
-
-### Primary
-
-Citron marks wayfinding, text selection, the cover edge and the pressed guide action. Pine supports the cover and the resting guide action.
-
-### Neutral
-
-Paper holds the index and the guide article. The lighter field tone identifies controls, tables and formulas, with a darker control border for field edges. Ink and muted green carry body text and supporting details, with warm and muted ivory serving those roles on pine. Fine rules change tone with their surface. Print uses white paper and the existing ink for the cover and table headings.
-
-**The Focus Rule.** Draw a 2px outline with a 4px offset in forest green on paper and citron on pine.
-
-## Typography
-
-Use the Alegreya hierarchy for the page, section and entry titles. System sans carries descriptions, labels, links and dates. Use the body style for prose, the semibold label style for actions and field labels, and the same label size at regular weight for quiet metadata.
-
-Reading pages use the guide display, headline and title roles for the page heading, sections and subsections. Guide prose uses a 70ch measure with 1.6 line height. Table text is slightly smaller, with semibold headings and end-aligned numeric columns. Set displayed formulas in monospace on field paper and let long expressions wrap.
-
-**The Comparison Rule.** Use tabular figures for counts, level ranges, update dates and numeric table values.
-
-## Layout
-
-Follow a centered measure (maximum 74rem) and fluid side gutters. Align controls and entries to the same columns, keeping the action column easy to find. Shift from three columns to two at 48rem and stack the index at 34rem. The image-and-title section has its own stacking threshold at 42rem.
-
-On reading pages, pair an 11.5rem sticky contents rail with a flexible article. At 60rem move the rail above the article and wrap the links. At 42rem stack the cover facts and keep the primary section link visible above a disclosure for the other links and files. Let tables span the article and keep horizontal scrolling inside the table region. Print uses the full page width, removes interface controls and lets the tables fit the paper.
-
-## Elevation & Depth
-
-The system uses flat surfaces, fine rules and a thin accent edge. The library gets depth from landscape photography. Reading pages use tone and rule weight to separate the masthead, sections and totals.
-
-## Shapes
-
-Square edges frame the photography and index. Use a small radius on fields and filled actions. Thin, straight rules separate entries.
-
-## Components
-
-- **Browse link.** Citron text with a down arrow on pine. Hover changes it to ivory and adds an underline.
-- **Search and topic fields.** Visible labels above matching controls. A search icon marks the text field and the topic field uses the native select. Hover deepens the border to ink.
-- **Guide action and supporting links.** The solid pine guide link turns forest green on hover and citron on press. The calculations link and clear-filters button use underlined text.
-- **Guide entry.** A full-width ruled row groups the title and range, the summary and metadata, and the actions. The three groups retain their reading order when stacked.
-- **Guide cover.** A compact game masthead and citron library link sit on pine. The recommendation and its qualifying context sit beside a ruled list of facts with end-aligned values. On narrow screens the facts follow the recommendation.
-- **Guide contents.** A labeled list links to article sections. A rule separates section links from calculation and print resources. On phones, the primary link is underlined and the native **More sections and files** disclosure starts collapsed when JavaScript runs. Secondary links form two columns when expanded. The links remain visible with JavaScript disabled.
-- **Comparison table.** Pine column headings carry units, and fine rules separate rows on field paper. Use bold text and a stronger rule for totals. Use a labeled, keyboard-focusable scroll region, and show a muted instruction above it when the table overflows. Wide tables keep the first column visible on phones.
-- **Calculation details.** Native disclosures keep supporting tables or assumptions near the comparison. Use a field-paper block for a formula or a rule above and below a supporting note.
-- **Session calculator.** Visible labels sit above native inputs in a wrapping grid on field paper. The action follows the pine, forest green and citron states. Place the result below the fields.
+<!-- impeccable:design-map -->
+Name: Melvor Idle 2 Route Library
+Colors: primary: accent #d9e58e; neutral: paper #eff1e8; primary: pine #142b2b; neutral: field #f8f9f3; neutral: ink #172c28; neutral: muted #485b53; neutral: link #285641; neutral: link-hover #13382a (+7 more in the sidecar)
+Fonts: Alegreya (display, headline, title, guide-display, guide-headline, guide-title); system-ui (body, label, guide-body, guide-lead, guide-table-text); ui-monospace (guide-formula)
+Spacing: label-gap 0.375rem, control-inset 0.75rem, row-padding 1.375rem, page-gutter clamp(1.25rem, 5vw, 4rem)
+Radius: control 0.25rem
+North Star: "The Specimen Index"
+Rules:
+- The Focus Rule. Draw a 2px outline with a 4px offset in forest green on paper and citron on pine.
+- The Comparison Rule. Use tabular figures for counts, level ranges, update dates and numeric table values.
+Map: guides/index.html
+Map: .impeccable/surfaces/guides-index-html.md
+Map: .impeccable/surfaces/guide-reading-pages.md
+Full: .impeccable/design-full.md (read a section when you need its detail)

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T15:51:27.159Z",
+  "generatedAt": "2026-11-29T15:53:27.465Z",
   "title": "Design System: Melvor Idle 2 Route Library",
   "extensions": {
     "colorMeta": {
@@ -374,7 +374,7 @@
   ],
   "narrative": {
     "northStar": "The Specimen Index",
-    "overview": "Deep pine and landscape photography suggest the cover of a natural-history reference. Cool paper, fine rules and a steady type hierarchy bring the same care to scanning and comparing entries.\n\nThe route library uses the landscape cover to introduce the collection. Reading pages carry the same palette and type hierarchy into a compact pine masthead, ruled facts and wide comparison tables. [Route library](guides/index.html) · [Library brief](.impeccable/surfaces/guides-index-html.md) · [Reading page brief](.impeccable/surfaces/guide-reading-pages.md)",
+    "overview": "Deep pine and landscape photography suggest the cover of a natural-history reference. Cool paper, fine rules and a steady type hierarchy bring the same care to scanning and comparing entries.\n\nThe route library uses the landscape cover to introduce the collection. Reading pages carry the same palette and type hierarchy into a compact pine masthead, ruled facts and wide comparison tables. [Route library](../guides/index.html) · [Library brief](surfaces/guides-index-html.md) · [Reading page brief](surfaces/guide-reading-pages.md)",
     "keyCharacteristics": [
       "Pine cover, cool paper and a focused citron accent.",
       "Locally hosted Alegreya for headings and system sans for reading and controls.",
