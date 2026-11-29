@@ -1,0 +1,4397 @@
+{
+  "schema_version": 1,
+  "guide_id": "runecrafting-1-50",
+  "reference_build": {
+    "game": "Melvor Idle 2",
+    "channel": "Steam public Early Access (Windows)",
+    "version": "0.11.7-alpha",
+    "steam_build": 26886380,
+    "installed_package": "MelvorBase.json",
+    "package_sha256": "9f9af1e006bc26c66a3e07dbaf93c72b5ff95e7622435a12f4223855e0ec0e04",
+    "accessed_on": "2026-11-28"
+  },
+  "units": {
+    "time": "seconds",
+    "rate": "Runecrafting XP per hour",
+    "probability": "fraction",
+    "currency": "Gold Pieces"
+  },
+  "assumptions": [
+    "Start at 0 Runecrafting XP with empty stock and zero currency. Auxiliary levels are already available.",
+    "Base route uses deterministic artisan recipes without bonuses and times all active supply and processing.",
+    "Sell the first 15 Air Runes for initial sand. Sell crafted gear to fund further purchases. Shop and action switching time are treated as zero.",
+    "Mining time is an expectation. Account for whole Mining breaks and carry excess essence between stages.",
+    "Reserve Chaos Runes made at levels 25–35 for Fire Battlewands. Count their crafting time and XP only at levels 25–35. Sale GP for each stage is gross, and the route total excludes these reused runes.",
+    "For each stage, compare whole level-gated active recipe chains with no passive or quest supplies and no starting guild ranks. From levels 41–45, compare the Fire Battlewand chain using the reserved Chaos Runes against Body Rune and round Mining to whole breaks. For other stages compare unit-cost chain time before rounding Mining.",
+    "Ready Wool and Silk are conditional scenarios. Cloak and shield scenarios start with raw Nightreed ready and include making Nightreed Braid.",
+    "The optional pickaxe head route keeps the same craft quantities. Production and XP bonuses from other sources can change the ranking."
+  ],
+  "formulas": {
+    "cumulative_xp": "floor(0.25 * sum(floor(i + 300 * (2 ** (1/7)) ** i), i=1..level-1))",
+    "artisan_seconds": "steps * seconds_per_step",
+    "mining_expected_hits": "sum((1-p)**i for i in 0..ceil(0.9999/p)-1)",
+    "effective_xp_per_hour": "3600 * (final Runecrafting XP + intermediate Runecrafting XP) / total chain seconds",
+    "ingredient_threshold": "(chain XP / comparison XP per second - time with timed inputs) / units of untimed input"
+  },
+  "level_xp_thresholds": {
+    "1": 0,
+    "2": 83,
+    "3": 174,
+    "4": 276,
+    "5": 388,
+    "6": 512,
+    "7": 650,
+    "8": 801,
+    "9": 969,
+    "10": 1154,
+    "11": 1358,
+    "12": 1583,
+    "13": 1832,
+    "14": 2107,
+    "15": 2410,
+    "16": 2745,
+    "17": 3115,
+    "18": 3523,
+    "19": 3973,
+    "20": 4470,
+    "21": 5018,
+    "22": 5623,
+    "23": 6291,
+    "24": 7028,
+    "25": 7841,
+    "26": 8739,
+    "27": 9730,
+    "28": 10823,
+    "29": 12030,
+    "30": 13362,
+    "31": 14832,
+    "32": 16455,
+    "33": 18246,
+    "34": 20223,
+    "35": 22405,
+    "36": 24813,
+    "37": 27472,
+    "38": 30407,
+    "39": 33646,
+    "40": 37222,
+    "41": 41170,
+    "42": 45527,
+    "43": 50338,
+    "44": 55648,
+    "45": 61510,
+    "46": 67982,
+    "47": 75126,
+    "48": 83013,
+    "49": 91719,
+    "50": 101331
+  },
+  "recipe_inputs": {
+    "MelvorBase:DustRunePack": {
+      "name": "Dust Rune Pack",
+      "runecrafting_level": null,
+      "category": "MelvorBase:CombinationRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 15,
+      "inputs": {
+        "MelvorBase:PureEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirRune",
+          "quantity": 1,
+          "chance": 0.75
+        },
+        {
+          "id": "MelvorBase:EarthRune",
+          "quantity": 1,
+          "chance": 0.75
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:MasteryGuildRank",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "MasteryGuild"
+            },
+            "Rank": "MelvorBase:SkilledRunecrafter",
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "DustRunePack",
+        "level": 0,
+        "xp": 15,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "PureEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 4.5212,
+        "shop_gp": 0,
+        "scenario": "Mining 80 and guild rank",
+        "effective_xp_per_hour": 11943.731752632044
+      }
+    },
+    "MelvorBase:SteamRunePack": {
+      "name": "Steam Rune Pack",
+      "runecrafting_level": null,
+      "category": "MelvorBase:CombinationRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 15,
+      "inputs": {
+        "MelvorBase:PureEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:WaterRune",
+          "quantity": 1,
+          "chance": 0.75
+        },
+        {
+          "id": "MelvorBase:FireRune",
+          "quantity": 1,
+          "chance": 0.75
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:MasteryGuildRank",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "MasteryGuild"
+            },
+            "Rank": "MelvorBase:SkilledRunecrafter",
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "SteamRunePack",
+        "level": 0,
+        "xp": 15,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "PureEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 4.5212,
+        "shop_gp": 0,
+        "scenario": "Mining 80 and guild rank",
+        "effective_xp_per_hour": 11943.731752632044
+      }
+    },
+    "MelvorBase:MudRunePack": {
+      "name": "Mud Rune Pack",
+      "runecrafting_level": null,
+      "category": "MelvorBase:CombinationRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 15,
+      "inputs": {
+        "MelvorBase:PureEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:WaterRune",
+          "quantity": 1,
+          "chance": 0.75
+        },
+        {
+          "id": "MelvorBase:EarthRune",
+          "quantity": 1,
+          "chance": 0.75
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:MasteryGuildRank",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "MasteryGuild"
+            },
+            "Rank": "MelvorBase:SkilledRunecrafter",
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "MudRunePack",
+        "level": 0,
+        "xp": 15,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "PureEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 4.5212,
+        "shop_gp": 0,
+        "scenario": "Mining 80 and guild rank",
+        "effective_xp_per_hour": 11943.731752632044
+      }
+    },
+    "MelvorBase:SmokeRunePack": {
+      "name": "Smoke Rune Pack",
+      "runecrafting_level": null,
+      "category": "MelvorBase:CombinationRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 15,
+      "inputs": {
+        "MelvorBase:PureEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirRune",
+          "quantity": 1,
+          "chance": 0.75
+        },
+        {
+          "id": "MelvorBase:FireRune",
+          "quantity": 1,
+          "chance": 0.75
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:MasteryGuildRank",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "MasteryGuild"
+            },
+            "Rank": "MelvorBase:SkilledRunecrafter",
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "SmokeRunePack",
+        "level": 0,
+        "xp": 15,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "PureEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 4.5212,
+        "shop_gp": 0,
+        "scenario": "Mining 80 and guild rank",
+        "effective_xp_per_hour": 11943.731752632044
+      }
+    },
+    "MelvorBase:MistRunePack": {
+      "name": "Mist Rune Pack",
+      "runecrafting_level": null,
+      "category": "MelvorBase:CombinationRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 15,
+      "inputs": {
+        "MelvorBase:PureEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirRune",
+          "quantity": 1,
+          "chance": 0.75
+        },
+        {
+          "id": "MelvorBase:WaterRune",
+          "quantity": 1,
+          "chance": 0.75
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:MasteryGuildRank",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "MasteryGuild"
+            },
+            "Rank": "MelvorBase:SkilledRunecrafter",
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "MistRunePack",
+        "level": 0,
+        "xp": 15,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "PureEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 4.5212,
+        "shop_gp": 0,
+        "scenario": "Mining 80 and guild rank",
+        "effective_xp_per_hour": 11943.731752632044
+      }
+    },
+    "MelvorBase:LavaRunePack": {
+      "name": "Lava Rune Pack",
+      "runecrafting_level": null,
+      "category": "MelvorBase:CombinationRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 15,
+      "inputs": {
+        "MelvorBase:PureEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:EarthRune",
+          "quantity": 1,
+          "chance": 0.75
+        },
+        {
+          "id": "MelvorBase:FireRune",
+          "quantity": 1,
+          "chance": 0.75
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:MasteryGuildRank",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "MasteryGuild"
+            },
+            "Rank": "MelvorBase:SkilledRunecrafter",
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "LavaRunePack",
+        "level": 0,
+        "xp": 15,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "PureEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 4.5212,
+        "shop_gp": 0,
+        "scenario": "Mining 80 and guild rank",
+        "effective_xp_per_hour": 11943.731752632044
+      }
+    },
+    "MelvorBase:ElementalRunePack": {
+      "name": "Elemental Rune Pack",
+      "runecrafting_level": null,
+      "category": "MelvorBase:CombinationRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 21,
+      "inputs": {
+        "MelvorBase:PureEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirRune",
+          "quantity": 2,
+          "chance": 0.5
+        },
+        {
+          "id": "MelvorBase:WaterRune",
+          "quantity": 2,
+          "chance": 0.5
+        },
+        {
+          "id": "MelvorBase:EarthRune",
+          "quantity": 2,
+          "chance": 0.5
+        },
+        {
+          "id": "MelvorBase:FireRune",
+          "quantity": 2,
+          "chance": 0.5
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:MasteryGuildRank",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "MasteryGuild"
+            },
+            "Rank": "MelvorBase:VeteranRunecrafter",
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "ElementalRunePack",
+        "level": 0,
+        "xp": 21,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "PureEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 4.5212,
+        "shop_gp": 0,
+        "scenario": "Mining 80 and guild rank",
+        "effective_xp_per_hour": 16721.224453684863
+      }
+    },
+    "MelvorBase:AirRune": {
+      "name": "Air Rune",
+      "runecrafting_level": 1,
+      "category": "MelvorBase:StandardRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 2,
+      "inputs": {
+        "MelvorBase:RuneEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirRune",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 1,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AirRune",
+        "level": 1,
+        "xp": 2,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "RuneEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 3.5833916675000004,
+        "shop_gp": 0,
+        "scenario": "Base Mining",
+        "effective_xp_per_hour": 2009.2696160738615
+      }
+    },
+    "MelvorBase:MindRune": {
+      "name": "Mind Rune",
+      "runecrafting_level": 1,
+      "category": "MelvorBase:StandardRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 2,
+      "inputs": {
+        "MelvorBase:RuneEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:MindRune",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 1,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "MindRune",
+        "level": 1,
+        "xp": 2,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "RuneEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 3.5833916675000004,
+        "shop_gp": 0,
+        "scenario": "Base Mining",
+        "effective_xp_per_hour": 2009.2696160738615
+      }
+    },
+    "MelvorBase:AirWand": {
+      "name": "Air Wand",
+      "runecrafting_level": 1,
+      "category": "MelvorBase:StavesWands",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 17,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:AirRune": 12,
+        "MelvorBase:MindRune": 6
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirWand",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 1,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AirWand",
+        "level": 1,
+        "xp": 53,
+        "intermediate_xp": 36,
+        "craft_seconds": 42.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "RuneEssence": 18
+        },
+        "intermediate_actions": {
+          "AirRune": 12,
+          "MindRune": 6
+        },
+        "fully_sourced_chain_seconds": 80.001050015,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 2384.9686968386723
+      }
+    },
+    "MelvorBase:BasicWizardHat": {
+      "name": "Basic Wizard Hat",
+      "runecrafting_level": 1,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 2,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 7,
+      "inputs": {
+        "MelvorBase:Wool": 1,
+        "MelvorBase:RuneEssence": 4
+      },
+      "products": [
+        {
+          "id": "MelvorBase:BasicWizardHat",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 1,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "BasicWizardHat",
+        "level": 1,
+        "xp": 7,
+        "intermediate_xp": 0,
+        "craft_seconds": 4.0,
+        "raw_materials": {
+          "Wool": 1,
+          "RuneEssence": 4
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 10.333566670000002,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 2438.654610238267
+      }
+    },
+    "MelvorBase:BasicWizardBoots": {
+      "name": "Basic Wizard Boots",
+      "runecrafting_level": 3,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 2,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 7,
+      "inputs": {
+        "MelvorBase:Wool": 1,
+        "MelvorBase:RuneEssence": 4
+      },
+      "products": [
+        {
+          "id": "MelvorBase:BasicWizardBoots",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 3,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "BasicWizardBoots",
+        "level": 3,
+        "xp": 7,
+        "intermediate_xp": 0,
+        "craft_seconds": 4.0,
+        "raw_materials": {
+          "Wool": 1,
+          "RuneEssence": 4
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 10.333566670000002,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 2438.654610238267
+      }
+    },
+    "MelvorBase:WaterRune": {
+      "name": "Water Rune",
+      "runecrafting_level": 5,
+      "category": "MelvorBase:StandardRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 3,
+      "inputs": {
+        "MelvorBase:RuneEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:WaterRune",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 5,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "WaterRune",
+        "level": 5,
+        "xp": 3,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "RuneEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 3.5833916675000004,
+        "shop_gp": 0,
+        "scenario": "Base Mining",
+        "effective_xp_per_hour": 3013.904424110792
+      }
+    },
+    "MelvorBase:WaterWand": {
+      "name": "Water Wand",
+      "runecrafting_level": 5,
+      "category": "MelvorBase:StavesWands",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 21,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:WaterRune": 12,
+        "MelvorBase:MindRune": 6
+      },
+      "products": [
+        {
+          "id": "MelvorBase:WaterWand",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 5,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "WaterWand",
+        "level": 5,
+        "xp": 69,
+        "intermediate_xp": 48,
+        "craft_seconds": 42.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "RuneEssence": 18
+        },
+        "intermediate_actions": {
+          "WaterRune": 12,
+          "MindRune": 6
+        },
+        "fully_sourced_chain_seconds": 80.001050015,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 3104.9592468277056
+      }
+    },
+    "MelvorBase:BasicWizardBottoms": {
+      "name": "Basic Wizard Bottoms",
+      "runecrafting_level": 5,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 12,
+      "inputs": {
+        "MelvorBase:Wool": 1,
+        "MelvorBase:RuneEssence": 6
+      },
+      "products": [
+        {
+          "id": "MelvorBase:BasicWizardBottoms",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 5,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "BasicWizardBottoms",
+        "level": 5,
+        "xp": 12,
+        "intermediate_xp": 0,
+        "craft_seconds": 6.0,
+        "raw_materials": {
+          "Wool": 1,
+          "RuneEssence": 6
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 15.500350005000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 2787.033840272305
+      }
+    },
+    "MelvorBase:BasicWizardRobes": {
+      "name": "Basic Wizard Robes",
+      "runecrafting_level": 7,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 17,
+      "inputs": {
+        "MelvorBase:Wool": 1,
+        "MelvorBase:RuneEssence": 8
+      },
+      "products": [
+        {
+          "id": "MelvorBase:BasicWizardRobes",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 7,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "BasicWizardRobes",
+        "level": 7,
+        "xp": 17,
+        "intermediate_xp": 0,
+        "craft_seconds": 8.0,
+        "raw_materials": {
+          "Wool": 1,
+          "RuneEssence": 8
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 20.667133340000003,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 2961.223455289324
+      }
+    },
+    "MelvorBase:EarthRune": {
+      "name": "Earth Rune",
+      "runecrafting_level": 10,
+      "category": "MelvorBase:StandardRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 3,
+      "inputs": {
+        "MelvorBase:RuneEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:EarthRune",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 10,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "EarthRune",
+        "level": 10,
+        "xp": 3,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "RuneEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 3.5833916675000004,
+        "shop_gp": 0,
+        "scenario": "Base Mining",
+        "effective_xp_per_hour": 3013.904424110792
+      }
+    },
+    "MelvorBase:EarthWand": {
+      "name": "Earth Wand",
+      "runecrafting_level": 10,
+      "category": "MelvorBase:StavesWands",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 27,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:EarthRune": 12,
+        "MelvorBase:MindRune": 6
+      },
+      "products": [
+        {
+          "id": "MelvorBase:EarthWand",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 10,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "EarthWand",
+        "level": 10,
+        "xp": 75,
+        "intermediate_xp": 48,
+        "craft_seconds": 42.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "RuneEssence": 18
+        },
+        "intermediate_actions": {
+          "EarthRune": 12,
+          "MindRune": 6
+        },
+        "fully_sourced_chain_seconds": 80.001050015,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 3374.9557030735928
+      }
+    },
+    "MelvorBase:AdeptWizardHat": {
+      "name": "Adept Wizard Hat",
+      "runecrafting_level": 10,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 17,
+      "inputs": {
+        "MelvorBase:Wool": 2,
+        "MelvorBase:RuneEssence": 6
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AdeptWizardHat",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 10,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AdeptWizardHat",
+        "level": 10,
+        "xp": 17,
+        "intermediate_xp": 0,
+        "craft_seconds": 6.0,
+        "raw_materials": {
+          "Wool": 2,
+          "RuneEssence": 6
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 15.500350005000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 3948.2979403857657
+      }
+    },
+    "MelvorBase:AdeptWizardBoots": {
+      "name": "Adept Wizard Boots",
+      "runecrafting_level": 13,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 17,
+      "inputs": {
+        "MelvorBase:Wool": 2,
+        "MelvorBase:RuneEssence": 6
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AdeptWizardBoots",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 13,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AdeptWizardBoots",
+        "level": 13,
+        "xp": 17,
+        "intermediate_xp": 0,
+        "craft_seconds": 6.0,
+        "raw_materials": {
+          "Wool": 2,
+          "RuneEssence": 6
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 15.500350005000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 3948.2979403857657
+      }
+    },
+    "MelvorBase:AdeptWizardBottoms": {
+      "name": "Adept Wizard Bottoms",
+      "runecrafting_level": 16,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 25,
+      "inputs": {
+        "MelvorBase:Wool": 2,
+        "MelvorBase:RuneEssence": 8
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AdeptWizardBottoms",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 16,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AdeptWizardBottoms",
+        "level": 16,
+        "xp": 25,
+        "intermediate_xp": 0,
+        "craft_seconds": 8.0,
+        "raw_materials": {
+          "Wool": 2,
+          "RuneEssence": 8
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 20.667133340000003,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 4354.7403754254765
+      }
+    },
+    "MelvorBase:AdeptWizardRobes": {
+      "name": "Adept Wizard Robes",
+      "runecrafting_level": 19,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 33,
+      "inputs": {
+        "MelvorBase:Wool": 2,
+        "MelvorBase:RuneEssence": 10
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AdeptWizardRobes",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 19,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AdeptWizardRobes",
+        "level": 19,
+        "xp": 33,
+        "intermediate_xp": 0,
+        "craft_seconds": 10.0,
+        "raw_materials": {
+          "Wool": 2,
+          "RuneEssence": 10
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 25.833916675000005,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 4598.605836449303
+      }
+    },
+    "MelvorBase:FireRune": {
+      "name": "Fire Rune",
+      "runecrafting_level": 20,
+      "category": "MelvorBase:StandardRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 4,
+      "inputs": {
+        "MelvorBase:RuneEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:FireRune",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 20,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "FireRune",
+        "level": 20,
+        "xp": 4,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "RuneEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 3.5833916675000004,
+        "shop_gp": 0,
+        "scenario": "Base Mining",
+        "effective_xp_per_hour": 4018.539232147723
+      }
+    },
+    "MelvorBase:FireWand": {
+      "name": "Fire Wand",
+      "runecrafting_level": 20,
+      "category": "MelvorBase:StavesWands",
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 39,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:FireRune": 12,
+        "MelvorBase:MindRune": 6
+      },
+      "products": [
+        {
+          "id": "MelvorBase:FireWand",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 20,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "FireWand",
+        "level": 20,
+        "xp": 99,
+        "intermediate_xp": 60,
+        "craft_seconds": 42.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "RuneEssence": 18
+        },
+        "intermediate_actions": {
+          "FireRune": 12,
+          "MindRune": 6
+        },
+        "fully_sourced_chain_seconds": 80.001050015,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 4454.941528057143
+      }
+    },
+    "MelvorBase:ChaosRune": {
+      "name": "Chaos Rune",
+      "runecrafting_level": 25,
+      "category": "MelvorBase:StandardRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 5,
+      "inputs": {
+        "MelvorBase:RuneEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:ChaosRune",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 25,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "ChaosRune",
+        "level": 25,
+        "xp": 5,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "RuneEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 3.5833916675000004,
+        "shop_gp": 0,
+        "scenario": "Base Mining",
+        "effective_xp_per_hour": 5023.174040184654
+      }
+    },
+    "MelvorBase:AirStaff": {
+      "name": "Air Staff",
+      "runecrafting_level": 25,
+      "category": "MelvorBase:StavesWands",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 57,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:AirRune": 16,
+        "MelvorBase:MindRune": 8,
+        "MelvorBase:WillowLog": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirStaff",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 25,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AirStaff",
+        "level": 25,
+        "xp": 105,
+        "intermediate_xp": 48,
+        "craft_seconds": 56.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "WillowLog": 1,
+          "RuneEssence": 24
+        },
+        "intermediate_actions": {
+          "AirRune": 16,
+          "MindRune": 8
+        },
+        "fully_sourced_chain_seconds": 108.50140002,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 3483.82601450602
+      }
+    },
+    "MelvorBase:AirWizardHat": {
+      "name": "Air Wizard Hat",
+      "runecrafting_level": 25,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 30,
+      "inputs": {
+        "MelvorBase:Wool": 3,
+        "MelvorBase:AirRune": 16
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirWizardHat",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 25,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AirWizardHat",
+        "level": 25,
+        "xp": 62,
+        "intermediate_xp": 32,
+        "craft_seconds": 40.0,
+        "raw_materials": {
+          "Wool": 3,
+          "RuneEssence": 16
+        },
+        "intermediate_actions": {
+          "AirRune": 16
+        },
+        "fully_sourced_chain_seconds": 65.33426668000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 3416.277725947531
+      }
+    },
+    "MelvorBase:WaterWizardHat": {
+      "name": "Water Wizard Hat",
+      "runecrafting_level": 25,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 30,
+      "inputs": {
+        "MelvorBase:Wool": 3,
+        "MelvorBase:WaterRune": 16
+      },
+      "products": [
+        {
+          "id": "MelvorBase:WaterWizardHat",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 25,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "WaterWizardHat",
+        "level": 25,
+        "xp": 78,
+        "intermediate_xp": 48,
+        "craft_seconds": 40.0,
+        "raw_materials": {
+          "Wool": 3,
+          "RuneEssence": 16
+        },
+        "intermediate_actions": {
+          "WaterRune": 16
+        },
+        "fully_sourced_chain_seconds": 65.33426668000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 4297.897784256572
+      }
+    },
+    "MelvorBase:EarthWizardHat": {
+      "name": "Earth Wizard Hat",
+      "runecrafting_level": 25,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 30,
+      "inputs": {
+        "MelvorBase:Wool": 3,
+        "MelvorBase:EarthRune": 16
+      },
+      "products": [
+        {
+          "id": "MelvorBase:EarthWizardHat",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 25,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "EarthWizardHat",
+        "level": 25,
+        "xp": 78,
+        "intermediate_xp": 48,
+        "craft_seconds": 40.0,
+        "raw_materials": {
+          "Wool": 3,
+          "RuneEssence": 16
+        },
+        "intermediate_actions": {
+          "EarthRune": 16
+        },
+        "fully_sourced_chain_seconds": 65.33426668000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 4297.897784256572
+      }
+    },
+    "MelvorBase:FireWizardHat": {
+      "name": "Fire Wizard Hat",
+      "runecrafting_level": 25,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 30,
+      "inputs": {
+        "MelvorBase:Wool": 3,
+        "MelvorBase:FireRune": 16
+      },
+      "products": [
+        {
+          "id": "MelvorBase:FireWizardHat",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 25,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "FireWizardHat",
+        "level": 25,
+        "xp": 94,
+        "intermediate_xp": 64,
+        "craft_seconds": 40.0,
+        "raw_materials": {
+          "Wool": 3,
+          "RuneEssence": 16
+        },
+        "intermediate_actions": {
+          "FireRune": 16
+        },
+        "fully_sourced_chain_seconds": 65.33426668000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 5179.517842565611
+      }
+    },
+    "MelvorBase:WaterStaff": {
+      "name": "Water Staff",
+      "runecrafting_level": 27,
+      "category": "MelvorBase:StavesWands",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 60,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:WaterRune": 16,
+        "MelvorBase:MindRune": 8,
+        "MelvorBase:WillowLog": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:WaterStaff",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 27,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "WaterStaff",
+        "level": 27,
+        "xp": 124,
+        "intermediate_xp": 64,
+        "craft_seconds": 56.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "WillowLog": 1,
+          "RuneEssence": 24
+        },
+        "intermediate_actions": {
+          "WaterRune": 16,
+          "MindRune": 8
+        },
+        "fully_sourced_chain_seconds": 108.50140002,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 4114.232626654728
+      }
+    },
+    "MelvorBase:AirWizardBoots": {
+      "name": "Air Wizard Boots",
+      "runecrafting_level": 27,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 30,
+      "inputs": {
+        "MelvorBase:Wool": 3,
+        "MelvorBase:AirRune": 16
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirWizardBoots",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 27,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AirWizardBoots",
+        "level": 27,
+        "xp": 62,
+        "intermediate_xp": 32,
+        "craft_seconds": 40.0,
+        "raw_materials": {
+          "Wool": 3,
+          "RuneEssence": 16
+        },
+        "intermediate_actions": {
+          "AirRune": 16
+        },
+        "fully_sourced_chain_seconds": 65.33426668000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 3416.277725947531
+      }
+    },
+    "MelvorBase:WaterWizardBoots": {
+      "name": "Water Wizard Boots",
+      "runecrafting_level": 27,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 30,
+      "inputs": {
+        "MelvorBase:Wool": 3,
+        "MelvorBase:WaterRune": 16
+      },
+      "products": [
+        {
+          "id": "MelvorBase:WaterWizardBoots",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 27,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "WaterWizardBoots",
+        "level": 27,
+        "xp": 78,
+        "intermediate_xp": 48,
+        "craft_seconds": 40.0,
+        "raw_materials": {
+          "Wool": 3,
+          "RuneEssence": 16
+        },
+        "intermediate_actions": {
+          "WaterRune": 16
+        },
+        "fully_sourced_chain_seconds": 65.33426668000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 4297.897784256572
+      }
+    },
+    "MelvorBase:EarthWizardBoots": {
+      "name": "Earth Wizard Boots",
+      "runecrafting_level": 27,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 30,
+      "inputs": {
+        "MelvorBase:Wool": 3,
+        "MelvorBase:EarthRune": 16
+      },
+      "products": [
+        {
+          "id": "MelvorBase:EarthWizardBoots",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 27,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "EarthWizardBoots",
+        "level": 27,
+        "xp": 78,
+        "intermediate_xp": 48,
+        "craft_seconds": 40.0,
+        "raw_materials": {
+          "Wool": 3,
+          "RuneEssence": 16
+        },
+        "intermediate_actions": {
+          "EarthRune": 16
+        },
+        "fully_sourced_chain_seconds": 65.33426668000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 4297.897784256572
+      }
+    },
+    "MelvorBase:FireWizardBoots": {
+      "name": "Fire Wizard Boots",
+      "runecrafting_level": 27,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 30,
+      "inputs": {
+        "MelvorBase:Wool": 3,
+        "MelvorBase:FireRune": 16
+      },
+      "products": [
+        {
+          "id": "MelvorBase:FireWizardBoots",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 27,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "FireWizardBoots",
+        "level": 27,
+        "xp": 94,
+        "intermediate_xp": 64,
+        "craft_seconds": 40.0,
+        "raw_materials": {
+          "Wool": 3,
+          "RuneEssence": 16
+        },
+        "intermediate_actions": {
+          "FireRune": 16
+        },
+        "fully_sourced_chain_seconds": 65.33426668000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 5179.517842565611
+      }
+    },
+    "MelvorBase:EarthStaff": {
+      "name": "Earth Staff",
+      "runecrafting_level": 29,
+      "category": "MelvorBase:StavesWands",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 62,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:EarthRune": 16,
+        "MelvorBase:MindRune": 8,
+        "MelvorBase:WillowLog": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:EarthStaff",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 29,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "EarthStaff",
+        "level": 29,
+        "xp": 126,
+        "intermediate_xp": 64,
+        "craft_seconds": 56.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "WillowLog": 1,
+          "RuneEssence": 24
+        },
+        "intermediate_actions": {
+          "EarthRune": 16,
+          "MindRune": 8
+        },
+        "fully_sourced_chain_seconds": 108.50140002,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 4180.591217407224
+      }
+    },
+    "MelvorBase:AirWizardBottoms": {
+      "name": "Air Wizard Bottoms",
+      "runecrafting_level": 30,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 39,
+      "inputs": {
+        "MelvorBase:Wool": 4,
+        "MelvorBase:AirRune": 20
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirWizardBottoms",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 30,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AirWizardBottoms",
+        "level": 30,
+        "xp": 79,
+        "intermediate_xp": 40,
+        "craft_seconds": 50.0,
+        "raw_materials": {
+          "Wool": 4,
+          "RuneEssence": 20
+        },
+        "intermediate_actions": {
+          "AirRune": 20
+        },
+        "fully_sourced_chain_seconds": 81.66783335000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 3482.3992303207096
+      }
+    },
+    "MelvorBase:WaterWizardBottoms": {
+      "name": "Water Wizard Bottoms",
+      "runecrafting_level": 30,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 39,
+      "inputs": {
+        "MelvorBase:Wool": 4,
+        "MelvorBase:WaterRune": 20
+      },
+      "products": [
+        {
+          "id": "MelvorBase:WaterWizardBottoms",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 30,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "WaterWizardBottoms",
+        "level": 30,
+        "xp": 99,
+        "intermediate_xp": 60,
+        "craft_seconds": 50.0,
+        "raw_materials": {
+          "Wool": 4,
+          "RuneEssence": 20
+        },
+        "intermediate_actions": {
+          "WaterRune": 20
+        },
+        "fully_sourced_chain_seconds": 81.66783335000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 4364.01928862975
+      }
+    },
+    "MelvorBase:EarthWizardBottoms": {
+      "name": "Earth Wizard Bottoms",
+      "runecrafting_level": 30,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 39,
+      "inputs": {
+        "MelvorBase:Wool": 4,
+        "MelvorBase:EarthRune": 20
+      },
+      "products": [
+        {
+          "id": "MelvorBase:EarthWizardBottoms",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 30,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "EarthWizardBottoms",
+        "level": 30,
+        "xp": 99,
+        "intermediate_xp": 60,
+        "craft_seconds": 50.0,
+        "raw_materials": {
+          "Wool": 4,
+          "RuneEssence": 20
+        },
+        "intermediate_actions": {
+          "EarthRune": 20
+        },
+        "fully_sourced_chain_seconds": 81.66783335000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 4364.01928862975
+      }
+    },
+    "MelvorBase:FireWizardBottoms": {
+      "name": "Fire Wizard Bottoms",
+      "runecrafting_level": 30,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 39,
+      "inputs": {
+        "MelvorBase:Wool": 4,
+        "MelvorBase:FireRune": 20
+      },
+      "products": [
+        {
+          "id": "MelvorBase:FireWizardBottoms",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 30,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "FireWizardBottoms",
+        "level": 30,
+        "xp": 119,
+        "intermediate_xp": 80,
+        "craft_seconds": 50.0,
+        "raw_materials": {
+          "Wool": 4,
+          "RuneEssence": 20
+        },
+        "intermediate_actions": {
+          "FireRune": 20
+        },
+        "fully_sourced_chain_seconds": 81.66783335000001,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 5245.63934693879
+      }
+    },
+    "MelvorBase:FireStaff": {
+      "name": "Fire Staff",
+      "runecrafting_level": 31,
+      "category": "MelvorBase:StavesWands",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 64,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:FireRune": 16,
+        "MelvorBase:MindRune": 8,
+        "MelvorBase:WillowLog": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:FireStaff",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 31,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "FireStaff",
+        "level": 31,
+        "xp": 144,
+        "intermediate_xp": 80,
+        "craft_seconds": 56.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "WillowLog": 1,
+          "RuneEssence": 24
+        },
+        "intermediate_actions": {
+          "FireRune": 16,
+          "MindRune": 8
+        },
+        "fully_sourced_chain_seconds": 108.50140002,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 4777.818534179684
+      }
+    },
+    "MelvorBase:AirWizardRobes": {
+      "name": "Air Wizard Robes",
+      "runecrafting_level": 33,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 48,
+      "inputs": {
+        "MelvorBase:Wool": 5,
+        "MelvorBase:AirRune": 24
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirWizardRobes",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 33,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AirWizardRobes",
+        "level": 33,
+        "xp": 96,
+        "intermediate_xp": 48,
+        "craft_seconds": 60.0,
+        "raw_materials": {
+          "Wool": 5,
+          "RuneEssence": 24
+        },
+        "intermediate_actions": {
+          "AirRune": 24
+        },
+        "fully_sourced_chain_seconds": 98.00140002,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 3526.480233236162
+      }
+    },
+    "MelvorBase:WaterWizardRobes": {
+      "name": "Water Wizard Robes",
+      "runecrafting_level": 33,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 48,
+      "inputs": {
+        "MelvorBase:Wool": 5,
+        "MelvorBase:WaterRune": 24
+      },
+      "products": [
+        {
+          "id": "MelvorBase:WaterWizardRobes",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 33,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "WaterWizardRobes",
+        "level": 33,
+        "xp": 120,
+        "intermediate_xp": 72,
+        "craft_seconds": 60.0,
+        "raw_materials": {
+          "Wool": 5,
+          "RuneEssence": 24
+        },
+        "intermediate_actions": {
+          "WaterRune": 24
+        },
+        "fully_sourced_chain_seconds": 98.00140002,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 4408.100291545202
+      }
+    },
+    "MelvorBase:EarthWizardRobes": {
+      "name": "Earth Wizard Robes",
+      "runecrafting_level": 33,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 48,
+      "inputs": {
+        "MelvorBase:Wool": 5,
+        "MelvorBase:EarthRune": 24
+      },
+      "products": [
+        {
+          "id": "MelvorBase:EarthWizardRobes",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 33,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "EarthWizardRobes",
+        "level": 33,
+        "xp": 120,
+        "intermediate_xp": 72,
+        "craft_seconds": 60.0,
+        "raw_materials": {
+          "Wool": 5,
+          "RuneEssence": 24
+        },
+        "intermediate_actions": {
+          "EarthRune": 24
+        },
+        "fully_sourced_chain_seconds": 98.00140002,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 4408.100291545202
+      }
+    },
+    "MelvorBase:FireWizardRobes": {
+      "name": "Fire Wizard Robes",
+      "runecrafting_level": 33,
+      "category": "MelvorBase:BasicMagicGear",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 48,
+      "inputs": {
+        "MelvorBase:Wool": 5,
+        "MelvorBase:FireRune": 24
+      },
+      "products": [
+        {
+          "id": "MelvorBase:FireWizardRobes",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 33,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "FireWizardRobes",
+        "level": 33,
+        "xp": 144,
+        "intermediate_xp": 96,
+        "craft_seconds": 60.0,
+        "raw_materials": {
+          "Wool": 5,
+          "RuneEssence": 24
+        },
+        "intermediate_actions": {
+          "FireRune": 24
+        },
+        "fully_sourced_chain_seconds": 98.00140002,
+        "shop_gp": 0,
+        "scenario": "Wool ready",
+        "effective_xp_per_hour": 5289.720349854242
+      }
+    },
+    "MelvorBase:BodyRune": {
+      "name": "Body Rune",
+      "runecrafting_level": 35,
+      "category": "MelvorBase:StandardRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 6,
+      "inputs": {
+        "MelvorBase:RuneEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:BodyRune",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 35,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "BodyRune",
+        "level": 35,
+        "xp": 6,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "RuneEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 3.5833916675000004,
+        "shop_gp": 0,
+        "scenario": "Base Mining",
+        "effective_xp_per_hour": 6027.808848221584
+      }
+    },
+    "MelvorBase:AirBattlewand": {
+      "name": "Air Battlewand",
+      "runecrafting_level": 35,
+      "category": "MelvorBase:StavesWands",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 69,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:AirRune": 20,
+        "MelvorBase:ChaosRune": 10
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirBattlewand",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 35,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AirBattlewand",
+        "level": 35,
+        "xp": 159,
+        "intermediate_xp": 90,
+        "craft_seconds": 70.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "RuneEssence": 30
+        },
+        "intermediate_actions": {
+          "AirRune": 20,
+          "ChaosRune": 10
+        },
+        "fully_sourced_chain_seconds": 127.001750025,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 4507.024508617593
+      }
+    },
+    "MelvorBase:WaterBattlewand": {
+      "name": "Water Battlewand",
+      "runecrafting_level": 37,
+      "category": "MelvorBase:StavesWands",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 73,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:WaterRune": 20,
+        "MelvorBase:ChaosRune": 10
+      },
+      "products": [
+        {
+          "id": "MelvorBase:WaterBattlewand",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 37,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "WaterBattlewand",
+        "level": 37,
+        "xp": 183,
+        "intermediate_xp": 110,
+        "craft_seconds": 70.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "RuneEssence": 30
+        },
+        "intermediate_actions": {
+          "WaterRune": 20,
+          "ChaosRune": 10
+        },
+        "fully_sourced_chain_seconds": 127.001750025,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 5187.330094824022
+      }
+    },
+    "MelvorBase:EarthBattlewand": {
+      "name": "Earth Battlewand",
+      "runecrafting_level": 39,
+      "category": "MelvorBase:StavesWands",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 78,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:EarthRune": 20,
+        "MelvorBase:ChaosRune": 10
+      },
+      "products": [
+        {
+          "id": "MelvorBase:EarthBattlewand",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 39,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "EarthBattlewand",
+        "level": 39,
+        "xp": 188,
+        "intermediate_xp": 110,
+        "craft_seconds": 70.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "RuneEssence": 30
+        },
+        "intermediate_actions": {
+          "EarthRune": 20,
+          "ChaosRune": 10
+        },
+        "fully_sourced_chain_seconds": 127.001750025,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 5329.060425283695
+      }
+    },
+    "MelvorBase:FireBattlewand": {
+      "name": "Fire Battlewand",
+      "runecrafting_level": 41,
+      "category": "MelvorBase:StavesWands",
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 89,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:FireRune": 20,
+        "MelvorBase:ChaosRune": 10
+      },
+      "products": [
+        {
+          "id": "MelvorBase:FireBattlewand",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 41,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "FireBattlewand",
+        "level": 41,
+        "xp": 219,
+        "intermediate_xp": 130,
+        "craft_seconds": 70.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "RuneEssence": 30
+        },
+        "intermediate_actions": {
+          "FireRune": 20,
+          "ChaosRune": 10
+        },
+        "fully_sourced_chain_seconds": 127.001750025,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 6207.788474133666
+      }
+    },
+    "MelvorBase:DeathRune": {
+      "name": "Death Rune",
+      "runecrafting_level": 45,
+      "category": "MelvorBase:StandardRunes",
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 8,
+      "inputs": {
+        "MelvorBase:RuneEssence": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:DeathRune",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 45,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "DeathRune",
+        "level": 45,
+        "xp": 8,
+        "intermediate_xp": 0,
+        "craft_seconds": 2.0,
+        "raw_materials": {
+          "RuneEssence": 1
+        },
+        "intermediate_actions": {},
+        "fully_sourced_chain_seconds": 3.5833916675000004,
+        "shop_gp": 0,
+        "scenario": "Base Mining",
+        "effective_xp_per_hour": 8037.078464295446
+      }
+    },
+    "MelvorBase:AirBattlestaff": {
+      "name": "Air Battlestaff",
+      "runecrafting_level": 45,
+      "category": "MelvorBase:StavesWands",
+      "steps": 7,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 135,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:AirRune": 28,
+        "MelvorBase:ChaosRune": 14,
+        "MelvorBase:TeakLog": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:AirBattlestaff",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 45,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "AirBattlestaff",
+        "level": 45,
+        "xp": 261,
+        "intermediate_xp": 126,
+        "craft_seconds": 98.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "TeakLog": 1,
+          "RuneEssence": 42
+        },
+        "intermediate_actions": {
+          "AirRune": 28,
+          "ChaosRune": 14
+        },
+        "fully_sourced_chain_seconds": 180.002450035,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 5219.928949952084
+      }
+    },
+    "MelvorBase:DustWizardHat": {
+      "name": "Dust Wizard Hat",
+      "runecrafting_level": 45,
+      "category": "MelvorBase:IntermediateWizardGear",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 100,
+      "inputs": {
+        "MelvorBase:Silk": 2,
+        "MelvorBase:AirRune": 24,
+        "MelvorBase:EarthRune": 24
+      },
+      "products": [
+        {
+          "id": "MelvorBase:DustWizardHat",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 45,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "DustWizardHat",
+        "level": 45,
+        "xp": 220,
+        "intermediate_xp": 120,
+        "craft_seconds": 108.0,
+        "raw_materials": {
+          "Silk": 2,
+          "RuneEssence": 48
+        },
+        "intermediate_actions": {
+          "AirRune": 24,
+          "EarthRune": 24
+        },
+        "fully_sourced_chain_seconds": 184.00280004,
+        "shop_gp": 0,
+        "scenario": "Silk ready",
+        "effective_xp_per_hour": 4304.282325202816
+      }
+    },
+    "MelvorBase:SteamWizardHat": {
+      "name": "Steam Wizard Hat",
+      "runecrafting_level": 45,
+      "category": "MelvorBase:IntermediateWizardGear",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 100,
+      "inputs": {
+        "MelvorBase:Silk": 2,
+        "MelvorBase:WaterRune": 24,
+        "MelvorBase:FireRune": 24
+      },
+      "products": [
+        {
+          "id": "MelvorBase:SteamWizardHat",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 45,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "SteamWizardHat",
+        "level": 45,
+        "xp": 268,
+        "intermediate_xp": 168,
+        "craft_seconds": 108.0,
+        "raw_materials": {
+          "Silk": 2,
+          "RuneEssence": 48
+        },
+        "intermediate_actions": {
+          "WaterRune": 24,
+          "FireRune": 24
+        },
+        "fully_sourced_chain_seconds": 184.00280004,
+        "shop_gp": 0,
+        "scenario": "Silk ready",
+        "effective_xp_per_hour": 5243.39846888343
+      }
+    },
+    "MelvorBase:WaterBattlestaff": {
+      "name": "Water Battlestaff",
+      "runecrafting_level": 47,
+      "category": "MelvorBase:StavesWands",
+      "steps": 7,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 143,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:WaterRune": 28,
+        "MelvorBase:ChaosRune": 14,
+        "MelvorBase:TeakLog": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:WaterBattlestaff",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 47,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "WaterBattlestaff",
+        "level": 47,
+        "xp": 297,
+        "intermediate_xp": 154,
+        "craft_seconds": 98.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "TeakLog": 1,
+          "RuneEssence": 42
+        },
+        "intermediate_actions": {
+          "WaterRune": 28,
+          "ChaosRune": 14
+        },
+        "fully_sourced_chain_seconds": 180.002450035,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 5939.919149945475
+      }
+    },
+    "MelvorBase:DustWizardBoots": {
+      "name": "Dust Wizard Boots",
+      "runecrafting_level": 47,
+      "category": "MelvorBase:IntermediateWizardGear",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 100,
+      "inputs": {
+        "MelvorBase:Silk": 2,
+        "MelvorBase:AirRune": 24,
+        "MelvorBase:EarthRune": 24
+      },
+      "products": [
+        {
+          "id": "MelvorBase:DustWizardBoots",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 47,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "DustWizardBoots",
+        "level": 47,
+        "xp": 220,
+        "intermediate_xp": 120,
+        "craft_seconds": 108.0,
+        "raw_materials": {
+          "Silk": 2,
+          "RuneEssence": 48
+        },
+        "intermediate_actions": {
+          "AirRune": 24,
+          "EarthRune": 24
+        },
+        "fully_sourced_chain_seconds": 184.00280004,
+        "shop_gp": 0,
+        "scenario": "Silk ready",
+        "effective_xp_per_hour": 4304.282325202816
+      }
+    },
+    "MelvorBase:SteamWizardBoots": {
+      "name": "Steam Wizard Boots",
+      "runecrafting_level": 47,
+      "category": "MelvorBase:IntermediateWizardGear",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 100,
+      "inputs": {
+        "MelvorBase:Silk": 2,
+        "MelvorBase:WaterRune": 24,
+        "MelvorBase:FireRune": 24
+      },
+      "products": [
+        {
+          "id": "MelvorBase:SteamWizardBoots",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 47,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "SteamWizardBoots",
+        "level": 47,
+        "xp": 268,
+        "intermediate_xp": 168,
+        "craft_seconds": 108.0,
+        "raw_materials": {
+          "Silk": 2,
+          "RuneEssence": 48
+        },
+        "intermediate_actions": {
+          "WaterRune": 24,
+          "FireRune": 24
+        },
+        "fully_sourced_chain_seconds": 184.00280004,
+        "shop_gp": 0,
+        "scenario": "Silk ready",
+        "effective_xp_per_hour": 5243.39846888343
+      }
+    },
+    "MelvorBase:EarthBattlestaff": {
+      "name": "Earth Battlestaff",
+      "runecrafting_level": 49,
+      "category": "MelvorBase:StavesWands",
+      "steps": 7,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 151,
+      "inputs": {
+        "MelvorBase:UnpoweredOrb": 1,
+        "MelvorBase:EarthRune": 28,
+        "MelvorBase:ChaosRune": 14,
+        "MelvorBase:TeakLog": 1
+      },
+      "products": [
+        {
+          "id": "MelvorBase:EarthBattlestaff",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 49,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "EarthBattlestaff",
+        "level": 49,
+        "xp": 305,
+        "intermediate_xp": 154,
+        "craft_seconds": 98.0,
+        "raw_materials": {
+          "UnpoweredOrb": 1,
+          "TeakLog": 1,
+          "RuneEssence": 42
+        },
+        "intermediate_actions": {
+          "EarthRune": 28,
+          "ChaosRune": 14
+        },
+        "fully_sourced_chain_seconds": 180.002450035,
+        "shop_gp": 15,
+        "scenario": "Sand funded by gear sales",
+        "effective_xp_per_hour": 6099.916972166228
+      }
+    },
+    "MelvorBase:DustWizardBottoms": {
+      "name": "Dust Wizard Bottoms",
+      "runecrafting_level": 49,
+      "category": "MelvorBase:IntermediateWizardGear",
+      "steps": 7,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 119,
+      "inputs": {
+        "MelvorBase:Silk": 3,
+        "MelvorBase:AirRune": 28,
+        "MelvorBase:EarthRune": 28
+      },
+      "products": [
+        {
+          "id": "MelvorBase:DustWizardBottoms",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 49,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "DustWizardBottoms",
+        "level": 49,
+        "xp": 259,
+        "intermediate_xp": 140,
+        "craft_seconds": 126.0,
+        "raw_materials": {
+          "Silk": 3,
+          "RuneEssence": 56
+        },
+        "intermediate_actions": {
+          "AirRune": 28,
+          "EarthRune": 28
+        },
+        "fully_sourced_chain_seconds": 214.66993338000003,
+        "shop_gp": 0,
+        "scenario": "Silk ready",
+        "effective_xp_per_hour": 4343.412164522841
+      }
+    },
+    "MelvorBase:SteamWizardBottoms": {
+      "name": "Steam Wizard Bottoms",
+      "runecrafting_level": 49,
+      "category": "MelvorBase:IntermediateWizardGear",
+      "steps": 7,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 119,
+      "inputs": {
+        "MelvorBase:Silk": 3,
+        "MelvorBase:WaterRune": 28,
+        "MelvorBase:FireRune": 28
+      },
+      "products": [
+        {
+          "id": "MelvorBase:SteamWizardBottoms",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "Level": 49,
+            "IsOr": false
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "SteamWizardBottoms",
+        "level": 49,
+        "xp": 315,
+        "intermediate_xp": 196,
+        "craft_seconds": 126.0,
+        "raw_materials": {
+          "Silk": 3,
+          "RuneEssence": 56
+        },
+        "intermediate_actions": {
+          "WaterRune": 28,
+          "FireRune": 28
+        },
+        "fully_sourced_chain_seconds": 214.66993338000003,
+        "shop_gp": 0,
+        "scenario": "Silk ready",
+        "effective_xp_per_hour": 5282.528308203455
+      }
+    },
+    "MelvorBase:BasicMageshield": {
+      "name": "Basic Mageshield",
+      "runecrafting_level": 45,
+      "category": "MelvorBase:NightreedWizardGear",
+      "steps": 8,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 92,
+      "inputs": {
+        "MelvorBase:Silk": 2,
+        "MelvorBase:NightreedBraid": 5,
+        "MelvorBase:BodyRune": 24
+      },
+      "products": [
+        {
+          "id": "MelvorBase:BasicMageshield",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "IsOr": false,
+            "Level": 45
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "BasicMageshield",
+        "level": 45,
+        "xp": 236,
+        "intermediate_xp": 144,
+        "craft_seconds": 64.0,
+        "raw_materials": {
+          "Silk": 2,
+          "NightreedBraid": 5,
+          "RuneEssence": 24
+        },
+        "intermediate_actions": {
+          "BodyRune": 24
+        },
+        "fully_sourced_chain_seconds": 108.66806668666666,
+        "shop_gp": 0,
+        "scenario": "Silk and raw Nightreed ready",
+        "effective_xp_per_hour": 7818.30417991824
+      }
+    },
+    "MelvorBase:NightreedCloak": {
+      "name": "Nightreed Cloak",
+      "runecrafting_level": 48,
+      "category": "MelvorBase:NightreedWizardGear",
+      "steps": 8,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 173,
+      "inputs": {
+        "MelvorBase:Silk": 4,
+        "MelvorBase:NightreedBraid": 12,
+        "MelvorBase:DeathRune": 30
+      },
+      "products": [
+        {
+          "id": "MelvorBase:NightreedCloak",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "IsOr": false,
+            "Level": 48
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "NightreedCloak",
+        "level": 48,
+        "xp": 413,
+        "intermediate_xp": 240,
+        "craft_seconds": 76.0,
+        "raw_materials": {
+          "Silk": 4,
+          "NightreedBraid": 12,
+          "RuneEssence": 30
+        },
+        "intermediate_actions": {
+          "DeathRune": 30
+        },
+        "fully_sourced_chain_seconds": 139.501750025,
+        "shop_gp": 0,
+        "scenario": "Silk and raw Nightreed ready",
+        "effective_xp_per_hour": 10657.93081257799
+      }
+    },
+    "MelvorBase:NightreedMitts": {
+      "name": "Nightreed Mitts",
+      "runecrafting_level": 45,
+      "category": "MelvorBase:NightreedWizardGear",
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 62,
+      "inputs": {
+        "MelvorBase:Silk": 1,
+        "MelvorBase:NightreedBraid": 3,
+        "MelvorBase:WaterRune": 25,
+        "MelvorBase:DeathRune": 15
+      },
+      "products": [
+        {
+          "id": "MelvorBase:NightreedMitts",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "IsOr": false,
+            "Level": 45
+          }
+        }
+      ],
+      "display_requirements": null,
+      "comparison_chain": {
+        "recipe": "NightreedMitts",
+        "level": 45,
+        "xp": 257,
+        "intermediate_xp": 195,
+        "craft_seconds": 92.0,
+        "raw_materials": {
+          "Silk": 1,
+          "NightreedBraid": 3,
+          "RuneEssence": 40
+        },
+        "intermediate_actions": {
+          "WaterRune": 25,
+          "DeathRune": 15
+        },
+        "fully_sourced_chain_seconds": 159.33566670000002,
+        "shop_gp": 0,
+        "scenario": "Silk and raw Nightreed ready",
+        "effective_xp_per_hour": 5806.609525423976
+      }
+    },
+    "MelvorBase:VolatileFireRune": {
+      "name": "Volatile Fire Rune",
+      "runecrafting_level": 20,
+      "category": "MelvorBase:Quests",
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_completed_craft": 33,
+      "inputs": {
+        "MelvorBase:FireRune": 1,
+        "MelvorBase:Sulfur": 5
+      },
+      "products": [
+        {
+          "id": "MelvorBase:VolatileFireRune",
+          "quantity": 1,
+          "chance": 1
+        }
+      ],
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Runecrafting",
+              "Component": "Experience"
+            },
+            "IsOr": false,
+            "Level": 20
+          }
+        }
+      ],
+      "display_requirements": [
+        {
+          "Type": "MelvorBase:QuestStepActive",
+          "Data": {
+            "IsOr": false,
+            "Component": {
+              "Entity": "MelvorBase:Quests",
+              "Component": "Quests"
+            },
+            "Quest": "MelvorBase:MQ5",
+            "Step": 0,
+            "Task": 1,
+            "GoalIdIncomplete": null
+          }
+        }
+      ],
+      "comparison_chain": {
+        "recipe": "VolatileFireRune",
+        "level": 20,
+        "xp": 37,
+        "intermediate_xp": 4,
+        "craft_seconds": 10.0,
+        "raw_materials": {
+          "Sulfur": 5,
+          "RuneEssence": 1
+        },
+        "intermediate_actions": {
+          "FireRune": 1
+        },
+        "fully_sourced_chain_seconds": 60.43250866,
+        "shop_gp": 0,
+        "scenario": "Rocky Rumble and gloves",
+        "effective_xp_per_hour": 2204.111709963887
+      }
+    }
+  },
+  "material_suppliers": {
+    "RuneEssence": {
+      "level": 8,
+      "hit_seconds": 1.5,
+      "break_chance_per_hit": 0.3333,
+      "guaranteed_by_hit": 3,
+      "expected_hits_per_break": 2.11118889,
+      "units_per_break": 2,
+      "expected_seconds_per_break": 3.1667833350000008
+    },
+    "PureEssence": {
+      "level": 80,
+      "hit_seconds": 1.5,
+      "break_chance_per_hit": 0.2,
+      "guaranteed_by_hit": 5,
+      "expected_hits_per_break": 3.3616000000000006,
+      "units_per_break": 2,
+      "expected_seconds_per_break": 5.042400000000001
+    },
+    "Sulfur": {
+      "level": 18,
+      "hit_seconds": 1.5,
+      "break_chance_per_hit": 0.1,
+      "guaranteed_by_hit": 10,
+      "expected_hits_per_break": 6.5132155990000005,
+      "units_per_break": 1,
+      "expected_seconds_per_break": 9.7698233985,
+      "requires": [
+        "Rocky Rumble active step",
+        "Sulfur Protection Gloves equipped"
+      ]
+    },
+    "BucketofSand": {
+      "shop_price_gp": 5
+    },
+    "MoltenGlass": {
+      "level": 2,
+      "skill": "Smithing",
+      "seconds": 2.5,
+      "inputs": {
+        "BucketofSand": 1
+      },
+      "yield": 1
+    },
+    "UnpoweredOrb": {
+      "level": 5,
+      "skill": "Crafting",
+      "seconds": 2,
+      "inputs": {
+        "MoltenGlass": 3
+      },
+      "yield": 1,
+      "total_active_seconds": 9.5,
+      "sand_gp": 15,
+      "exchange_rank": "Skilled Crafter"
+    },
+    "WillowLog": {
+      "skill": "Woodcutting",
+      "level": 25,
+      "hits": 5,
+      "seconds_per_hit": 1,
+      "yield": 1
+    },
+    "TeakLog": {
+      "skill": "Woodcutting",
+      "level": 35,
+      "hits": 6,
+      "seconds_per_hit": 1,
+      "yield": 1
+    },
+    "Wool": {
+      "source": "Sheep with functioning pasture and care",
+      "level": 1,
+      "normal_adult_base_yield": 4,
+      "base_seconds": 3600
+    },
+    "Silk": {
+      "source": "Silkworm with functioning enclosure and feed",
+      "level": 45,
+      "normal_adult_base_yield": 3,
+      "AmbervineLeaf_per_cycle": 2,
+      "base_seconds": 3600
+    },
+    "Nightreed": {
+      "skill": "Farming",
+      "level": 45,
+      "base_growing_seconds": 16200,
+      "seeds": 3,
+      "base_yield": 200
+    },
+    "NightreedBraid": {
+      "skill": "Crafting",
+      "level": 45,
+      "seconds": 4,
+      "inputs": {
+        "Nightreed": 1
+      },
+      "yield": 3
+    }
+  },
+  "stages": [
+    {
+      "level_start": 1,
+      "level_end": 5,
+      "starting_xp": 0,
+      "minimum_target_xp": 388,
+      "ending_xp": 388,
+      "xp_gained": 388,
+      "bootstrap_air_runes_sold": 15,
+      "raw_materials": {
+        "UnpoweredOrb": 6,
+        "RuneEssence": 143
+      },
+      "produced_final_items": {
+        "AirWand": 6,
+        "AirRune": 35
+      },
+      "runecrafting_actions": {
+        "AirRune": 107,
+        "MindRune": 36,
+        "AirWand": 6
+      },
+      "mining_breaks": 72,
+      "leftover_rune_essence": 1,
+      "sand_buckets": 18,
+      "sand_gp_spent": 90,
+      "full_sale_gp_including_runic_output": 407,
+      "seconds_by_skill": {
+        "Mining": 228.00840012000006,
+        "Smithing": 45.0,
+        "Crafting": 12.0,
+        "Runecrafting": 322.0,
+        "Woodcutting": 0
+      },
+      "total_seconds": 607.00840012,
+      "effective_xp_per_hour": 2301.121367882002
+    },
+    {
+      "level_start": 5,
+      "level_end": 10,
+      "starting_xp": 388,
+      "minimum_target_xp": 1154,
+      "ending_xp": 1154,
+      "xp_gained": 766,
+      "bootstrap_air_runes_sold": 0,
+      "raw_materials": {
+        "UnpoweredOrb": 11,
+        "RuneEssence": 201
+      },
+      "produced_final_items": {
+        "WaterWand": 11,
+        "WaterRune": 1,
+        "AirRune": 2
+      },
+      "runecrafting_actions": {
+        "WaterRune": 133,
+        "MindRune": 66,
+        "WaterWand": 11,
+        "AirRune": 2
+      },
+      "mining_breaks": 100,
+      "leftover_rune_essence": 0,
+      "sand_buckets": 33,
+      "sand_gp_spent": 165,
+      "full_sale_gp_including_runic_output": 1202,
+      "seconds_by_skill": {
+        "Mining": 316.67833350000006,
+        "Smithing": 82.5,
+        "Crafting": 22.0,
+        "Runecrafting": 468.0,
+        "Woodcutting": 0
+      },
+      "total_seconds": 889.1783335,
+      "effective_xp_per_hour": 3101.290141816079
+    },
+    {
+      "level_start": 10,
+      "level_end": 20,
+      "starting_xp": 1154,
+      "minimum_target_xp": 4470,
+      "ending_xp": 4470,
+      "xp_gained": 3316,
+      "bootstrap_air_runes_sold": 0,
+      "raw_materials": {
+        "UnpoweredOrb": 44,
+        "RuneEssence": 798
+      },
+      "produced_final_items": {
+        "EarthWand": 44,
+        "EarthRune": 4,
+        "AirRune": 2
+      },
+      "runecrafting_actions": {
+        "EarthRune": 532,
+        "MindRune": 264,
+        "EarthWand": 44,
+        "AirRune": 2
+      },
+      "mining_breaks": 399,
+      "leftover_rune_essence": 0,
+      "sand_buckets": 132,
+      "sand_gp_spent": 660,
+      "full_sale_gp_including_runic_output": 7530,
+      "seconds_by_skill": {
+        "Mining": 1263.5465506650003,
+        "Smithing": 330.0,
+        "Crafting": 88.0,
+        "Runecrafting": 1860.0,
+        "Woodcutting": 0
+      },
+      "total_seconds": 3541.5465506650003,
+      "effective_xp_per_hour": 3370.7307892814406
+    },
+    {
+      "level_start": 20,
+      "level_end": 25,
+      "starting_xp": 4470,
+      "minimum_target_xp": 7841,
+      "ending_xp": 7841,
+      "xp_gained": 3371,
+      "bootstrap_air_runes_sold": 0,
+      "raw_materials": {
+        "UnpoweredOrb": 34,
+        "RuneEssence": 614
+      },
+      "produced_final_items": {
+        "FireWand": 34,
+        "EarthRune": 1,
+        "AirRune": 1
+      },
+      "runecrafting_actions": {
+        "FireRune": 408,
+        "MindRune": 204,
+        "FireWand": 34,
+        "EarthRune": 1,
+        "AirRune": 1
+      },
+      "mining_breaks": 307,
+      "leftover_rune_essence": 0,
+      "sand_buckets": 102,
+      "sand_gp_spent": 510,
+      "full_sale_gp_including_runic_output": 11086,
+      "seconds_by_skill": {
+        "Mining": 972.2024838450002,
+        "Smithing": 255.0,
+        "Crafting": 68.0,
+        "Runecrafting": 1432.0,
+        "Woodcutting": 0
+      },
+      "total_seconds": 2727.202483845,
+      "effective_xp_per_hour": 4449.834609599792
+    },
+    {
+      "level_start": 25,
+      "level_end": 35,
+      "starting_xp": 7841,
+      "minimum_target_xp": 22405,
+      "ending_xp": 22405,
+      "xp_gained": 14564,
+      "bootstrap_air_runes_sold": 0,
+      "raw_materials": {
+        "RuneEssence": 2913
+      },
+      "produced_final_items": {
+        "ChaosRune": 2912,
+        "FireRune": 1
+      },
+      "runecrafting_actions": {
+        "ChaosRune": 2912,
+        "FireRune": 1
+      },
+      "mining_breaks": 1457,
+      "leftover_rune_essence": 1,
+      "sand_buckets": 0,
+      "sand_gp_spent": 0,
+      "full_sale_gp_including_runic_output": 5826,
+      "seconds_by_skill": {
+        "Mining": 4614.003319095001,
+        "Smithing": 0.0,
+        "Crafting": 0.0,
+        "Runecrafting": 5826.0,
+        "Woodcutting": 0
+      },
+      "total_seconds": 10440.003319095002,
+      "effective_xp_per_hour": 5022.067368896676
+    },
+    {
+      "level_start": 35,
+      "level_end": 41,
+      "starting_xp": 22405,
+      "minimum_target_xp": 41170,
+      "ending_xp": 41170,
+      "xp_gained": 18765,
+      "bootstrap_air_runes_sold": 0,
+      "raw_materials": {
+        "RuneEssence": 3128
+      },
+      "produced_final_items": {
+        "BodyRune": 3127,
+        "EarthRune": 1
+      },
+      "runecrafting_actions": {
+        "BodyRune": 3127,
+        "EarthRune": 1
+      },
+      "mining_breaks": 1564,
+      "leftover_rune_essence": 1,
+      "sand_buckets": 0,
+      "sand_gp_spent": 0,
+      "full_sale_gp_including_runic_output": 9382,
+      "seconds_by_skill": {
+        "Mining": 4952.849135940001,
+        "Smithing": 0.0,
+        "Crafting": 0.0,
+        "Runecrafting": 6256.0,
+        "Woodcutting": 0
+      },
+      "total_seconds": 11208.849135940001,
+      "effective_xp_per_hour": 6026.845323789324
+    },
+    {
+      "level_start": 41,
+      "level_end": 45,
+      "starting_xp": 41170,
+      "minimum_target_xp": 61510,
+      "ending_xp": 61510,
+      "xp_gained": 20340,
+      "bootstrap_air_runes_sold": 0,
+      "raw_materials": {
+        "UnpoweredOrb": 120,
+        "RuneEssence": 2410
+      },
+      "produced_final_items": {
+        "FireBattlewand": 120,
+        "BodyRune": 10
+      },
+      "runecrafting_actions": {
+        "FireRune": 2400,
+        "FireBattlewand": 120,
+        "BodyRune": 10
+      },
+      "mining_breaks": 1205,
+      "leftover_rune_essence": 1,
+      "sand_buckets": 360,
+      "sand_gp_spent": 1800,
+      "full_sale_gp_including_runic_output": 42030,
+      "seconds_by_skill": {
+        "Mining": 3815.9739186750007,
+        "Smithing": 900.0,
+        "Crafting": 240.0,
+        "Runecrafting": 6020.0,
+        "Woodcutting": 0
+      },
+      "total_seconds": 10975.973918675001,
+      "effective_xp_per_hour": 6671.298651267154,
+      "prior_stage_runes_used": {
+        "ChaosRune": 1200
+      }
+    },
+    {
+      "level_start": 45,
+      "level_end": 50,
+      "starting_xp": 61510,
+      "minimum_target_xp": 101331,
+      "ending_xp": 101331,
+      "xp_gained": 39821,
+      "bootstrap_air_runes_sold": 0,
+      "raw_materials": {
+        "RuneEssence": 4978
+      },
+      "produced_final_items": {
+        "DeathRune": 4977,
+        "ChaosRune": 1
+      },
+      "runecrafting_actions": {
+        "DeathRune": 4977,
+        "ChaosRune": 1
+      },
+      "mining_breaks": 2489,
+      "leftover_rune_essence": 1,
+      "sand_buckets": 0,
+      "sand_gp_spent": 0,
+      "full_sale_gp_including_runic_output": 9956,
+      "seconds_by_skill": {
+        "Mining": 7882.123720815001,
+        "Smithing": 0.0,
+        "Crafting": 0.0,
+        "Runecrafting": 9956.0,
+        "Woodcutting": 0
+      },
+      "total_seconds": 17838.123720815,
+      "effective_xp_per_hour": 8036.473019453319
+    }
+  ],
+  "totals": {
+    "mining_breaks": 7593,
+    "sand_buckets": 645,
+    "sand_gp_spent": 3225,
+    "full_sale_gp_including_runic_output": 85019,
+    "total_seconds": 58227.885862655006,
+    "raw_materials": {
+      "UnpoweredOrb": 215,
+      "RuneEssence": 15185
+    },
+    "produced_final_items": {
+      "AirWand": 6,
+      "AirRune": 40,
+      "WaterWand": 11,
+      "WaterRune": 1,
+      "EarthWand": 44,
+      "EarthRune": 6,
+      "FireWand": 34,
+      "ChaosRune": 2913,
+      "FireRune": 1,
+      "BodyRune": 3137,
+      "FireBattlewand": 120,
+      "DeathRune": 4977
+    },
+    "runecrafting_actions": {
+      "AirRune": 112,
+      "MindRune": 570,
+      "AirWand": 6,
+      "WaterRune": 133,
+      "WaterWand": 11,
+      "EarthRune": 534,
+      "EarthWand": 44,
+      "FireRune": 2809,
+      "FireWand": 34,
+      "ChaosRune": 2913,
+      "BodyRune": 3137,
+      "FireBattlewand": 120,
+      "DeathRune": 4977
+    },
+    "seconds_by_skill": {
+      "Mining": 24045.385862655006,
+      "Smithing": 1612.5,
+      "Crafting": 430.0,
+      "Runecrafting": 32140.0,
+      "Woodcutting": 0
+    },
+    "ending_xp": 101331,
+    "effective_xp_per_hour": 6264.895154539046,
+    "leftover_rune_essence": 1,
+    "prior_stage_runes_used": {
+      "ChaosRune": 1200
+    }
+  },
+  "alternatives": {
+    "runes_only": {
+      "stages": [
+        {
+          "level_start": 1,
+          "level_end": 5,
+          "starting_xp": 0,
+          "minimum_target_xp": 388,
+          "ending_xp": 388,
+          "xp_gained": 388,
+          "bootstrap_air_runes_sold": 0,
+          "raw_materials": {
+            "RuneEssence": 194
+          },
+          "produced_final_items": {
+            "AirRune": 194
+          },
+          "runecrafting_actions": {
+            "AirRune": 194
+          },
+          "mining_breaks": 97,
+          "leftover_rune_essence": 0,
+          "sand_buckets": 0,
+          "sand_gp_spent": 0,
+          "full_sale_gp_including_runic_output": 194,
+          "seconds_by_skill": {
+            "Mining": 307.1779834950001,
+            "Smithing": 0.0,
+            "Crafting": 0.0,
+            "Runecrafting": 388.0,
+            "Woodcutting": 0
+          },
+          "total_seconds": 695.177983495,
+          "effective_xp_per_hour": 2009.2696160738615
+        },
+        {
+          "level_start": 5,
+          "level_end": 10,
+          "starting_xp": 388,
+          "minimum_target_xp": 1154,
+          "ending_xp": 1154,
+          "xp_gained": 766,
+          "bootstrap_air_runes_sold": 0,
+          "raw_materials": {
+            "RuneEssence": 256
+          },
+          "produced_final_items": {
+            "WaterRune": 254,
+            "AirRune": 2
+          },
+          "runecrafting_actions": {
+            "WaterRune": 254,
+            "AirRune": 2
+          },
+          "mining_breaks": 128,
+          "leftover_rune_essence": 0,
+          "sand_buckets": 0,
+          "sand_gp_spent": 0,
+          "full_sale_gp_including_runic_output": 256,
+          "seconds_by_skill": {
+            "Mining": 405.3482668800001,
+            "Smithing": 0.0,
+            "Crafting": 0.0,
+            "Runecrafting": 512.0,
+            "Woodcutting": 0
+          },
+          "total_seconds": 917.3482668800001,
+          "effective_xp_per_hour": 3006.055714673004
+        },
+        {
+          "level_start": 10,
+          "level_end": 20,
+          "starting_xp": 1154,
+          "minimum_target_xp": 4470,
+          "ending_xp": 4470,
+          "xp_gained": 3316,
+          "bootstrap_air_runes_sold": 0,
+          "raw_materials": {
+            "RuneEssence": 1106
+          },
+          "produced_final_items": {
+            "EarthRune": 1104,
+            "AirRune": 2
+          },
+          "runecrafting_actions": {
+            "EarthRune": 1104,
+            "AirRune": 2
+          },
+          "mining_breaks": 553,
+          "leftover_rune_essence": 0,
+          "sand_buckets": 0,
+          "sand_gp_spent": 0,
+          "full_sale_gp_including_runic_output": 1106,
+          "seconds_by_skill": {
+            "Mining": 1751.2311842550005,
+            "Smithing": 0.0,
+            "Crafting": 0.0,
+            "Runecrafting": 2212.0,
+            "Woodcutting": 0
+          },
+          "total_seconds": 3963.2311842550007,
+          "effective_xp_per_hour": 3012.087724638754
+        },
+        {
+          "level_start": 20,
+          "level_end": 25,
+          "starting_xp": 4470,
+          "minimum_target_xp": 7841,
+          "ending_xp": 7841,
+          "xp_gained": 3371,
+          "bootstrap_air_runes_sold": 0,
+          "raw_materials": {
+            "RuneEssence": 843
+          },
+          "produced_final_items": {
+            "FireRune": 842,
+            "EarthRune": 1
+          },
+          "runecrafting_actions": {
+            "FireRune": 842,
+            "EarthRune": 1
+          },
+          "mining_breaks": 422,
+          "leftover_rune_essence": 1,
+          "sand_buckets": 0,
+          "sand_gp_spent": 0,
+          "full_sale_gp_including_runic_output": 1685,
+          "seconds_by_skill": {
+            "Mining": 1336.3825673700003,
+            "Smithing": 0.0,
+            "Crafting": 0.0,
+            "Runecrafting": 1686.0,
+            "Woodcutting": 0
+          },
+          "total_seconds": 3022.3825673700003,
+          "effective_xp_per_hour": 4015.242852118515
+        },
+        {
+          "level_start": 25,
+          "level_end": 35,
+          "starting_xp": 7841,
+          "minimum_target_xp": 22405,
+          "ending_xp": 22405,
+          "xp_gained": 14564,
+          "bootstrap_air_runes_sold": 0,
+          "raw_materials": {
+            "RuneEssence": 2913
+          },
+          "produced_final_items": {
+            "ChaosRune": 2912,
+            "FireRune": 1
+          },
+          "runecrafting_actions": {
+            "ChaosRune": 2912,
+            "FireRune": 1
+          },
+          "mining_breaks": 1456,
+          "leftover_rune_essence": 0,
+          "sand_buckets": 0,
+          "sand_gp_spent": 0,
+          "full_sale_gp_including_runic_output": 5826,
+          "seconds_by_skill": {
+            "Mining": 4610.836535760001,
+            "Smithing": 0.0,
+            "Crafting": 0.0,
+            "Runecrafting": 5826.0,
+            "Woodcutting": 0
+          },
+          "total_seconds": 10436.836535760001,
+          "effective_xp_per_hour": 5023.591183052104
+        },
+        {
+          "level_start": 35,
+          "level_end": 41,
+          "starting_xp": 22405,
+          "minimum_target_xp": 41170,
+          "ending_xp": 41170,
+          "xp_gained": 18765,
+          "bootstrap_air_runes_sold": 0,
+          "raw_materials": {
+            "RuneEssence": 3128
+          },
+          "produced_final_items": {
+            "BodyRune": 3127,
+            "EarthRune": 1
+          },
+          "runecrafting_actions": {
+            "BodyRune": 3127,
+            "EarthRune": 1
+          },
+          "mining_breaks": 1564,
+          "leftover_rune_essence": 0,
+          "sand_buckets": 0,
+          "sand_gp_spent": 0,
+          "full_sale_gp_including_runic_output": 9382,
+          "seconds_by_skill": {
+            "Mining": 4952.849135940001,
+            "Smithing": 0.0,
+            "Crafting": 0.0,
+            "Runecrafting": 6256.0,
+            "Woodcutting": 0
+          },
+          "total_seconds": 11208.849135940001,
+          "effective_xp_per_hour": 6026.845323789324
+        },
+        {
+          "level_start": 41,
+          "level_end": 45,
+          "starting_xp": 41170,
+          "minimum_target_xp": 61510,
+          "ending_xp": 61510,
+          "xp_gained": 20340,
+          "bootstrap_air_runes_sold": 0,
+          "raw_materials": {
+            "RuneEssence": 3390
+          },
+          "produced_final_items": {
+            "BodyRune": 3390
+          },
+          "runecrafting_actions": {
+            "BodyRune": 3390
+          },
+          "mining_breaks": 1695,
+          "leftover_rune_essence": 0,
+          "sand_buckets": 0,
+          "sand_gp_spent": 0,
+          "full_sale_gp_including_runic_output": 10170,
+          "seconds_by_skill": {
+            "Mining": 5367.697752825001,
+            "Smithing": 0.0,
+            "Crafting": 0.0,
+            "Runecrafting": 6780.0,
+            "Woodcutting": 0
+          },
+          "total_seconds": 12147.697752825,
+          "effective_xp_per_hour": 6027.808848221584
+        },
+        {
+          "level_start": 45,
+          "level_end": 50,
+          "starting_xp": 61510,
+          "minimum_target_xp": 101331,
+          "ending_xp": 101331,
+          "xp_gained": 39821,
+          "bootstrap_air_runes_sold": 0,
+          "raw_materials": {
+            "RuneEssence": 4978
+          },
+          "produced_final_items": {
+            "DeathRune": 4977,
+            "ChaosRune": 1
+          },
+          "runecrafting_actions": {
+            "DeathRune": 4977,
+            "ChaosRune": 1
+          },
+          "mining_breaks": 2489,
+          "leftover_rune_essence": 0,
+          "sand_buckets": 0,
+          "sand_gp_spent": 0,
+          "full_sale_gp_including_runic_output": 9956,
+          "seconds_by_skill": {
+            "Mining": 7882.123720815001,
+            "Smithing": 0.0,
+            "Crafting": 0.0,
+            "Runecrafting": 9956.0,
+            "Woodcutting": 0
+          },
+          "total_seconds": 17838.123720815,
+          "effective_xp_per_hour": 8036.473019453319
+        }
+      ],
+      "totals": {
+        "mining_breaks": 8404,
+        "sand_buckets": 0,
+        "sand_gp_spent": 0,
+        "full_sale_gp_including_runic_output": 38575,
+        "total_seconds": 60229.64714734,
+        "raw_materials": {
+          "RuneEssence": 16808
+        },
+        "produced_final_items": {
+          "AirRune": 198,
+          "WaterRune": 254,
+          "EarthRune": 1106,
+          "FireRune": 843,
+          "ChaosRune": 2913,
+          "BodyRune": 6517,
+          "DeathRune": 4977
+        },
+        "runecrafting_actions": {
+          "AirRune": 198,
+          "WaterRune": 254,
+          "EarthRune": 1106,
+          "FireRune": 843,
+          "ChaosRune": 2913,
+          "BodyRune": 6517,
+          "DeathRune": 4977
+        },
+        "seconds_by_skill": {
+          "Mining": 26613.647147340005,
+          "Smithing": 0.0,
+          "Crafting": 0.0,
+          "Runecrafting": 33616.0,
+          "Woodcutting": 0
+        },
+        "ending_xp": 101331,
+        "effective_xp_per_hour": 6056.6783515701,
+        "leftover_rune_essence": 0
+      },
+      "seconds_over_base": 2001.7612846849952
+    },
+    "pickaxe_heads_at_runecrafting_20": {
+      "requirements": {
+        "Mining": 10,
+        "Smithing": 10
+      },
+      "purchases": [
+        {
+          "purchase_id": "MelvorBase:CopperPickaxeHead",
+          "cost_gp": 1000,
+          "ore": "CopperOre",
+          "bar": "CopperBar",
+          "quantity": 15,
+          "ore_mining_seconds_per_unit": 3.7995,
+          "smithing_seconds_per_unit": 2.5
+        },
+        {
+          "purchase_id": "MelvorBase:IronPickaxeHead",
+          "cost_gp": 5000,
+          "ore": "IronOre",
+          "bar": "IronBar",
+          "quantity": 25,
+          "ore_mining_seconds_per_unit": 3.7995,
+          "smithing_seconds_per_unit": 2.5
+        }
+      ],
+      "gp_cost": 6000,
+      "gp_from_first_air_runes_and_wands_after_sand_through_level_20": 8195,
+      "prep_seconds": 251.98000000000002,
+      "boosted_essence_mining": {
+        "level": 8,
+        "hit_seconds": 1.5,
+        "break_chance_per_hit": 0.41662499999999997,
+        "guaranteed_by_hit": 3,
+        "expected_hits_per_break": 1.923701390625,
+        "units_per_break": 2,
+        "expected_seconds_per_break": 2.8855520859375003
+      },
+      "stages": [
+        {
+          "level_start": 1,
+          "level_end": 5,
+          "mining_seconds_saved": 0
+        },
+        {
+          "level_start": 5,
+          "level_end": 10,
+          "mining_seconds_saved": 0
+        },
+        {
+          "level_start": 10,
+          "level_end": 20,
+          "mining_seconds_saved": 0
+        },
+        {
+          "level_start": 20,
+          "level_end": 25,
+          "mining_seconds_saved": 86.33799346218763
+        },
+        {
+          "level_start": 25,
+          "level_end": 35,
+          "mining_seconds_saved": 409.7539298840631
+        },
+        {
+          "level_start": 35,
+          "level_end": 41,
+          "mining_seconds_saved": 439.84567353375064
+        },
+        {
+          "level_start": 41,
+          "level_end": 45,
+          "mining_seconds_saved": 338.883655120313
+        },
+        {
+          "level_start": 45,
+          "level_end": 50,
+          "mining_seconds_saved": 699.9845789165636
+        }
+      ],
+      "mining_seconds_saved": 1974.805830916878,
+      "total_seconds": 56505.060031738125,
+      "net_seconds_saved": 1722.825830916878
+    },
+    "wool_break_even": [
+      {
+        "recipe": "BasicWizardHat",
+        "compared_with": "AirWand",
+        "seconds_per_wool": 0.23260974707547
+      },
+      {
+        "recipe": "AdeptWizardHat",
+        "compared_with": "EarthWand",
+        "seconds_per_wool": 1.3166106658666656
+      },
+      {
+        "recipe": "AdeptWizardBottoms",
+        "compared_with": "EarthWand",
+        "seconds_per_wool": 2.9999416658333313
+      },
+      {
+        "recipe": "AdeptWizardRobes",
+        "compared_with": "FireWand",
+        "seconds_per_wool": 0.4165499983333323
+      }
+    ],
+    "nightreed_cloak_at_48": {
+      "silk_and_raw_nightreed_time_budget_per_cloak_seconds": 45.4908448096875,
+      "braid_processing_seconds_included": 16,
+      "raw_nightreed_per_cloak": 4
+    },
+    "runecrafter_npc": {
+      "thieving": 47,
+      "expected_essence_per_success": 0.45,
+      "base_upper_bound_essence_per_hour": 540.0
+    },
+    "mind_golbin": {
+      "table_roll_chance": 0.69,
+      "orb_weight": 3,
+      "table_weight": 21,
+      "orbs_per_base_kill": 0.09857142857142856
+    },
+    "rocky_rumble": {
+      "VolatileFireRune": 25,
+      "Sulfur": 125,
+      "quest_reward_rune_essence": 500,
+      "chain_xp": 925
+    },
+    "guild": {
+      "total_points": 293,
+      "apprentice_points": 15,
+      "journeyman_points": 30,
+      "skilled_points": 59,
+      "veteran_points": 118
+    },
+    "shop_rune_supply": {
+      "BasicRuneSupply": {
+        "slayer_level": 45,
+        "galan_tasks": 15,
+        "slayer_coins": 10000,
+        "BodyRune": 150,
+        "DeathRune": 150
+      },
+      "ElementalRunePackI": {
+        "agility_level": 40,
+        "arena_tokens": 300,
+        "mean_yield_one_random_type": 200
+      },
+      "SecondaryRunePackI": {
+        "agility_level": 40,
+        "arena_tokens": 300,
+        "mean_yield_one_random_type": 350
+      }
+    }
+  },
+  "sources_used": [
+    {
+      "title": "SteamDB public branch",
+      "url": "https://steamdb.info/app/3218350/depots/#branches",
+      "channel": "Steam Early Access",
+      "steam_build": 26886380,
+      "accessed_on": "2026-11-28",
+      "role": "Steam public build"
+    },
+    {
+      "title": "Official v0.11.7-alpha changelog",
+      "url": "https://news.melvoridle.com/game-update-v0-11-7-alpha/",
+      "channel": "Steam Early Access",
+      "steam_build": 26886380,
+      "accessed_on": "2026-11-28",
+      "role": "Potion unlock fix"
+    },
+    {
+      "title": "Official Early Access launch notes",
+      "url": "https://news.melvoridle.com/early-access-patch-notes/",
+      "channel": "Steam Early Access",
+      "steam_build": null,
+      "accessed_on": "2026-11-28",
+      "role": "Wand sale-price and guild task changes at launch"
+    },
+    {
+      "title": "Cumulative XP table",
+      "url": "https://melvor2.com/xp-table/",
+      "channel": "Steam Early Access",
+      "steam_build": 26886380,
+      "accessed_on": "2026-11-28",
+      "role": "XP thresholds cross-checked against the game curve"
+    },
+    {
+      "title": "Runecrafting recipe table",
+      "url": "https://melvor2.com/calculators/runecrafting/",
+      "channel": "Steam Early Access",
+      "steam_build": 26886380,
+      "accessed_on": "2026-11-28",
+      "role": "Recipe requirements, XP and duration"
+    },
+    {
+      "title": "Mining recipe table",
+      "url": "https://melvor2.com/calculators/mining/",
+      "channel": "Steam Early Access",
+      "steam_build": 26724394,
+      "accessed_on": "2026-11-28",
+      "role": "Mining unlocks cross-checked in the installed build"
+    },
+    {
+      "title": "Thieving target table",
+      "url": "https://melvor2.com/calculators/thieving/",
+      "channel": "Steam Early Access",
+      "steam_build": 26724394,
+      "accessed_on": "2026-11-28",
+      "role": "Target lookup cross-checked in the installed build"
+    },
+    {
+      "title": "Ranching guide",
+      "url": "https://melvor2.com/guides/melvor-idle-2-ranching-guide/",
+      "channel": "Steam Early Access",
+      "steam_build": 26886380,
+      "accessed_on": "2026-11-28",
+      "role": "Sheep and Silkworm yields"
+    },
+    {
+      "title": "Nightreed item sources",
+      "url": "https://melvor2.com/items/nightreed/",
+      "channel": "Steam Early Access",
+      "steam_build": 26724394,
+      "accessed_on": "2026-11-28",
+      "role": "Crop and combat sources cross-checked in the installed build"
+    },
+    {
+      "title": "Rocky Rumble walkthrough",
+      "url": "https://melvor2.com/guides/melvor-idle-2-rocky-rumble/",
+      "channel": "Steam Early Access",
+      "steam_build": 26886380,
+      "accessed_on": "2026-11-28",
+      "role": "Quest steps and essence reward"
+    }
+  ]
+}
