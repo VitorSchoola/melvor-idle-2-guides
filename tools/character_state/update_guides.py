@@ -42,7 +42,7 @@ def render(guide, report):
         steps = "".join(f"<li>{count:,} × {escape(actions[key]['name'])}</li>"
                         for key, count in ((step["id"], step["count"]) for step in stage["actions"]))
         stages.append(f'''<tr>
-          <td>{stage['level_start']} → {stage['level_target']}</td>
+          <th class="level-range" scope="row">{stage['level_start']} → {stage['level_target']}</th>
           <td><ol>{steps}</ol></td>
           <td class="num">{number(rate, 0)}</td>
           <td class="num">{duration(stage['seconds'])}</td>
@@ -70,10 +70,14 @@ def render(guide, report):
     modifiers_html = "".join(modifiers) or '<tr><td colspan="4">No supported modifier contributed to the estimate.</td></tr>'
 
     missing = assumptions["missing_auxiliary_levels"]
+    first_step = next((step for stage in report["stages"] for step in stage["actions"]), None)
+    lead = (f'Start with <strong>{escape(actions[first_step["id"]]["name"])}</strong> for the next stage.'
+            if first_step else "You have reached the target level.")
     prerequisite = ""
-    if missing:
+    if first_step and missing:
         requirement = ", ".join(f"{skill} {level}" for skill, level in sorted(missing.items()))
-        prerequisite = f'<p class="note">Reach {escape(requirement)} to follow this plan. The estimate excludes that training.</p>'
+        prerequisite = (f'<p class="guide-context">Reach <strong>{escape(requirement)}</strong> '
+                        'before starting this plan. The estimate excludes that training.</p>')
     feather_assumption = ""
     if "GiantChicken" in actions:
         feather_assumption = (f"<li>Giant Chicken averages {number(assumptions['expected_feathers_per_kill'])} feathers per kill. "
@@ -92,7 +96,7 @@ def render(guide, report):
         stages="".join(stages) or '<tr><td colspan="4">You have reached the target level.</td></tr>',
         bank_items=items(report["bank_used"]) or "<li>No banked materials used.</li>",
         gather_items=items(report["to_gather"]) or "<li>No gathering required.</li>",
-        modifiers=modifiers_html, prerequisite=prerequisite, feather_assumption=feather_assumption,
+        modifiers=modifiers_html, lead=lead, prerequisite=prerequisite, feather_assumption=feather_assumption,
         guide_path=escape(guide["artifact"], quote=True), guide_id=escape(guide["id"], quote=True),
         audit_data=b64encode(audit.encode("utf-8")).decode("ascii"),
     )
@@ -116,7 +120,8 @@ def refresh(save, exe, chicken_seconds):
                                                       "sources_used")}
             report.update(compare(data, snapshot, decoded))
             audit = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
-            html = render_money(report, "../../../guides/" + guide["artifact"], guide["id"] + ".json")
+            html = render_money(report, "../../../guides/" + guide["artifact"], guide["id"] + ".json",
+                                b64encode(audit.encode("utf-8")).decode("ascii"))
         else:
             report = calculate_guide(guide, reference, snapshot, decoded, data, decoder.XP_TABLE, chicken_seconds)
             html = render(guide, report)

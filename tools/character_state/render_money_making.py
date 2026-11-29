@@ -54,14 +54,21 @@ def levels_text(levels):
     return ", ".join(f"{skill} {level}" for skill, level in sorted(levels.items()))
 
 
-def table(headers, rows):
-    headings = "".join(f'<th scope="col">{escape(header)}</th>' for header in headers)
+def table(label, headers, rows, *, numeric):
+    def numeric_class(index):
+        return ' class="num"' if index in numeric else ""
+
+    headings = "".join(f'<th scope="col"{numeric_class(i)}>{escape(header)}</th>'
+                       for i, header in enumerate(headers))
     body = []
     for row in rows:
-        cells = "".join(f'<td class="num">{cell}</td>' if isinstance(cell, (float, int))
-                        else f"<td>{escape(cell)}</td>" for cell in row)
+        cells = f'<th scope="row">{escape(str(row[0]))}</th>'
+        cells += "".join(f'<td{numeric_class(i)}>{escape(str(cell))}</td>'
+                         for i, cell in enumerate(row[1:], start=1))
         body.append(f"<tr>{cells}</tr>")
-    return f'<div class="table"><table><thead><tr>{headings}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+    width = " table-wrap--wide" if len(headers) >= 5 else ""
+    return (f'<div class="table-wrap{width}" role="region" aria-label="{escape(label)}" tabindex="0">'
+            f'<table><thead><tr>{headings}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
 
 
 def detail(title, content, expanded=False):
@@ -117,7 +124,9 @@ def method_tables(methods, personal=False):
             fields.extend(num(row[key], 0 if key == "gp_per_hour" else 2)
                           for key in ("seconds", "gp_per_cycle", "gp_per_hour"))
             cells.append(fields)
-        result.append(detail(group, table(headers, cells), expanded=group == "Crafting and processing" and personal))
+        numeric = range(len(headers) - (4 if group == "Thieving" else 3), len(headers))
+        result.append(detail(group, table(f"{group} rates", headers, cells, numeric=numeric),
+                             expanded=group == "Crafting and processing" and personal))
     return "".join(result)
 
 
@@ -131,7 +140,9 @@ def combat_section(report, benchmark):
       <h2>Combat through level {report["scope"]["combat"]}</h2>
       <p>Start with Golbin Forest to check your damage and food use. Test Giant Chicken in Corrupted Farmlands next, then compare stronger targets as your gear improves. Try Mangrove Strider only when a supervised run shows the setup can sustain it. Check enemy attacks, loadout, healing and loot collection before leaving a fight unattended.</p>
       <p>The last column gives the longest average kill cycle that can match {num(benchmark)} GP/h before supply costs. Include the respawn and all downtime. Start with direct GP if you are keeping the loot. Use the measured session below for net GP/h with your equipment.</p>
-      {table(("Enemy", "Area", "Enemy level", "Direct GP/kill", "Loot GP/kill", "Total GP/kill", "Break-even s/kill"), rows)}
+      {table("Combat rates and break-even times",
+             ("Enemy", "Area", "Enemy level", "Direct GP/kill", "Loot GP/kill", "Total GP/kill", "Break-even s/kill"),
+             rows, numeric=range(2, 7))}
     </section>'''
 
 
@@ -153,11 +164,15 @@ def sources(report):
     </section>'''
 
 
-def page(title, eyebrow, intro, links, content, benchmark, footer):
-    nav = "".join(f'<a href="#{anchor}">{escape(label)}</a>' for anchor, label in links)
+def page(title, intro, facts, links, resources, content, benchmark, *, library_root, sources_html=""):
+    (first_anchor, first_label), *other_links = links
+    primary = f'<a class="guide-primary" href="#{first_anchor}">{escape(first_label)}</a>'
+    nav = "".join(f'<a href="#{anchor}">{escape(label)}</a>' for anchor, label in other_links)
+    facts_html = "".join(f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>' for label, value in facts)
     template = Template((HERE / "money-making.html").read_text(encoding="utf-8"))
-    return template.substitute(title=escape(title), eyebrow=escape(eyebrow), intro=intro, navigation=nav,
-                               content=content, benchmark=benchmark, footer=footer)
+    return template.substitute(title=escape(title), intro=intro, facts=facts_html, primary_link=primary, navigation=nav,
+                               resources=resources, content=content, benchmark=benchmark,
+                               library_root=library_root, sources=sources_html)
 
 
 def render_public(report):
@@ -171,8 +186,8 @@ def render_public(report):
         ("Steel alternative", "SteelPlatebody", "Use Coal and Iron Ore. Try the Steel Dagger when Smithing reaches 25."),
         ("Simple later option", "TeakTree", "Sell spare Teak Logs. Try Rapid Runs when you also want fish."),
     ]
-    rows = [(stage, methods[key]["name"], levels_text(methods[key]["requirements"]),
-             num(methods[key]["gp_per_hour"]), advice) for stage, key, advice in route]
+    rows = [(methods[key]["name"], num(methods[key]["gp_per_hour"]), stage,
+             levels_text(methods[key]["requirements"]), advice) for stage, key, advice in route]
     fishing = []
     best_rate = 0
     for row in sorted(group_methods(report["methods"])["Fishing"], key=lambda option: option["requirements"]["Fishing"]):
@@ -189,12 +204,13 @@ def render_public(report):
         "MQ2": "Hand in 3 Copper Swords, catch 15 Raw Sardine and defeat 5 Golbin Ambushers. Save the 100 Copper Bars for tools or craft with the surplus.",
         "MQ3": "Clear Wood and Stone Debris, hand in 50 Mackerel Bait, catch 15 Raw Trout and defeat the Enraged Boar.",
     }
-    quests = table(("Main quest", "One-time GP", "Preparation"),
-                   ((row["name"], num(row["gp"]), quest_goals[row["id"]]) for row in report["quests"]))
+    quests = table("Main quest rewards and preparation", ("Main quest", "One-time GP", "Preparation"),
+                   ((row["name"], num(row["gp"]), quest_goals[row["id"]]) for row in report["quests"]), numeric=(1,))
     content = rf'''<section id="route">
       <h2>What to do next</h2>
-      <p>Start with surplus logs or fish and collect quest rewards when their goals overlap your training. Iron Platelegs are an early option once Mining 10 and Smithing 18 are ready. Silver Topaz Amulets give the highest base GP/h among the gathering and crafting chains compared here. Use a simpler gathering action if its rate with your tools beats the chain or if you want the materials for another skill.</p>
-      {table(("Milestone", "Method", "Required levels", "Base GP/h", "How to use it"), rows)}
+      <p>Silver Topaz Amulets give the highest base GP/h among the gathering and crafting chains compared here. Use a simpler gathering action if its rate with your tools beats the chain or if you want the materials for another skill.</p>
+      {table("Recommended money-making methods",
+             ("Method", "Base GP/h", "Milestone", "Required levels", "How to use it"), rows, numeric=(1,))}
       <p>For bait-free fish sales, upgrade your spot along this base GP/h sequence as the levels become available. {escape(" → ".join(fishing))}. Keep raw fish you intend to cook for combat or Thieving.</p>
       <p>For early Thieving, try Citizen or Thug first and check your food use. Locked Thug Chest at Thieving 10 takes either a Lockpick or a Thug Chest Key in the toolbelt. Thug can drop Lockpicks. Each chest attempt spends a pick regardless of success. The reusable key gives +500 Stealth and +50 Fortune on that chest. Compare chest runs with your actual food and pick supply, then try Fisherman at 20 or Bandit and Chef later in the range.</p>
     </section>
@@ -217,7 +233,7 @@ def render_public(report):
     <section id="personalize">
       <h2>Use your own character</h2>
       <p>Set up the local character reader. From the repository root in PowerShell, run <code>.\update-guides.ps1 -Open</code>. Open the Money-making result to compare currently available routes, missing requirements, equipped chest tools and profitable uses for unlocked bank stacks. Use <code>-Save</code> to choose a save or <code>-Watch</code> to update while you play.</p>
-      <p><a href="../../../tools/character_state/README.md">Set up the character reader</a> · <a href="calculations.json">Open the public calculation data</a></p>
+      <p><a href="../../../tools/character_state/README.md">Set up the character reader</a></p>
     </section>
     <section id="continue">
       <h2>Continue past Combat 30 or non-combat 40</h2>
@@ -229,15 +245,21 @@ def render_public(report):
       </ol>
       <p><a href="../../../README.md#update-or-extend-the-money-making-guide">Update or extend this guide</a></p>
     </section>'''
-    intro = '<p>Repeatable gold through non-combat level 40 and selected fights through Combat 30. Use the quest cash to get started, then choose using GP per hour, available supplies and the skills you want to train.</p>'
-    footer = sources(report) + '<p><a href="../../index.html">Back to the guide library</a></p>'
-    return page("Early money-making", "Melvor Idle 2 · Steam Early Access", intro, (
+    intro = ('<p class="guide-lead"><strong>Start by selling surplus logs or fish and collecting quest rewards.</strong> '
+             'Compare Iron Platelegs once you reach Mining 10 and Smithing 18.</p>'
+             '<p class="guide-context">Base rates for gathering and crafting chains. '
+             'Compare combat and Thieving with your own measured runs.</p>')
+    facts = (("Non-combat levels", f'1–{report["scope"]["non_combat"]}'),
+             ("Combat levels", f'1–{report["scope"]["combat"]}'))
+    resources = '<a href="calculations.json">Calculations JSON</a>'
+    return page("Early money-making", intro, facts, (
         ("route", "Start here"), ("rates", "GP rates"), ("combat", "Combat"), ("quests", "Quests and shop"),
         ("personalize", "Personal guide"), ("continue", "Continue past the caps"), ("measure", "GP/h calculator"),
-        ("sources", "Sources")), content, report["benchmark_gp_per_hour"], footer)
+        ("sources", "Sources")), resources, content, report["benchmark_gp_per_hour"],
+        library_root="../..", sources_html=sources(report))
 
 
-def render_personal(report, reference_path, audit_name):
+def render_personal(report, reference_path, audit_name, audit_data):
     snapshot = report["snapshot"]
     save_time = datetime.fromisoformat(snapshot["save_modified_at"])
     generated = datetime.fromisoformat(snapshot["extracted_at"])
@@ -246,12 +268,17 @@ def render_personal(report, reference_path, audit_name):
     best = ready[0] if ready else None
     benchmark = max(1, round(best["gp_per_hour"])) if best else report["benchmark_gp_per_hour"]
     gold = "unknown" if report["gold"] is None else f'{num(report["gold"])} GP'
-    timing = f'saved {escape(save_time.isoformat(sep=" ", timespec="seconds"))} · {age // 60:,} min old at generation'
-    intro = f'<p>{escape(snapshot["character"])} · {gold} in the wallet · {timing}.</p>'
+    timing = f'Local save from {escape(save_time.isoformat(sep=" ", timespec="seconds"))} · {age // 60:,} min old at generation'
     if best:
-        intro += f'<p class="note">Best modelled gathering or crafting option available in this save is <strong>{escape(best["name"])}</strong> at <strong>{num(best["gp_per_hour"])} GP/h</strong> with the full supply chain. Compare it with a measured combat or Thieving run before switching.</p>'
+        intro = (f'<p class="guide-lead"><strong>{escape(best["name"])}</strong> is the best available '
+                 f'gathering or crafting method in the model at <strong>{num(best["gp_per_hour"])} GP/h</strong> '
+                 'with the full supply chain. Compare with a measured combat or Thieving run before switching.</p>')
+    else:
+        intro = ('<p class="guide-lead">Check the requirements for gathering and crafting routes, '
+                 'or compare the return from a measured combat or Thieving run.</p>')
+    intro += f'<p class="guide-context">{timing}</p>'
     if snapshot["game_package_sha256"] != report["reference_build"]["package_sha256"]:
-        intro += '<p class="note">The installed package differs from the published reference. Rates use the local game data. The action formulas were verified on the reference build.</p>'
+        intro += '<p class="guide-context">The installed package differs from the published reference. Rates use the local game data. The action formulas were verified on the reference build.</p>'
     best_thief = next((row for row in report["methods"] if row["available"] and row["kind"] == "Thieving"), None)
     hint = ""
     if best_thief:
@@ -261,8 +288,9 @@ def render_personal(report, reference_path, audit_name):
         materials = ", ".join(f'{count:,} × {report["bank_item_names"][item]}' for item, count in row["inputs"].items())
         jobs.append((row["name"], row["batches"], materials, num(row["seconds"] / 60, 1),
                      num(row["extra_gp"]), num(row["extra_gp_per_hour"])))
-    bank_table = table(("Job", "Batches", "Stock to set aside", "Minutes", "Extra GP", "Extra GP/h"), jobs) if jobs else (
-        "<p>No profitable immediate jobs were found among the compared recipes.</p>")
+    bank_table = table("Banked crafting jobs", ("Job", "Batches", "Stock to set aside", "Minutes", "Extra GP", "Extra GP/h"),
+                       jobs, numeric=(1, 3, 4, 5)) if jobs else (
+                           "<p>No profitable immediate jobs were found among the compared recipes.</p>")
     appendix = []
     action_rows = [*report["action_models"].values(), *report["methods"]]
     for row in action_rows:
@@ -273,7 +301,8 @@ def render_personal(report, reference_path, audit_name):
                             for entry in modifier["contributions"]})
             appendix.append((row["name"], stat, f'{modifier["value"] * scale:+g}{suffix}', ", ".join(names)))
     mods = detail("Applied modifiers and their sources",
-                  table(("Action", "Modifier", "Contribution", "Sources"), appendix)) if appendix else (
+                  table("Applied modifiers and their sources", ("Action", "Modifier", "Contribution", "Sources"),
+                        appendix, numeric=(2,))) if appendix else (
         "<p>No supported modifiers contributed to these estimates.</p>")
     body = f'''<section id="rates">
       <h2>Repeatable methods for this save</h2>
@@ -293,8 +322,12 @@ def render_personal(report, reference_path, audit_name):
       <p>Estimates use supported confirmed tool, gear, mastery and action modifiers. Unknown, uncertain, global, temporary and unverified conditional bonuses remain outside the model. Check the in-game stats if an estimate differs from your run.</p>
       {mods}
       <p>Character ID <code>{escape(snapshot["character_id"] or "unknown")}</code><br>Save SHA-256 <code>{escape(snapshot["save_sha256"])}</code></p>
-      <p><a href="{escape(audit_name, quote=True)}" download>Download local calculations</a> · <a href="{escape(reference_path, quote=True)}">Read the public guide and sources</a></p>
     </section>'''
-    return page("Money-making for your character", "Melvor Idle 2 · Local save", intro, (
-        ("rates", "Available routes"), ("stock", "Banked materials"), ("combat", "Combat"), ("measure", "GP/h calculator"),
-        ("assumptions", "Assumptions and save")), body, benchmark, "")
+    facts = (("Character", snapshot["character"]), ("Wallet", gold))
+    resources = (f'<a href="{escape(reference_path, quote=True)}">Reference guide</a>'
+                 f'<a href="data:application/json;base64,{audit_data}" download="{escape(audit_name, quote=True)}">'
+                 'Download calculations JSON</a>')
+    return page("Money-making for your character", intro, facts, (
+        ("rates", "Available routes"), ("stock", "Banked materials"), ("combat", "Combat"),
+        ("assumptions", "Assumptions and save"), ("measure", "GP/h calculator")), resources, body, benchmark,
+        library_root="../../../guides")
