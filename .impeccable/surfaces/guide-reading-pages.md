@@ -2,7 +2,7 @@
 version: 1
 slug: "guide-reading-pages"
 primary_target: "guides/fletching/1-50/guide.html"
-related_targets: ["guides/money-making/1-40/guide.html", "tools/character_state/personal-guide.html", "tools/character_state/money-making.html", "guides/assets/guide.css"]
+related_targets: ["guides/money-making/1-40/guide.html", "guides/runecrafting/1-50/guide.html", "tools/character_state/personal-guide.html", "tools/character_state/money-making.html", "guides/assets/guide.css"]
 ---
 
 ## Scope

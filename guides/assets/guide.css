@@ -311,12 +311,13 @@ output:not(:empty) { margin-block-start: 0.8rem; }
   .guide-secondary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.75rem; }
   .guide-sidebar a, .print-button { min-height: 2.75rem; }
   th, td { padding: 0.55rem 0.6rem; }
-  .table-wrap--wide tr > :first-child {
+  .table-wrap--wide :is(thead, tbody) tr > :first-child {
     position: sticky;
     inset-inline-start: 0;
     width: 8rem;
     border-inline-end: 1px solid var(--line);
   }
+  .table-wrap--wide :is(thead, tbody) tr > .level-range { width: 5rem; }
   .table-wrap--wide tbody th { background: var(--field); }
 }
 
@@ -345,7 +346,7 @@ output:not(:empty) { margin-block-start: 0.8rem; }
   .skip-link, .guide-sidebar, .guide-masthead a, .calculator, #refresh-controls, .table-scroll-hint { display: none; }
   .table-wrap { overflow: visible; }
   .table-wrap--wide table { min-width: 0; }
-  .table-wrap--wide tr > :first-child { position: static; width: auto; border-inline-end: 0; }
+  .table-wrap--wide :is(thead, tbody) tr > :first-child { position: static; width: auto; border-inline-end: 0; }
   table { font-size: 8.5pt; }
   th, td { padding: 0.3rem 0.35rem; overflow-wrap: anywhere; }
   thead th { font-size: inherit; }
