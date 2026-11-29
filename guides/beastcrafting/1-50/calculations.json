@@ -104,6 +104,12 @@
       "url": "https://melvor2.wiki/w/Elk_Antler/",
       "accessed_on": "2026-11-29",
       "scope": "Passive and active antler sources. Local data verifies the Tame Elk requirement and enclosure costs."
+    },
+    {
+      "title": "Rope sources",
+      "url": "https://melvor2.wiki/w/Rope/",
+      "accessed_on": "2026-11-29",
+      "scope": "Fishing locations and yields checked against the installed package and Fishing action logic."
     }
   ],
   "formulas": {
@@ -7333,6 +7339,58 @@
       "craft_seconds": 2,
       "for_main_route_wool": 498,
       "note": "Add any waiting that blocks the route and recalculate the Bone Casing leg if this replaces Ambusher farming."
+    },
+    "fishing_rope": {
+      "scope": "Base intervals and special-drop chances without gear. The special roll is independent of the normal fish or junk result. Unlock time is outside the estimate.",
+      "locations": {
+        "MelvorBase:QuietBend": {
+          "requirements": [
+            {
+              "Type": "MelvorBase:Level",
+              "Data": {
+                "Component": {
+                  "Entity": "MelvorBase:Fishing",
+                  "Component": "Experience"
+                },
+                "Level": 12,
+                "IsOr": false
+              }
+            }
+          ],
+          "mean_seconds_per_action": 9.0,
+          "rope_per_drop": 3,
+          "drop_chance": 0.03,
+          "expected_rope_per_hour": 36.0
+        },
+        "MelvorBase:MidnightCove": {
+          "requirements": [
+            {
+              "Type": "MelvorBase:Level",
+              "Data": {
+                "Component": {
+                  "Entity": "MelvorBase:Fishing",
+                  "Component": "Experience"
+                },
+                "IsOr": false,
+                "Level": 75
+              }
+            },
+            {
+              "Type": "MelvorBase:AstrologyEventStatistic",
+              "Data": {
+                "IsOr": false,
+                "Value": 1,
+                "Statistic": "MelvorBase:AstrologyTimesEventObserved",
+                "Event": "MelvorBase:AmeriaObservation6"
+              }
+            }
+          ],
+          "mean_seconds_per_action": 13.5,
+          "rope_per_drop": 25,
+          "drop_chance": 0.015,
+          "expected_rope_per_hour": 100.0
+        }
+      }
     },
     "craftsman": {
       "thieving_level": 17,
