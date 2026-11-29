@@ -10,6 +10,14 @@ from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = ROOT / "guides"
+GUIDE_ASSETS = (
+    "assets/alegreya-500-latin.woff2",
+    "assets/alegreya-500-latin-ext.woff2",
+    "assets/OFL-Alegreya.txt",
+    "assets/forest-trail.jpg",
+    "assets/guide.css",
+    "assets/guide.js",
+)
 LINK = re.compile(r'''(?P<prefix>\bhref\s*=\s*(?P<quote>["']))(?P<url>.*?)(?P=quote)''', re.IGNORECASE)
 
 
@@ -35,7 +43,7 @@ def link_to_repository(html, source, source_url, published):
 
 def build(output, source_url):
     catalog = json.loads((GUIDES / "catalog.json").read_text(encoding="utf-8"))
-    paths = ["index.html", "catalog.json"]
+    paths = ["index.html", "catalog.json", *GUIDE_ASSETS]
     paths.extend(guide[field] for guide in catalog["guides"] for field in ("artifact", "calculations", "metadata"))
     published = {GUIDES / path for path in paths}
 

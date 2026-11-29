@@ -4,6 +4,10 @@ A local library of [skill leveling guides](guides/index.html), including materia
 
 The [early money-making guide](guides/money-making/1-40/guide.html) covers Combat 1–30 and non-combat skills 1–40. It compares GP rates for selected methods, shows starter quest rewards, and includes an offline calculator for timing your own runs.
 
+## Design reference
+
+Follow the [guide page design](docs/guide-page-design.md) when creating or updating a guide. The [landing page redesign reference](docs/guide-redesign-reference.md) records the library's layout and visual language.
+
 ## GitHub Pages
 
 Browse the [published guide library](https://ikejung.github.io/melvor-idle-2-guides/). The **Publish guide library** workflow checks the generated index and packages the catalogued public guides. After the repository uses GitHub Actions as its Pages source, changes to `main` deploy automatically.
@@ -52,7 +56,7 @@ For a feather gathering scenario, pass `-ChickenCycleSeconds 35` with your full 
 
 Check the public Steam build and patch notes, then verify the new methods in the installed game. For each method, record the levels, tools or quest gates, ingredient chain, action timing, output chances, and sale prices. Add the verified action IDs to the relevant lists in [money_making.py](tools/character_state/money_making.py). Document unsupported mechanics or use the measured-session calculator. If the installed package changes, verify the model's formulas and update the reference build and package SHA-256 in [build_money_guide.py](tools/character_state/build_money_guide.py). Check the public guide text in [render_money_making.py](tools/character_state/render_money_making.py) and update the metadata date for the analysis.
 
-The current artifact uses the non-combat cap in its range path, with the combat cap in the title and calculation data. To add a later range alongside it, give that range its own metadata, directory and build configuration. Keep the early comparison available to new players.
+The current artifact uses the non-combat cap in its range path. The optional `range_label` field in its metadata displays both caps in the library. To add a later range alongside it, give that range its own metadata, directory and build configuration. Keep the early comparison available to new players.
 
 Regenerate the public files and library index, then test the personalized guide on a local save:
 

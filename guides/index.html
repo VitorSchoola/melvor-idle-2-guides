@@ -1,43 +1,435 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Route library · Melvor Idle 2</title>
-<style>
-:root{color-scheme:dark;--bg:#10161c;--panel:#19232c;--line:#34444f;--text:#e6edf0;--muted:#acbdc7;--accent:#93dfb3}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:48px 24px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:12px 0 20px}h2{font-size:1.35rem;line-height:1.3}a{color:var(--accent);text-underline-offset:3px}.eyebrow,.label{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.08em}.intro,.meta{color:var(--muted)}.intro{max-width:760px}.filters{display:flex;gap:16px;flex-wrap:wrap;margin:30px 0 10px}.filters label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px;font-size:.85rem}input,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:24px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}.card h2 a{text-decoration:none}.card p{font-size:.95rem}.tags,.links{display:flex;gap:10px;flex-wrap:wrap}.tag{font-size:.75rem;border:1px solid var(--line);padding:3px 8px;border-radius:20px}.card .meta{font-size:.8rem;margin-top:22px}.links{justify-content:space-between;font-size:.88rem}.how{border-top:1px solid var(--line);padding-top:22px;margin-top:36px}code{color:var(--accent)}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}@media(max-width:600px){main{padding:28px 18px}.card{padding:18px}}@media print{:root{color-scheme:light;--bg:white;--panel:#f3f5f4;--text:#17221c;--muted:#45564b;--line:#ccd3cf;--accent:#17653e}.filters{display:none}.card{break-inside:avoid}}
-</style></head><body><main>
-<header><div class="eyebrow">MELVOR IDLE 2 · PROJECT GUIDES</div><h1>Route library</h1>
-<p class="intro">Browse guides by skill and level range. Each route explains materials, preparation time, assumptions, and sources; calculations are stored alongside the guide.</p></header>
-<div class="filters"><label>Search by name, material, or term<input id="search" type="search" placeholder="E.g. Fletching, gathering, base rates"></label>
-<label>Skill<select id="skill"><option value="">All skills</option><option value="Fletching">Fletching</option><option value="Money-making">Money-making</option><option value="Runecrafting">Runecrafting</option></select></label></div>
-<p id="count" class="meta" role="status">3 guide(s) available</p>
-<div class="grid"><article class="card" data-skill="Fletching" data-search="Fletching from level 1 to 50 Fletching Arrows to 30, Willow Bow to 45, and Maple Bow to 50. About 20 h 17 min at base rates. A personal guide can recalculate the route from a local save. gathering included base rates feathers bows no starting stock character personalization">
-  <div class="label">Fletching · levels 1–50</div>
-  <h2><a href="fletching/1-50/guide.html">Fletching from level 1 to 50</a></h2>
-  <p>Arrows to 30, Willow Bow to 45, and Maple Bow to 50. About 20 h 17 min at base rates. A personal guide can recalculate the route from a local save.</p><div class="tags"><span class="tag">gathering included</span><span class="tag">base rates</span><span class="tag">feathers</span><span class="tag">bows</span><span class="tag">no starting stock</span><span class="tag">character personalization</span></div>
-  <p class="meta">Updated on 2026-11-27 · Calculated reference</p>
-  <div class="links"><a href="fletching/1-50/guide.html">Open guide →</a><a href="fletching/1-50/calculations.json">Calculations JSON</a></div>
-</article>
-<article class="card" data-skill="Money-making" data-search="Early money-making through Combat 30 and non-combat 40 Money-making Compare repeatable GP methods, starter quest rewards, and combat loot. Generate a private ranking from a local save. GP per hour Combat 1–30 character guide">
-  <div class="label">Money-making · levels 1–40</div>
-  <h2><a href="money-making/1-40/guide.html">Early money-making through Combat 30 and non-combat 40</a></h2>
-  <p>Compare repeatable GP methods, starter quest rewards, and combat loot. Generate a private ranking from a local save.</p><div class="tags"><span class="tag">GP per hour</span><span class="tag">Combat 1–30</span><span class="tag">character guide</span></div>
-  <p class="meta">Updated on 2026-11-28 · Calculated reference</p>
-  <div class="links"><a href="money-making/1-40/guide.html">Open guide →</a><a href="money-making/1-40/calculations.json">Calculations JSON</a></div>
-</article>
-<article class="card" data-skill="Runecrafting" data-search="Runecrafting from level 1 to 50 Runecrafting Craft wands and standard runes in about 16 h 10 min at base rates or 15 h 42 min with a self-funded Mining upgrade. Includes a runes-only route. gathering included base rates rune essence wands no starting stock">
-  <div class="label">Runecrafting · levels 1–50</div>
-  <h2><a href="runecrafting/1-50/guide.html">Runecrafting from level 1 to 50</a></h2>
-  <p>Craft wands and standard runes in about 16 h 10 min at base rates or 15 h 42 min with a self-funded Mining upgrade. Includes a runes-only route.</p><div class="tags"><span class="tag">gathering included</span><span class="tag">base rates</span><span class="tag">rune essence</span><span class="tag">wands</span><span class="tag">no starting stock</span></div>
-  <p class="meta">Updated on 2026-11-29 · Calculated reference</p>
-  <div class="links"><a href="runecrafting/1-50/guide.html">Open guide →</a><a href="runecrafting/1-50/calculations.json">Calculations JSON</a></div>
-</article></div><p id="empty" hidden>No guides found. Try another term or skill.</p>
-<section class="how"><h2>Create a new guide</h2><p>Ask <code>Use $route</code>: provide the skill and starting/target levels when prompted. You can also ask directly: <code>Create a Woodcutting route from level 10 to 50</code>.</p>
-<p class="intro">The guide is saved in <code>guides/&lt;skill&gt;/&lt;start&gt;-&lt;end&gt;/</code> and added to this index. New analyses of the same range update the existing guide.</p>
-<p><a href="../.agents/skills/route/SKILL.md">Route skill instructions</a> · <a href="catalog.json">Catalog JSON</a></p></section>
-<footer class="meta"><p>Offline reference, no server required. External sources need a connection. Index generated from metadata.json files; edit the records and run the builder to update it.</p></footer>
-</main><script>
-const search=document.getElementById('search'),skill=document.getElementById('skill'),cards=Array.from(document.querySelectorAll('.card'));
-const normalize=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function filter(){const terms=normalize(search.value).trim().split(/\s+/).filter(Boolean);let count=0;for(const card of cards){const text=normalize(card.dataset.search);const visible=(!skill.value||card.dataset.skill===skill.value)&&terms.every(term=>text.includes(term));card.hidden=!visible;if(visible)count++;}document.getElementById('count').textContent=count+' guide(s) found';document.getElementById('empty').hidden=count!==0;}
-search.addEventListener('input',filter);skill.addEventListener('change',filter);
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find Melvor Idle 2 leveling and GP guides with level ranges, material requirements, and published calculations.">
+  <title>Route library · Melvor Idle 2</title>
+  <style>
+    @font-face {
+      font-family: Alegreya;
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("assets/alegreya-500-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: Alegreya;
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("assets/alegreya-500-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    :root {
+      color-scheme: light;
+      --paper: #eff1e8;
+      --field: #f8f9f3;
+      --pine: #142b2b;
+      --ink: #172c28;
+      --muted: #485b53;
+      --accent: #d9e58e;
+      --link: #285641;
+      --link-hover: #13382a;
+      --line: #b6c0b4;
+      --control: #74877a;
+      --cover-text: #f7f5e8;
+      --cover-muted: #d6e0d7;
+      --cover-line: #657d74;
+      --focus: #366845;
+      --display: Alegreya, Georgia, serif;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    ::selection { background: var(--accent); color: var(--pine); }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; }
+    a { color: var(--link); text-underline-offset: 0.2em; }
+    a:hover { color: var(--link-hover); }
+    button, input, select { font: inherit; color: inherit; }
+    .wrap { width: min(74rem, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+    .cover {
+      --focus: var(--accent);
+      background: var(--pine);
+      color: var(--cover-text);
+      border-block-end: 3px solid var(--accent);
+    }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      min-height: 4rem;
+      border-block-end: 1px solid var(--cover-line);
+    }
+    .wordmark { font: 500 1.5rem/1.15 var(--display); }
+    .masthead a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 2.75rem;
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .masthead a:hover { color: var(--cover-text); text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 3.75rem);
+      padding-block: clamp(1.5rem, 4vw, 2.75rem);
+    }
+    h1 {
+      font-size: clamp(3.1rem, 7.25vw, 6rem);
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+    }
+    .hero p {
+      max-width: 45ch;
+      margin-block-start: 1.125rem;
+      color: var(--cover-muted);
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+    }
+    .cover-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid var(--cover-line);
+    }
+    .arrow {
+      position: relative;
+      display: inline-block;
+      inline-size: 1rem;
+      block-size: 0.875rem;
+      flex: none;
+    }
+    .arrow::before, .arrow::after { content: ""; position: absolute; }
+    .arrow::before {
+      top: 50%;
+      left: 0;
+      width: 0.875rem;
+      border-top: 1px solid currentColor;
+    }
+    .arrow::after {
+      width: 0.375rem;
+      height: 0.375rem;
+      top: calc(50% - 0.15rem);
+      right: 0.16rem;
+      border-top: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .down { transform: rotate(90deg); }
+    .library {
+      --index-columns: minmax(0, 1.1fr) minmax(0, 1.55fr) minmax(11rem, 0.7fr);
+      --column-gap: clamp(1rem, 3vw, 2.5rem);
+      padding-block-start: clamp(1.75rem, 3vw, 2.5rem);
+      scroll-margin-block-start: 1.25rem;
+    }
+    .library h2 {
+      margin-block-end: 0.875rem;
+      font-size: clamp(2.15rem, 4vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.025em;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: var(--index-columns);
+      align-items: end;
+      gap: 0.875rem var(--column-gap);
+    }
+    .search-control { grid-column: 1 / -2; }
+    label { display: block; margin-block-end: 0.375rem; font-size: 0.875rem; font-weight: 650; }
+    input, select {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.875rem;
+      border: 1px solid var(--control);
+      border-radius: 0.25rem;
+      padding: 0.625rem 0.75rem;
+      background: var(--field);
+    }
+    input:hover, select:hover { border-color: var(--ink); }
+    input { caret-color: var(--link); }
+    input::placeholder { color: var(--muted); opacity: 1; }
+    select { cursor: pointer; }
+    .search-field { position: relative; }
+    .search-field input { padding-inline-start: 2.5rem; }
+    .search-icon {
+      position: absolute;
+      top: calc(50% - 0.4rem);
+      left: 0.875rem;
+      width: 0.75rem;
+      height: 0.75rem;
+      border: 1.5px solid var(--muted);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .search-icon::after {
+      content: "";
+      position: absolute;
+      width: 0.375rem;
+      top: calc(100% + 0.07rem);
+      left: calc(100% - 0.08rem);
+      border-top: 1.5px solid var(--muted);
+      transform: rotate(45deg);
+    }
+    .filter-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.625rem;
+      min-height: 2.875rem;
+      margin-block-start: 0.375rem;
+    }
+    .meta { color: var(--muted); font-size: 0.875rem; }
+    #count, time, .range { font-variant-numeric: tabular-nums; }
+    #clear-filters {
+      min-height: 2.75rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      font-size: 0.875rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    #clear-filters:hover { color: var(--link-hover); }
+    .guide-list { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--ink); }
+    .guide {
+      display: grid;
+      grid-template-columns: var(--index-columns);
+      align-items: start;
+      gap: 0.625rem var(--column-gap);
+      padding-block: 1.375rem;
+      border-block-end: 1px solid var(--line);
+    }
+    .guide h3 {
+      font-size: clamp(1.75rem, 2.9vw, 2.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      text-wrap: pretty;
+    }
+    .range { margin-block-start: 0.375rem; color: var(--link); font-size: 0.875rem; font-weight: 650; }
+    .guide-details { max-width: 68ch; }
+    .guide-details .meta { margin-block-start: 0.5rem; }
+    .guide-links { display: flex; flex-direction: column; align-items: start; font-size: 0.875rem; }
+    .guide-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+    .guide-link {
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0 0.75rem;
+      border-radius: 0.25rem;
+      background: var(--pine);
+      color: var(--cover-text);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .guide-link:hover { background: var(--link-hover); color: var(--cover-text); }
+    .guide-link:active { background: var(--accent); color: var(--pine); }
+    #empty { padding-block: 1.375rem; border-block-end: 1px solid var(--line); color: var(--muted); }
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0 1.25rem;
+      flex-wrap: wrap;
+      padding-block: 0.75rem 1.75rem;
+    }
+    .page-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    @media (max-width: 48rem) {
+      .library { --index-columns: minmax(0, 1fr) minmax(11rem, 0.36fr); }
+      .guide-heading, .guide-details { grid-column: 1; }
+      .guide-links { grid-column: 2; grid-row: 1 / 3; }
+    }
+    @media (max-width: 42rem) {
+      .hero { grid-template-columns: 1fr; gap: 1.25rem; }
+      .cover-art { aspect-ratio: 2.1; object-position: center 35%; }
+    }
+    @media (max-width: 34rem) {
+      .masthead { min-height: 3.375rem; }
+      .wordmark { font-size: 1.3125rem; }
+      .library { --index-columns: 1fr; }
+      .search-control { grid-column: auto; }
+      .guide { padding-block: 1.125rem; }
+      .guide-links { grid-column: auto; grid-row: auto; flex-direction: row; flex-wrap: wrap; gap: 0 1rem; }
+    }
+    @media (forced-colors: active) {
+      .guide-link { border: 1px solid LinkText; }
+    }
+    @media print {
+      :root { --paper: #fff; --cover-text: var(--ink); --cover-muted: var(--muted); }
+      .wrap { width: 100%; }
+      .cover { background: transparent; border-block-end-color: var(--line); }
+      .hero { display: block; padding-block: 0.75rem; }
+      h1 { font-size: 3rem; }
+      .cover-art, .masthead a, .filters, #clear-filters, .arrow { display: none !important; }
+      .guide { break-inside: avoid; }
+      .guide-link { padding: 0; background: transparent; color: var(--link); text-decoration: underline; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cover">
+    <div class="masthead wrap">
+      <p class="wordmark">Melvor Idle 2</p>
+      <a href="#guides">Browse guides <span class="arrow down" aria-hidden="true"></span></a>
+    </div>
+    <div class="hero wrap">
+      <div>
+        <h1>Route library</h1>
+        <p>Find a route for your next skill level or a way to earn GP. See the requirements and check the calculations behind each guide.</p>
+      </div>
+      <img class="cover-art" src="assets/forest-trail.jpg" width="1056" height="704" alt="">
+    </div>
+  </header>
+  <main class="library wrap" id="guides" tabindex="-1" aria-labelledby="library-heading">
+    <h2 id="library-heading">Guides</h2>
+    <div class="filters" role="search" aria-label="Filter guides" hidden>
+      <div class="search-control">
+        <label for="search">Search guides</label>
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" placeholder="Fletching, feathers, base rates">
+        </div>
+      </div>
+      <div>
+        <label for="topic">Topic</label>
+        <select id="topic">
+          <option value="">All topics</option>
+          <option value="Fletching">Fletching</option>
+          <option value="Money-making">Money-making</option>
+          <option value="Runecrafting">Runecrafting</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-status">
+      <p id="count" class="meta" role="status">3 guides available</p>
+      <button id="clear-filters" type="button" hidden>Clear filters</button>
+    </div>
+    <ul class="guide-list" role="list">
+      <li class="guide" data-topic="Fletching" data-search="Fletching Fletching Levels 1–50 About 20 h 17 min at base rates, including gathering and processing. Make arrows to 30, Willow Bows to 45, and Maple Bows to 50. gathering included base rates feathers bows no starting stock character personalization">
+        <div class="guide-heading">
+          <h3>Fletching</h3>
+          <p class="range">Levels 1–50</p>
+        </div>
+        <div class="guide-details">
+          <p>About 20 h 17 min at base rates, including gathering and processing. Make arrows to 30, Willow Bows to 45, and Maple Bows to 50.</p>
+          <p class="meta">Calculated reference · Updated <time datetime="2026-11-27">2026-11-27</time></p>
+        </div>
+        <div class="guide-links">
+          <a class="guide-link" href="fletching/1-50/guide.html" aria-label="Open guide: Fletching">
+            Open guide <span class="arrow" aria-hidden="true"></span>
+          </a>
+          <a href="fletching/1-50/calculations.json" aria-label="View calculations for Fletching (JSON)">View calculations</a>
+        </div>
+      </li>
+      <li class="guide" data-topic="Money-making" data-search="Early money-making Money-making Combat 1–30 · Non-combat skills 1–40 Compare GP rates for repeatable methods. See starter quest rewards and combat loot. GP per hour Combat 1–30 character guide">
+        <div class="guide-heading">
+          <h3>Early money-making</h3>
+          <p class="range">Combat 1–30 · Non-combat skills 1–40</p>
+        </div>
+        <div class="guide-details">
+          <p>Compare GP rates for repeatable methods. See starter quest rewards and combat loot.</p>
+          <p class="meta">Calculated reference · Updated <time datetime="2026-11-28">2026-11-28</time></p>
+        </div>
+        <div class="guide-links">
+          <a class="guide-link" href="money-making/1-40/guide.html" aria-label="Open guide: Early money-making">
+            Open guide <span class="arrow" aria-hidden="true"></span>
+          </a>
+          <a href="money-making/1-40/calculations.json" aria-label="View calculations for Early money-making (JSON)">View calculations</a>
+        </div>
+      </li>
+      <li class="guide" data-topic="Runecrafting" data-search="Runecrafting from level 1 to 50 Runecrafting Levels 1–50 Craft wands and standard runes in about 16 h 10 min at base rates or 15 h 42 min with a self-funded Mining upgrade. Includes a runes-only route. gathering included base rates rune essence wands no starting stock">
+        <div class="guide-heading">
+          <h3>Runecrafting from level 1 to 50</h3>
+          <p class="range">Levels 1–50</p>
+        </div>
+        <div class="guide-details">
+          <p>Craft wands and standard runes in about 16 h 10 min at base rates or 15 h 42 min with a self-funded Mining upgrade. Includes a runes-only route.</p>
+          <p class="meta">Calculated reference · Updated <time datetime="2026-11-29">2026-11-29</time></p>
+        </div>
+        <div class="guide-links">
+          <a class="guide-link" href="runecrafting/1-50/guide.html" aria-label="Open guide: Runecrafting from level 1 to 50">
+            Open guide <span class="arrow" aria-hidden="true"></span>
+          </a>
+          <a href="runecrafting/1-50/calculations.json" aria-label="View calculations for Runecrafting from level 1 to 50 (JSON)">View calculations</a>
+        </div>
+      </li>
+    </ul>
+    <p id="empty" hidden>Try a different search term or choose another topic.</p>
+  </main>
+  <footer class="page-footer wrap meta">
+    <p>Guides work offline. External sources need a connection.</p>
+    <a href="catalog.json">View guide catalog (JSON)</a>
+  </footer>
+  <script>
+    const filters = document.querySelector('.filters');
+    const search = document.getElementById('search');
+    const topic = document.getElementById('topic');
+    const clearFilters = document.getElementById('clear-filters');
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+    const normalize = text => text.normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/\p{P}+/gu, ' ');
+    const guides = Array.from(document.querySelectorAll('.guide'), element => ({
+      element,
+      topic: element.dataset.topic,
+      text: normalize(element.dataset.search),
+    }));
+
+    function filter() {
+      const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      const selectedTopic = topic.value;
+      let matches = 0;
+      for (const guide of guides) {
+        const matchesTopic = !selectedTopic || guide.topic === selectedTopic;
+        const visible = matchesTopic && terms.every(term => guide.text.includes(term));
+        guide.element.hidden = !visible;
+        if (visible) matches++;
+      }
+      const noun = matches === 1 ? 'guide' : 'guides';
+      const state = selectedTopic || terms.length ? 'found' : 'available';
+      count.textContent = [matches, noun, state].join(' ');
+      empty.hidden = matches !== 0;
+      clearFilters.hidden = !selectedTopic && !search.value;
+    }
+
+    if (guides.length > 0) {
+      search.addEventListener('input', filter);
+      topic.addEventListener('change', filter);
+      clearFilters.addEventListener('click', () => {
+        search.value = '';
+        topic.value = '';
+        search.focus();
+        filter();
+      });
+      window.addEventListener('pageshow', filter);
+      filters.hidden = false;
+    }
+  </script>
+</body>
+</html>

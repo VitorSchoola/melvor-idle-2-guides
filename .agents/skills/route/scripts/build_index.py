@@ -8,6 +8,10 @@ from datetime import date
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+from string import Template
+
+
+INDEX_TEMPLATE = Path(__file__).with_name("index.html")
 
 
 class GuideHTML(HTMLParser):
@@ -41,6 +45,8 @@ def read_guides(root):
         for field in ("id", "game", "skill", "slug", "title", "summary", "updated_on", "status", "artifact", "calculations"):
             if not isinstance(data.get(field), str) or not data[field].strip():
                 raise ValueError(f"Invalid required field '{field}': {path}")
+        if "range_label" in data and (not isinstance(data["range_label"], str) or not data["range_label"].strip()):
+            raise ValueError(f"Invalid optional field 'range_label': {path}")
         if data["game"] != "Melvor Idle 2":
             raise ValueError(f"Game is outside the library scope: {path}")
         slug = data["slug"]
@@ -90,42 +96,41 @@ def read_guides(root):
 
 def render_index(guides):
     statuses = {"reference": "Calculated reference", "validated": "Validated on a character", "partial": "Partial analysis"}
-    options = "".join(f'<option value="{escape(s, quote=True)}">{escape(s)}</option>' for s in sorted({g["skill"] for g in guides}))
-    cards = []
-    for g in guides:
-        tags = "".join(f'<span class="tag">{escape(t)}</span>' for t in g.get("tags", []))
-        search = " ".join([g["title"], g["skill"], g["summary"], *g.get("tags", [])])
-        cards.append(f'''<article class="card" data-skill="{escape(g['skill'], quote=True)}" data-search="{escape(search, quote=True)}">
-  <div class="label">{escape(g['skill'])} · levels {g['level_start']}–{g['level_end']}</div>
-  <h2><a href="{escape(g['artifact'], quote=True)}">{escape(g['title'])}</a></h2>
-  <p>{escape(g['summary'])}</p><div class="tags">{tags}</div>
-  <p class="meta">Updated on {date.fromisoformat(g['updated_on']).isoformat()} · {statuses[g['status']]}</p>
-  <div class="links"><a href="{escape(g['artifact'], quote=True)}">Open guide →</a><a href="{escape(g['calculations'], quote=True)}">Calculations JSON</a></div>
-</article>''')
-    return '''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Route library · Melvor Idle 2</title>
-<style>
-:root{color-scheme:dark;--bg:#10161c;--panel:#19232c;--line:#34444f;--text:#e6edf0;--muted:#acbdc7;--accent:#93dfb3}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:48px 24px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:12px 0 20px}h2{font-size:1.35rem;line-height:1.3}a{color:var(--accent);text-underline-offset:3px}.eyebrow,.label{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.08em}.intro,.meta{color:var(--muted)}.intro{max-width:760px}.filters{display:flex;gap:16px;flex-wrap:wrap;margin:30px 0 10px}.filters label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px;font-size:.85rem}input,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:24px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}.card h2 a{text-decoration:none}.card p{font-size:.95rem}.tags,.links{display:flex;gap:10px;flex-wrap:wrap}.tag{font-size:.75rem;border:1px solid var(--line);padding:3px 8px;border-radius:20px}.card .meta{font-size:.8rem;margin-top:22px}.links{justify-content:space-between;font-size:.88rem}.how{border-top:1px solid var(--line);padding-top:22px;margin-top:36px}code{color:var(--accent)}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}@media(max-width:600px){main{padding:28px 18px}.card{padding:18px}}@media print{:root{color-scheme:light;--bg:white;--panel:#f3f5f4;--text:#17221c;--muted:#45564b;--line:#ccd3cf;--accent:#17653e}.filters{display:none}.card{break-inside:avoid}}
-</style></head><body><main>
-<header><div class="eyebrow">MELVOR IDLE 2 · PROJECT GUIDES</div><h1>Route library</h1>
-<p class="intro">Browse guides by skill and level range. Each route explains materials, preparation time, assumptions, and sources; calculations are stored alongside the guide.</p></header>
-<div class="filters"><label>Search by name, material, or term<input id="search" type="search" placeholder="E.g. Fletching, gathering, base rates"></label>
-<label>Skill<select id="skill"><option value="">All skills</option>''' + options + '''</select></label></div>
-<p id="count" class="meta" role="status">''' + str(len(guides)) + ''' guide(s) available</p>
-<div class="grid">''' + "\n".join(cards) + '''</div><p id="empty" hidden>No guides found. Try another term or skill.</p>
-<section class="how"><h2>Create a new guide</h2><p>Ask <code>Use $route</code>: provide the skill and starting/target levels when prompted. You can also ask directly: <code>Create a Woodcutting route from level 10 to 50</code>.</p>
-<p class="intro">The guide is saved in <code>guides/&lt;skill&gt;/&lt;start&gt;-&lt;end&gt;/</code> and added to this index. New analyses of the same range update the existing guide.</p>
-<p><a href="../.agents/skills/route/SKILL.md">Route skill instructions</a> · <a href="catalog.json">Catalog JSON</a></p></section>
-<footer class="meta"><p>Offline reference, no server required. External sources need a connection. Index generated from metadata.json files; edit the records and run the builder to update it.</p></footer>
-</main><script>
-const search=document.getElementById('search'),skill=document.getElementById('skill'),cards=Array.from(document.querySelectorAll('.card'));
-const normalize=text=>text.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
-function filter(){const terms=normalize(search.value).trim().split(/\\s+/).filter(Boolean);let count=0;for(const card of cards){const text=normalize(card.dataset.search);const visible=(!skill.value||card.dataset.skill===skill.value)&&terms.every(term=>text.includes(term));card.hidden=!visible;if(visible)count++;}document.getElementById('count').textContent=count+' guide(s) found';document.getElementById('empty').hidden=count!==0;}
-search.addEventListener('input',filter);skill.addEventListener('change',filter);
-</script></body></html>
-'''
+    topics = sorted({g["skill"] for g in guides})
+    options = "\n".join(f'          <option value="{escape(topic)}">{escape(topic)}</option>' for topic in topics)
+    rows = []
+    for guide in guides:
+        title = escape(guide["title"])
+        artifact = escape(guide["artifact"])
+        updated = guide["updated_on"]
+        level_range = guide.get("range_label", f"Levels {guide['level_start']}–{guide['level_end']}")
+        search = " ".join([
+            guide["title"], guide["skill"], level_range, guide["summary"], *guide.get("tags", [])
+        ])
+        rows.append(f'''      <li class="guide" data-topic="{escape(guide['skill'])}" data-search="{escape(search)}">
+        <div class="guide-heading">
+          <h3>{title}</h3>
+          <p class="range">{escape(level_range)}</p>
+        </div>
+        <div class="guide-details">
+          <p>{escape(guide['summary'])}</p>
+          <p class="meta">{statuses[guide['status']]} · Updated <time datetime="{updated}">{updated}</time></p>
+        </div>
+        <div class="guide-links">
+          <a class="guide-link" href="{artifact}" aria-label="Open guide: {title}">
+            Open guide <span class="arrow" aria-hidden="true"></span>
+          </a>
+          <a href="{escape(guide['calculations'])}" aria-label="View calculations for {title} (JSON)">View calculations</a>
+        </div>
+      </li>''')
+    count = f"{len(guides)} {'guide' if len(guides) == 1 else 'guides'} available"
+    return Template(INDEX_TEMPLATE.read_text(encoding="utf-8")).substitute(
+        topic_options=options,
+        guide_rows="\n".join(rows),
+        guide_count=count,
+        empty_attributes=" hidden" if guides else "",
+        empty_message="Try a different search term or choose another topic." if guides else "No guides are available yet.",
+    )
 
 
 def main():
