@@ -4,6 +4,10 @@ A local library of [skill leveling guides](guides/index.html), including materia
 
 The [early money-making guide](guides/money-making/1-40/guide.html) covers Combat 1–30 and non-combat skills 1–40. It compares GP rates for selected methods, shows starter quest rewards, and includes an offline calculator for timing your own runs.
 
+## Design reference
+
+Use the [guide redesign reference](docs/guide-redesign-reference.md) to carry the landing page's visual language into the guide pages. It records the shipped layout, the public and personalized templates, and the behavior to verify during redesign.
+
 ## GitHub Pages
 
 Browse the [published guide library](https://ikejung.github.io/melvor-idle-2-guides/). The **Publish guide library** workflow checks the generated index and packages the catalogued public guides. After the repository uses GitHub Actions as its Pages source, changes to `main` deploy automatically.
