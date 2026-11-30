@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "id": "general-progression-1-60",
+  "game": "Melvor Idle 2",
+  "skill": "General Progression",
+  "slug": "general-progression",
+  "level_start": 1,
+  "level_end": 60,
+  "range_label": "Fresh character · skill milestones up to 60",
+  "title": "General leveling and unlock order",
+  "summary": "A fresh-character route through skill unlocks, Astrology, Agility, shared supplies and early quest milestones.",
+  "updated_on": "2026-11-30",
+  "status": "reference",
+  "artifact": "guide.html",
+  "calculations": "calculations.json",
+  "tags": ["leveling order", "gathering included", "buff priorities", "skill dependencies", "Act 1", "Act 2"]
+}

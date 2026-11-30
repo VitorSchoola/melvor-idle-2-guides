@@ -1,0 +1,5113 @@
+{
+  "schema_version": 1,
+  "guide_id": "general-progression-1-60",
+  "reference_build": {
+    "game": "Melvor Idle 2",
+    "channel": "Steam public Early Access (Windows)",
+    "version": "0.11.7-alpha",
+    "steam_build": 26886380,
+    "installed_package": "MelvorBase.json",
+    "package_sha256": "9f9af1e006bc26c66a3e07dbaf93c72b5ff95e7622435a12f4223855e0ec0e04",
+    "accessed_on": "2026-11-30"
+  },
+  "units": {
+    "time": "seconds",
+    "rates": "named skill XP per hour",
+    "probability": "fraction",
+    "currency": "Gold Pieces unless named otherwise",
+    "raw_package_intervals": "milliseconds"
+  },
+  "assumptions": [
+    "Fresh standard character, new skill base XP, no carried stock or personal buffs. Combat starts with the game defaults.",
+    "Figures are base planning comparisons for representative parts of the route. They overlap, and whole-account time depends on shared inventories, quest rewards, combat, ranks and background production.",
+    "All active chain units are whole batches except expected casts, Cooking attempts, random rewards and Mining time. No free incidental drops are allocated to a different chain in the examples.",
+    "Cooking estimates use base success at each level and count Fishing and Cooking together. They reserve all non-target catch instead of assigning its XP or time to another block.",
+    "Astrology unlocks one eligible minor after each earned slot with +2% Knowledge per minor. Four minors are always selected when available where a major is planned. Further node selection and equipment are excluded from the timed comparison.",
+    "Agility compares fixed technique levels with resets on failure, interval sums and completion-only XP. No shortcuts, free retries, skipped obstacles, interval buffs or food replacement time. Compare in-game after those effects and actual food use.",
+    "Passive estimates start with healthy, fully ready plots or animals. Seed return, protection, feeding, restocking, plot purchases and delayed collection can change wall clock time. The perfect-growth clock overlaps the active route."
+  ],
+  "formulas": {
+    "standard_level_xp": "floor(0.25 * sum(floor(i + 300 * (2 ** (1/7)) ** i), i=1..level-1))",
+    "effective_xp_per_hour": "3600 * (target skill XP including its intermediates) / active chain seconds",
+    "woodcutting_seconds": "base HP * seconds per hit at one damage per hit",
+    "mining_expected_seconds": "seconds per hit * sum((1-p)**i for i=0..ceil(0.9999/p)-1)",
+    "fishing_expected_seconds": "mean cast interval * target catches / (fish chance * target fish weight fraction)",
+    "cooking_base_success": "min(1, (69 + Cooking level) / (69 + recipe difficulty))",
+    "agility_seconds_per_success": "sum(obstacle interval * chance of reaching that obstacle) / chance of finishing the full path"
+  },
+  "level_xp_thresholds": {
+    "1": 0,
+    "2": 83,
+    "3": 174,
+    "4": 276,
+    "5": 388,
+    "6": 512,
+    "7": 650,
+    "8": 801,
+    "9": 969,
+    "10": 1154,
+    "11": 1358,
+    "12": 1583,
+    "13": 1832,
+    "14": 2107,
+    "15": 2410,
+    "16": 2745,
+    "17": 3115,
+    "18": 3523,
+    "19": 3973,
+    "20": 4470,
+    "21": 5018,
+    "22": 5623,
+    "23": 6291,
+    "24": 7028,
+    "25": 7841,
+    "26": 8739,
+    "27": 9730,
+    "28": 10823,
+    "29": 12030,
+    "30": 13362,
+    "31": 14832,
+    "32": 16455,
+    "33": 18246,
+    "34": 20223,
+    "35": 22405,
+    "36": 24813,
+    "37": 27472,
+    "38": 30407,
+    "39": 33646,
+    "40": 37222,
+    "41": 41170,
+    "42": 45527,
+    "43": 50338,
+    "44": 55648,
+    "45": 61510,
+    "46": 67982,
+    "47": 75126,
+    "48": 83013,
+    "49": 91719,
+    "50": 101331,
+    "51": 111943,
+    "52": 123658,
+    "53": 136592,
+    "54": 150871,
+    "55": 166634,
+    "56": 184038,
+    "57": 203252,
+    "58": 224464,
+    "59": 247884,
+    "60": 273740,
+    "61": 302286,
+    "62": 333802,
+    "63": 368597,
+    "64": 407013,
+    "65": 449426,
+    "66": 496252,
+    "67": 547951,
+    "68": 605030,
+    "69": 668048,
+    "70": 737625
+  },
+  "recipe_inputs": {
+    "ArtisanRecipe": {
+      "MelvorBase:SteelRockAnchor": {
+        "BaseExperience": 31,
+        "BaseInterval": 2000,
+        "Steps": 8,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:SteelBar",
+              "Quantity": 10
+            },
+            {
+              "Item": "MelvorBase:Coal",
+              "Quantity": 20
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:SteelRockAnchor",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 22
+            }
+          }
+        ]
+      },
+      "MelvorBase:CanyonSupport": {
+        "BaseExperience": 180,
+        "BaseInterval": 2000,
+        "Steps": 10,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Rope",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:WillowLog",
+              "Quantity": 10
+            },
+            {
+              "Item": "MelvorBase:SteelBar",
+              "Quantity": 10
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:CanyonSupport",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 25
+            }
+          }
+        ]
+      },
+      "MelvorBase:VolatileFireRune": {
+        "BaseExperience": 33,
+        "BaseInterval": 2000,
+        "Steps": 4,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:FireRune",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:Sulfur",
+              "Quantity": 5
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:VolatileFireRune",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Runecrafting",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 20
+            }
+          }
+        ]
+      },
+      "MelvorBase:WeightedRockNet": {
+        "BaseExperience": 33,
+        "BaseInterval": 2000,
+        "Steps": 5,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:SwampSnakeskin",
+              "Quantity": 3
+            },
+            {
+              "Item": "MelvorBase:TeakLog",
+              "Quantity": 2
+            },
+            {
+              "Item": "MelvorBase:Stone",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:Rope",
+              "Quantity": 2
+            },
+            {
+              "Item": "MelvorBase:ReinforcedString",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:WeightedRockNet",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 45
+            }
+          }
+        ]
+      },
+      "MelvorBase:ReinforcedString": {
+        "BaseExperience": 5,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Flax",
+              "Quantity": 3
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:ReinforcedString",
+            "Quantity": 3,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "Level": 44,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SeaGriffinArrows": {
+        "BaseExperience": 15,
+        "BaseInterval": 2000,
+        "Steps": 2,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:AdamantArrowtips",
+              "Quantity": 4
+            },
+            {
+              "Item": "MelvorBase:ArrowShaft",
+              "Quantity": 4
+            },
+            {
+              "Item": "MelvorBase:SeaGriffinFeather",
+              "Quantity": 4
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:SeaGriffinArrow",
+            "Quantity": 4,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fletching",
+                "Component": "Experience"
+              },
+              "Level": 45,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:BasicButterflyKit": {
+        "BaseExperience": 17,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Stick",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:String",
+              "Quantity": 3
+            },
+            {
+              "Item": "MelvorBase:GlassJar",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:BasicButterflyKit",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "Level": 20,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:GlassJar": {
+        "BaseExperience": 8,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:MoltenGlass",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:GlassJar",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "Level": 20,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:StoneSword": {
+        "BaseExperience": 6,
+        "BaseInterval": 2000,
+        "Steps": 2,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Stone",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:StoneSword",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:StoneGloves": {
+        "BaseExperience": 9,
+        "BaseInterval": 2000,
+        "Steps": 3,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Stone",
+              "Quantity": 3
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:StoneGloves",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 2,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:StoneArrowtips": {
+        "BaseExperience": 3,
+        "BaseInterval": 2000,
+        "Steps": 2,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Stone",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:StoneArrowtips",
+            "Quantity": 10,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:MoltenGlass": {
+        "BaseExperience": 2,
+        "BaseInterval": 2500,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:BucketofSand",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:MoltenGlass",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 2,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:CopperBar": {
+        "BaseExperience": 3,
+        "BaseInterval": 2500,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:CopperOre",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:CopperBar",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 5,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:CopperSword": {
+        "BaseExperience": 13,
+        "BaseInterval": 2000,
+        "Steps": 3,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:CopperBar",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:CopperSword",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 6,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:IronBar": {
+        "BaseExperience": 4,
+        "BaseInterval": 2500,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:IronOre",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:IronBar",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 10,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SteelBar": {
+        "BaseExperience": 7,
+        "BaseInterval": 2500,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:IronOre",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:Coal",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:SteelBar",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 25,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SteelSword": {
+        "BaseExperience": 35,
+        "BaseInterval": 2000,
+        "Steps": 4,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:SteelBar",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:SteelSword",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 26,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SteelShield": {
+        "BaseExperience": 47,
+        "BaseInterval": 2000,
+        "Steps": 5,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:SteelBar",
+              "Quantity": 3
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:SteelShield",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 29,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SteelPlatebody": {
+        "BaseExperience": 100,
+        "BaseInterval": 2000,
+        "Steps": 7,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:SteelBar",
+              "Quantity": 5
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:SteelPlatebody",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 35,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:MithrilBar": {
+        "BaseExperience": 9,
+        "BaseInterval": 2500,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:MithrilOre",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:Coal",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:MithrilBar",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 35,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:AdamantiteBar": {
+        "BaseExperience": 16,
+        "BaseInterval": 2500,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:AdamantiteOre",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:Coal",
+              "Quantity": 4
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:AdamantiteBar",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 45,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:RuniteBar": {
+        "BaseExperience": 25,
+        "BaseInterval": 2500,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RuniteOre",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:Coal",
+              "Quantity": 6
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:RuniteBar",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "Level": 55,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:IronsteelBar": {
+        "BaseExperience": 23,
+        "BaseInterval": 2500,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:IronOre",
+              "Quantity": 3
+            },
+            {
+              "Item": "MelvorBase:Coal",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:IronsteelBar",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 50
+            }
+          },
+          {
+            "Type": "MelvorBase:AstrologyMajorNodeUnlocked",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Astrology",
+                "Component": "Action"
+              },
+              "MajorNode": "MelvorBase:IridanMajor2",
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:Bowstring": {
+        "BaseExperience": 2,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Flax",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Bowstring",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:BasicSnare": {
+        "BaseExperience": 5,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Stick",
+              "Quantity": 2
+            },
+            {
+              "Item": "MelvorBase:String",
+              "Quantity": 3
+            },
+            {
+              "Item": "MelvorBase:Stone",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:BasicSnare",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "Level": 3,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:BasicNet": {
+        "BaseExperience": 10,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Stick",
+              "Quantity": 2
+            },
+            {
+              "Item": "MelvorBase:Rope",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:String",
+              "Quantity": 3
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:BasicNet",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "Level": 23,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:Rope": {
+        "BaseExperience": 3,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Wool",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Rope",
+            "Quantity": 3,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "Level": 23,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:Leather": {
+        "BaseExperience": 3,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Cowhide",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Leather",
+            "Quantity": 2,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:EmptyVial": {
+        "BaseExperience": 7,
+        "BaseInterval": 2000,
+        "Steps": 2,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:MoltenGlass",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:EmptyVial",
+            "Quantity": 20,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "Level": 10,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:NormalBow": {
+        "BaseExperience": 7,
+        "BaseInterval": 2000,
+        "Steps": 3,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:NormalLog",
+              "Quantity": 2
+            },
+            {
+              "Item": "MelvorBase:Bowstring",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:NormalBow",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fletching",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:ArrowShaft": {
+        "BaseExperience": 2,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:NormalLog",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:ArrowShaft",
+            "Quantity": 20,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fletching",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:HeadlessArrows": {
+        "BaseExperience": 3,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:ArrowShaft",
+              "Quantity": 10
+            },
+            {
+              "Item": "MelvorBase:Feathers",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:HeadlessArrows",
+            "Quantity": 10,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fletching",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:StoneArrows": {
+        "BaseExperience": 4,
+        "BaseInterval": 2000,
+        "Steps": 2,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:StoneArrowtips",
+              "Quantity": 4
+            },
+            {
+              "Item": "MelvorBase:HeadlessArrows",
+              "Quantity": 4
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:StoneArrows",
+            "Quantity": 4,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fletching",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:IronArrows": {
+        "BaseExperience": 7,
+        "BaseInterval": 2000,
+        "Steps": 2,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:IronArrowtips",
+              "Quantity": 4
+            },
+            {
+              "Item": "MelvorBase:HeadlessArrows",
+              "Quantity": 4
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:IronArrows",
+            "Quantity": 4,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fletching",
+                "Component": "Experience"
+              },
+              "Level": 10,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SteelArrows": {
+        "BaseExperience": 12,
+        "BaseInterval": 2000,
+        "Steps": 2,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:SteelArrowtips",
+              "Quantity": 4
+            },
+            {
+              "Item": "MelvorBase:HeadlessArrows",
+              "Quantity": 4
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:SteelArrows",
+            "Quantity": 4,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fletching",
+                "Component": "Experience"
+              },
+              "Level": 25,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:WillowBow": {
+        "BaseExperience": 32,
+        "BaseInterval": 2000,
+        "Steps": 5,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:WillowLog",
+              "Quantity": 2
+            },
+            {
+              "Item": "MelvorBase:Bowstring",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:WillowBow",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fletching",
+                "Component": "Experience"
+              },
+              "Level": 30,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:MapleBow": {
+        "BaseExperience": 58,
+        "BaseInterval": 2000,
+        "Steps": 6,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:MapleLog",
+              "Quantity": 2
+            },
+            {
+              "Item": "MelvorBase:Bowstring",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:MapleBow",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fletching",
+                "Component": "Experience"
+              },
+              "Level": 45,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:YewBow": {
+        "BaseExperience": 118,
+        "BaseInterval": 2000,
+        "Steps": 7,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:YewLog",
+              "Quantity": 2
+            },
+            {
+              "Item": "MelvorBase:Bowstring",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:YewBow",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fletching",
+                "Component": "Experience"
+              },
+              "Level": 60,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:AirRune": {
+        "BaseExperience": 2,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RuneEssence",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:AirRune",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Runecrafting",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:MindRune": {
+        "BaseExperience": 2,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RuneEssence",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:MindRune",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Runecrafting",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:BodyRune": {
+        "BaseExperience": 6,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RuneEssence",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:BodyRune",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Runecrafting",
+                "Component": "Experience"
+              },
+              "Level": 35,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:ChaosRune": {
+        "BaseExperience": 5,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RuneEssence",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:ChaosRune",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Runecrafting",
+                "Component": "Experience"
+              },
+              "Level": 25,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:DeathRune": {
+        "BaseExperience": 8,
+        "BaseInterval": 2000,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RuneEssence",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:DeathRune",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Runecrafting",
+                "Component": "Experience"
+              },
+              "Level": 45,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:FireWizardHat": {
+        "BaseExperience": 30,
+        "BaseInterval": 2000,
+        "Steps": 4,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Wool",
+              "Quantity": 3
+            },
+            {
+              "Item": "MelvorBase:FireRune",
+              "Quantity": 16
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:FireWizardHat",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Runecrafting",
+                "Component": "Experience"
+              },
+              "Level": 25,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:FireWizardRobes": {
+        "BaseExperience": 48,
+        "BaseInterval": 2000,
+        "Steps": 6,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Wool",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:FireRune",
+              "Quantity": 24
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:FireWizardRobes",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Runecrafting",
+                "Component": "Experience"
+              },
+              "Level": 33,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:CactiFilter": {
+        "BaseExperience": 33,
+        "BaseInterval": 2000,
+        "Steps": 5,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Wool",
+              "Quantity": 4
+            },
+            {
+              "Item": "MelvorBase:SilkbackFibre",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:SiltWebbing",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:CactiFilter",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 38
+            }
+          }
+        ]
+      },
+      "MelvorBase:FilteredVial": {
+        "BaseExperience": 33,
+        "BaseInterval": 2000,
+        "Steps": 5,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:EmptyVial",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:CactiFilter",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:FilteredVial",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 38
+            }
+          }
+        ]
+      },
+      "MelvorBase:GasMask": {
+        "BaseExperience": 33,
+        "BaseInterval": 2000,
+        "Steps": 10,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Wool",
+              "Quantity": 4
+            },
+            {
+              "Item": "MelvorBase:SilkbackFibre",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:Leather",
+              "Quantity": 3
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:GasMask",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Crafting",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 40
+            }
+          }
+        ]
+      },
+      "MelvorBase:StonehopperGloves": {
+        "BaseExperience": 33,
+        "BaseInterval": 2000,
+        "Steps": 15,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:CarefulExtractorGloves",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:MithrilBar",
+              "Quantity": 25
+            },
+            {
+              "Item": "MelvorBase:GreenToadskin",
+              "Quantity": 25
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:StonehopperGloves",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Beastcrafting",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 20
+            }
+          }
+        ]
+      },
+      "MelvorBase:IvoryAthenaeumRobes": {
+        "BaseExperience": 86,
+        "BaseInterval": 2000,
+        "Steps": 6,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Silk",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:BodyRune",
+              "Quantity": 30
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:IvoryAthenaeumRobes",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Runecrafting",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 50
+            }
+          }
+        ]
+      },
+      "MelvorBase:IvoryAthenaeumBottoms": {
+        "BaseExperience": 86,
+        "BaseInterval": 2000,
+        "Steps": 6,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Silk",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:BodyRune",
+              "Quantity": 30
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:IvoryAthenaeumBottoms",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Runecrafting",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 50
+            }
+          }
+        ]
+      },
+      "MelvorBase:IvoryAthenaeumHood": {
+        "BaseExperience": 86,
+        "BaseInterval": 2000,
+        "Steps": 6,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Silk",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:BodyRune",
+              "Quantity": 30
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:IvoryAthenaeumHood",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Runecrafting",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 50
+            }
+          }
+        ]
+      }
+    },
+    "MiningRecipe": {
+      "MelvorBase:Stone": {
+        "BaseExperience": 3,
+        "BaseInterval": 1500,
+        "Product": {
+          "Item": "MelvorBase:Stone",
+          "Quantity": 1
+        },
+        "BaseProductChance": 0.4,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Mining",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:CopperOre": {
+        "BaseExperience": 6,
+        "BaseInterval": 1500,
+        "Product": {
+          "Item": "MelvorBase:CopperOre",
+          "Quantity": 1
+        },
+        "BaseProductChance": 0.3,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Mining",
+                "Component": "Experience"
+              },
+              "Level": 5,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:RuneEssence": {
+        "BaseExperience": 5,
+        "BaseInterval": 1500,
+        "Product": {
+          "Item": "MelvorBase:RuneEssence",
+          "Quantity": 2
+        },
+        "BaseProductChance": 0.3333,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Mining",
+                "Component": "Experience"
+              },
+              "Level": 8,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:IronOre": {
+        "BaseExperience": 10,
+        "BaseInterval": 1500,
+        "Product": {
+          "Item": "MelvorBase:IronOre",
+          "Quantity": 1
+        },
+        "BaseProductChance": 0.24,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Mining",
+                "Component": "Experience"
+              },
+              "Level": 10,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:Coal": {
+        "BaseExperience": 10,
+        "BaseInterval": 1500,
+        "Product": {
+          "Item": "MelvorBase:Coal",
+          "Quantity": 1
+        },
+        "BaseProductChance": 0.33,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Mining",
+                "Component": "Experience"
+              },
+              "Level": 25,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:MithrilOre": {
+        "BaseExperience": 22,
+        "BaseInterval": 1500,
+        "Product": {
+          "Item": "MelvorBase:MithrilOre",
+          "Quantity": 1
+        },
+        "BaseProductChance": 0.15,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Mining",
+                "Component": "Experience"
+              },
+              "Level": 35,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:AdamantiteOre": {
+        "BaseExperience": 34,
+        "BaseInterval": 1500,
+        "Product": {
+          "Item": "MelvorBase:AdamantiteOre",
+          "Quantity": 1
+        },
+        "BaseProductChance": 0.125,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Mining",
+                "Component": "Experience"
+              },
+              "Level": 45,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:RuniteOre": {
+        "BaseExperience": 50,
+        "BaseInterval": 1500,
+        "Product": {
+          "Item": "MelvorBase:RuniteOre",
+          "Quantity": 1
+        },
+        "BaseProductChance": 0.1,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Mining",
+                "Component": "Experience"
+              },
+              "Level": 55,
+              "IsOr": false
+            }
+          }
+        ]
+      }
+    },
+    "WoodcuttingRecipe": {
+      "MelvorBase:NormalTree": {
+        "BaseExperience": 3,
+        "BaseInterval": 1000,
+        "Product": {
+          "Item": "MelvorBase:NormalLog",
+          "Quantity": 1
+        },
+        "BaseMaxHealth": 3,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Woodcutting",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:OakTree": {
+        "BaseExperience": 8,
+        "BaseInterval": 1000,
+        "Product": {
+          "Item": "MelvorBase:OakLog",
+          "Quantity": 1
+        },
+        "BaseMaxHealth": 4,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Woodcutting",
+                "Component": "Experience"
+              },
+              "Level": 10,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:FlaxBush": {
+        "BaseExperience": 3,
+        "BaseInterval": 1000,
+        "Product": {
+          "Item": "MelvorBase:Flax",
+          "Quantity": 1
+        },
+        "BaseMaxHealth": 2,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Woodcutting",
+                "Component": "Experience"
+              },
+              "Level": 5,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:WillowTree": {
+        "BaseExperience": 17,
+        "BaseInterval": 1000,
+        "Product": {
+          "Item": "MelvorBase:WillowLog",
+          "Quantity": 1
+        },
+        "BaseMaxHealth": 5,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Woodcutting",
+                "Component": "Experience"
+              },
+              "Level": 25,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:TeakTree": {
+        "BaseExperience": 22,
+        "BaseInterval": 1000,
+        "Product": {
+          "Item": "MelvorBase:TeakLog",
+          "Quantity": 1
+        },
+        "BaseMaxHealth": 6,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Woodcutting",
+                "Component": "Experience"
+              },
+              "Level": 35,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:MapleTree": {
+        "BaseExperience": 35,
+        "BaseInterval": 1000,
+        "Product": {
+          "Item": "MelvorBase:MapleLog",
+          "Quantity": 1
+        },
+        "BaseMaxHealth": 8,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Woodcutting",
+                "Component": "Experience"
+              },
+              "Level": 45,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:MahoganyTree": {
+        "BaseExperience": 51,
+        "BaseInterval": 1000,
+        "Product": {
+          "Item": "MelvorBase:MahoganyLog",
+          "Quantity": 1
+        },
+        "BaseMaxHealth": 10,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Woodcutting",
+                "Component": "Experience"
+              },
+              "Level": 55,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:YewTree": {
+        "BaseExperience": 83,
+        "BaseInterval": 1000,
+        "Product": {
+          "Item": "MelvorBase:YewLog",
+          "Quantity": 1
+        },
+        "BaseMaxHealth": 14,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Woodcutting",
+                "Component": "Experience"
+              },
+              "Level": 60,
+              "IsOr": false
+            }
+          }
+        ]
+      }
+    },
+    "FiremakingRecipe": {
+      "MelvorBase:NormalLog": {
+        "BaseExperience": 6,
+        "BaseInterval": 4000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:NormalLog",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Ash",
+            "Quantity": 2,
+            "Chance": 0.25
+          },
+          {
+            "Item": "MelvorBase:Charcoal",
+            "Quantity": 2,
+            "Chance": 0.1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Firemaking",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:OakLog": {
+        "BaseExperience": 15,
+        "BaseInterval": 6000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:OakLog",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Ash",
+            "Quantity": 2,
+            "Chance": 0.25
+          },
+          {
+            "Item": "MelvorBase:Charcoal",
+            "Quantity": 2,
+            "Chance": 0.1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Firemaking",
+                "Component": "Experience"
+              },
+              "Level": 10,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:WillowLog": {
+        "BaseExperience": 33,
+        "BaseInterval": 8000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:WillowLog",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Ash",
+            "Quantity": 3,
+            "Chance": 0.25
+          },
+          {
+            "Item": "MelvorBase:Charcoal",
+            "Quantity": 3,
+            "Chance": 0.1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Firemaking",
+                "Component": "Experience"
+              },
+              "Level": 25,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:TeakLog": {
+        "BaseExperience": 47,
+        "BaseInterval": 10000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:TeakLog",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Ash",
+            "Quantity": 4,
+            "Chance": 0.25
+          },
+          {
+            "Item": "MelvorBase:Charcoal",
+            "Quantity": 4,
+            "Chance": 0.1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Firemaking",
+                "Component": "Experience"
+              },
+              "Level": 35,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:MapleLog": {
+        "BaseExperience": 82,
+        "BaseInterval": 12000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:MapleLog",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Ash",
+            "Quantity": 5,
+            "Chance": 0.25
+          },
+          {
+            "Item": "MelvorBase:Charcoal",
+            "Quantity": 5,
+            "Chance": 0.1
+          },
+          {
+            "Item": "MelvorBase:Soot",
+            "Quantity": 12,
+            "Chance": 0.05
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Firemaking",
+                "Component": "Experience"
+              },
+              "Level": 45,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:MahoganyLog": {
+        "BaseExperience": 130,
+        "BaseInterval": 14000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:MahoganyLog",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Ash",
+            "Quantity": 6,
+            "Chance": 0.25
+          },
+          {
+            "Item": "MelvorBase:Charcoal",
+            "Quantity": 6,
+            "Chance": 0.1
+          },
+          {
+            "Item": "MelvorBase:Soot",
+            "Quantity": 14,
+            "Chance": 0.1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Firemaking",
+                "Component": "Experience"
+              },
+              "Level": 55,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SteelLanternLit": {
+        "BaseExperience": 14,
+        "BaseInterval": 4000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:SteelLantern",
+              "Quantity": 10
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:SteelLanternLit",
+            "Quantity": 10,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Firemaking",
+                "Component": "Experience"
+              },
+              "Level": 30,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:StonehopperSmokeOut": {
+        "BaseExperience": 174,
+        "BaseInterval": 20000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:TeakLog",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:AmbervineLeaf",
+              "Quantity": 20
+            },
+            {
+              "Item": "MelvorBase:NomelHerb",
+              "Quantity": 20
+            },
+            {
+              "Item": "MelvorBase:ToxicResin",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Ash",
+            "Quantity": 10,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Firemaking",
+                "Component": "Experience"
+              },
+              "Level": 42,
+              "IsOr": false
+            }
+          }
+        ]
+      }
+    },
+    "FishingRecipe": {
+      "MelvorBase:ShallowPools": {
+        "BaseExperience": 8,
+        "BaseMinInterval": 4000,
+        "BaseMaxInterval": 8000,
+        "FishChance": 0.8,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fishing",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:CalmShallows": {
+        "BaseExperience": 13,
+        "BaseMinInterval": 5000,
+        "BaseMaxInterval": 11000,
+        "FishChance": 0.8,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fishing",
+                "Component": "Experience"
+              },
+              "Level": 6,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:QuietBend": {
+        "BaseExperience": 17,
+        "BaseMinInterval": 6000,
+        "BaseMaxInterval": 12000,
+        "FishChance": 0.8,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fishing",
+                "Component": "Experience"
+              },
+              "Level": 12,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:PebbleBank": {
+        "BaseExperience": 35,
+        "BaseMinInterval": 8000,
+        "BaseMaxInterval": 16000,
+        "FishChance": 0.9,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fishing",
+                "Component": "Experience"
+              },
+              "Level": 23,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:RapidRuns": {
+        "BaseExperience": 54,
+        "BaseMinInterval": 9000,
+        "BaseMaxInterval": 17000,
+        "FishChance": 0.9,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fishing",
+                "Component": "Experience"
+              },
+              "Level": 39,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:RockyShores": {
+        "BaseExperience": 68,
+        "BaseMinInterval": 6000,
+        "BaseMaxInterval": 22000,
+        "FishChance": 0.9,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fishing",
+                "Component": "Experience"
+              },
+              "Level": 44,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SeaEdge": {
+        "BaseExperience": 96,
+        "BaseMinInterval": 9000,
+        "BaseMaxInterval": 19000,
+        "FishChance": 0.9,
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Fishing",
+                "Component": "Experience"
+              },
+              "Level": 55,
+              "IsOr": false
+            }
+          }
+        ]
+      }
+    },
+    "CookingRecipe": {
+      "MelvorBase:Shrimp": {
+        "BaseExperience": 5,
+        "BaseInterval": 3000,
+        "Difficulty": 31,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RawShrimp",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Shrimp",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Cooking",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:Sardine": {
+        "BaseExperience": 10,
+        "BaseInterval": 3000,
+        "Difficulty": 38,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RawSardine",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Sardine",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Cooking",
+                "Component": "Experience"
+              },
+              "Level": 6,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:Herring": {
+        "BaseExperience": 10,
+        "BaseInterval": 3000,
+        "Difficulty": 75,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RawHerring",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Herring",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Cooking",
+                "Component": "Experience"
+              },
+              "Level": 12,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:Trout": {
+        "BaseExperience": 21,
+        "BaseInterval": 3000,
+        "Difficulty": 112,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RawTrout",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Trout",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Cooking",
+                "Component": "Experience"
+              },
+              "Level": 23,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:Salmon": {
+        "BaseExperience": 29,
+        "BaseInterval": 3000,
+        "Difficulty": 157,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RawSalmon",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Salmon",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Cooking",
+                "Component": "Experience"
+              },
+              "Level": 39,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:Lobster": {
+        "BaseExperience": 39,
+        "BaseInterval": 3000,
+        "Difficulty": 185,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RawLobster",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:Lobster",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Cooking",
+                "Component": "Experience"
+              },
+              "Level": 44,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SeaBream": {
+        "BaseExperience": 45,
+        "BaseInterval": 3000,
+        "Difficulty": 222,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:RawSeaBream",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:SeaBream",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Cooking",
+                "Component": "Experience"
+              },
+              "Level": 55,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:StrawberryCake": {
+        "BaseExperience": 52,
+        "BaseInterval": 3000,
+        "Difficulty": 124,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:CakeBase",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:Strawberry",
+              "Quantity": 8
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:StrawberryCake",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Cooking",
+                "Component": "Experience"
+              },
+              "Level": 23,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:ReliefRationsMeat": {
+        "BaseExperience": 180,
+        "BaseInterval": 3000,
+        "Difficulty": 1,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Beef",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:Chicken",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:BeefSandwich",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:ChickenSandwich",
+              "Quantity": 5
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:ReliefRationsMeat",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Cooking",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 40
+            }
+          }
+        ]
+      },
+      "MelvorBase:ReliefRationsSeafood": {
+        "BaseExperience": 150,
+        "BaseInterval": 3000,
+        "Difficulty": 1,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Pike",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:SalmonSoup",
+              "Quantity": 5
+            },
+            {
+              "Item": "MelvorBase:TroutSushi",
+              "Quantity": 10
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:ReliefRationsSeafood",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Cooking",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 40
+            }
+          }
+        ]
+      },
+      "MelvorBase:ReliefRationsVeggie": {
+        "BaseExperience": 80,
+        "BaseInterval": 3000,
+        "Difficulty": 1,
+        "Steps": 1,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Corn",
+              "Quantity": 25
+            },
+            {
+              "Item": "MelvorBase:Potato",
+              "Quantity": 25
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:ReliefRationsVeggie",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Cooking",
+                "Component": "Experience"
+              },
+              "IsOr": false,
+              "Level": 40
+            }
+          }
+        ]
+      }
+    },
+    "FarmingRecipe": {
+      "MelvorBase:Potato": {
+        "BaseExperience": 34,
+        "BaseInterval": 5400000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:PotatoSeed",
+              "Quantity": 3
+            }
+          ],
+          "Currencies": []
+        },
+        "Product": {
+          "Item": "MelvorBase:Potato",
+          "Quantity": 50
+        },
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Farming",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:PenrilHerb": {
+        "BaseExperience": 47,
+        "BaseInterval": 7200000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:PenrilHerbSeed",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Product": {
+          "Item": "MelvorBase:PenrilHerb",
+          "Quantity": 100
+        },
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Farming",
+                "Component": "Experience"
+              },
+              "Level": 5,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SourweedHerb": {
+        "BaseExperience": 86,
+        "BaseInterval": 10800000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:SourweedHerbSeed",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Product": {
+          "Item": "MelvorBase:SourweedHerb",
+          "Quantity": 100
+        },
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Farming",
+                "Component": "Experience"
+              },
+              "Level": 15,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:MantalymeHerb": {
+        "BaseExperience": 133,
+        "BaseInterval": 14400000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:MantalymeHerbSeed",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Product": {
+          "Item": "MelvorBase:MantalymeHerb",
+          "Quantity": 100
+        },
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Farming",
+                "Component": "Experience"
+              },
+              "Level": 25,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:NomelHerb": {
+        "BaseExperience": 185,
+        "BaseInterval": 18000000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:NomelHerbSeed",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Product": {
+          "Item": "MelvorBase:NomelHerb",
+          "Quantity": 100
+        },
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Farming",
+                "Component": "Experience"
+              },
+              "Level": 35,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:Wheat": {
+        "BaseExperience": 30,
+        "BaseInterval": 14400000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:WheatSeed",
+              "Quantity": 2
+            }
+          ],
+          "Currencies": []
+        },
+        "Product": {
+          "Item": "MelvorBase:Wheat",
+          "Quantity": 500
+        },
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Farming",
+                "Component": "Experience"
+              },
+              "Level": 10,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:Strawberry": {
+        "BaseExperience": 95,
+        "BaseInterval": 10800000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:StrawberrySeed",
+              "Quantity": 3
+            }
+          ],
+          "Currencies": []
+        },
+        "Product": {
+          "Item": "MelvorBase:Strawberry",
+          "Quantity": 50
+        },
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Farming",
+                "Component": "Experience"
+              },
+              "Level": 21,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SuperCompost": {
+        "BaseExperience": 9,
+        "BaseInterval": 86400000,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:Corn",
+              "Quantity": 100
+            },
+            {
+              "Item": "MelvorBase:Charcoal",
+              "Quantity": 20
+            }
+          ],
+          "Currencies": []
+        },
+        "Product": {
+          "Item": "MelvorBase:SuperCompost",
+          "Quantity": 15
+        },
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Farming",
+                "Component": "Experience"
+              },
+              "Level": 40,
+              "IsOr": false
+            }
+          }
+        ]
+      }
+    },
+    "RanchingAnimal": {
+      "MelvorBase:Sheep": {
+        "BaseExperience": 34,
+        "Products": [
+          {
+            "Item": "MelvorBase:Wool",
+            "Quantity": 4
+          },
+          {
+            "Item": "MelvorBase:RawMeat",
+            "Quantity": 2
+          },
+          {
+            "Item": "MelvorBase:Fertiliser",
+            "Quantity": 2
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Ranching",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ],
+        "ProductInterval": 3600000,
+        "PurchaseCosts": {
+          "Items": [],
+          "Currencies": [
+            {
+              "Currency": "MelvorBase:GoldPieces",
+              "Quantity": 13000
+            }
+          ]
+        },
+        "Eats": []
+      },
+      "MelvorBase:Cow": {
+        "BaseExperience": 37,
+        "Products": [
+          {
+            "Item": "MelvorBase:Milk",
+            "Quantity": 3
+          },
+          {
+            "Item": "MelvorBase:Cowhide",
+            "Quantity": 2
+          },
+          {
+            "Item": "MelvorBase:RawBeef",
+            "Quantity": 2
+          },
+          {
+            "Item": "MelvorBase:Fertiliser",
+            "Quantity": 3
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Ranching",
+                "Component": "Experience"
+              },
+              "Level": 15,
+              "IsOr": false
+            }
+          }
+        ],
+        "ProductInterval": 3600000,
+        "PurchaseCosts": {
+          "Items": [],
+          "Currencies": [
+            {
+              "Currency": "MelvorBase:GoldPieces",
+              "Quantity": 24000
+            }
+          ]
+        },
+        "Eats": []
+      },
+      "MelvorBase:Chicken": {
+        "BaseExperience": 31,
+        "Products": [
+          {
+            "Item": "MelvorBase:Egg",
+            "Quantity": 2
+          },
+          {
+            "Item": "MelvorBase:Feathers",
+            "Quantity": 4
+          },
+          {
+            "Item": "MelvorBase:RawChicken",
+            "Quantity": 1
+          },
+          {
+            "Item": "MelvorBase:Fertiliser",
+            "Quantity": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Ranching",
+                "Component": "Experience"
+              },
+              "Level": 5,
+              "IsOr": false
+            }
+          }
+        ],
+        "ProductInterval": 3600000,
+        "PurchaseCosts": {
+          "Items": [],
+          "Currencies": [
+            {
+              "Currency": "MelvorBase:GoldPieces",
+              "Quantity": 6000
+            }
+          ]
+        },
+        "Eats": [
+          {
+            "Item": "MelvorBase:Grain",
+            "Quantity": 10
+          }
+        ]
+      },
+      "MelvorBase:Bee": {
+        "BaseExperience": 6,
+        "Products": [
+          {
+            "Item": "MelvorBase:Honey",
+            "Quantity": 1
+          },
+          {
+            "Item": "MelvorBase:Beeswax",
+            "Quantity": 2
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Ranching",
+                "Component": "Experience"
+              },
+              "Level": 25,
+              "IsOr": false
+            }
+          }
+        ],
+        "ProductInterval": 3600000,
+        "PurchaseCosts": {
+          "Items": [],
+          "Currencies": [
+            {
+              "Currency": "MelvorBase:GoldPieces",
+              "Quantity": 2000
+            }
+          ]
+        },
+        "Eats": [
+          {
+            "Item": "MelvorBase:AmbervineLeaf",
+            "Quantity": 2
+          }
+        ]
+      },
+      "MelvorBase:Silkworm": {
+        "BaseExperience": 8,
+        "Products": [
+          {
+            "Item": "MelvorBase:Silk",
+            "Quantity": 3
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Ranching",
+                "Component": "Experience"
+              },
+              "Level": 45,
+              "IsOr": false
+            }
+          }
+        ],
+        "ProductInterval": 3600000,
+        "PurchaseCosts": {
+          "Items": [],
+          "Currencies": [
+            {
+              "Currency": "MelvorBase:GoldPieces",
+              "Quantity": 1000
+            }
+          ]
+        },
+        "Eats": [
+          {
+            "Item": "MelvorBase:AmbervineLeaf",
+            "Quantity": 2
+          }
+        ]
+      }
+    },
+    "HerbloreRecipe": {
+      "MelvorBase:MiningPotionP1A": {
+        "BaseExperience": 3,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:EmptyVial",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:PenrilHerb",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:Clay",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:MiningPotionP1A",
+            "Quantity": 10,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Herblore",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:WoodcuttingPotionP1A": {
+        "BaseExperience": 3,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:EmptyVial",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:PenrilHerb",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:Stick",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:WoodcuttingPotionP1A",
+            "Quantity": 15,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Herblore",
+                "Component": "Experience"
+              },
+              "Level": 1,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:SmithingPotionP1A": {
+        "BaseExperience": 6,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:EmptyVial",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:SourweedHerb",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:Coal",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:SmithingPotionP1A",
+            "Quantity": 10,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Herblore",
+                "Component": "Experience"
+              },
+              "Level": 15,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:RunecraftingPotionP1A": {
+        "BaseExperience": 7,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:EmptyVial",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:SourweedHerb",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:MindRune",
+              "Quantity": 1
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:RunecraftingPotionP1A",
+            "Quantity": 10,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Herblore",
+                "Component": "Experience"
+              },
+              "Level": 15,
+              "IsOr": false
+            }
+          }
+        ]
+      },
+      "MelvorBase:TrueShotPotion": {
+        "BaseExperience": 4,
+        "Steps": 0,
+        "Ingredients": {
+          "Items": [
+            {
+              "Item": "MelvorBase:EmptyVial",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:NomelHerb",
+              "Quantity": 1
+            },
+            {
+              "Item": "MelvorBase:SpikemossLeaf",
+              "Quantity": 4
+            },
+            {
+              "Item": "MelvorBase:ToxicButterflyinaJar",
+              "Quantity": 4
+            }
+          ],
+          "Currencies": []
+        },
+        "Products": [
+          {
+            "Item": "MelvorBase:TrueShotPotion",
+            "Quantity": 1,
+            "Chance": 1
+          }
+        ],
+        "Requirements": [
+          {
+            "Type": "MelvorBase:Level",
+            "Data": {
+              "Component": {
+                "Entity": "MelvorBase:Herblore",
+                "Component": "Experience"
+              },
+              "Level": 45,
+              "IsOr": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  "per_stage_results": {
+    "woodcutting_opening": {
+      "stage": "1 to 8",
+      "xp": 801,
+      "active_seconds": 801.0,
+      "effective_xp_per_hour": 3600.0,
+      "normal_logs": 267,
+      "base_probability_at_least_one_bird_nest": 0.86534,
+      "normal_logs_to_sell_for_shop": 84
+    },
+    "smithing_opening": {
+      "stage": "1 to 5",
+      "xp": 390,
+      "active_seconds": 642.2,
+      "effective_xp_per_hour": 2186.235,
+      "stone": 130,
+      "stone_swords": 14,
+      "stone_gear_crafts": 34,
+      "incidental_mining_xp": 390,
+      "expected_mining_seconds": 382.2,
+      "smithing_seconds": 260,
+      "order": [
+        "Mine 28 Stone for Mining 2",
+        "Smith 14 Stone Swords for Smithing 2",
+        "Mine 102 Stone",
+        "Make 34 Stone Gloves, Helmets or Boots in total"
+      ],
+      "molten_glass_alternative": {
+        "starting_smithing_xp": 84,
+        "glass": 152,
+        "sand_gp": 760,
+        "crafting_seconds": 380,
+        "stone_option_seconds_after_level_2": 503.88,
+        "break_even_gp_per_hour": 22085.89
+      }
+    },
+    "cooking_shrimp": {
+      "stage": "Cooking to 6",
+      "xp": 515,
+      "active_seconds": 1498.615,
+      "effective_xp_per_hour": 1237.142,
+      "expected_raw_needed": 142.725,
+      "successful_cooks": 103,
+      "expected_fishing_casts": 178.407,
+      "expected_fishing_seconds": 1070.439,
+      "expected_cooking_seconds": 428.176,
+      "expected_fishing_xp": 1427.253,
+      "expected_extra_raw_shrimp": 0,
+      "start_xp": 0,
+      "end_xp": 515
+    },
+    "cooking_sardine": {
+      "stage": "Cooking to 15",
+      "xp": 1900,
+      "active_seconds": 5876.763,
+      "effective_xp_per_hour": 1163.906,
+      "expected_raw_needed": 255.511,
+      "successful_cooks": 190,
+      "expected_fishing_casts": 638.779,
+      "expected_fishing_seconds": 5110.229,
+      "expected_cooking_seconds": 766.534,
+      "expected_fishing_xp": 8304.122,
+      "expected_extra_raw_shrimp": 255.511,
+      "start_xp": 515,
+      "end_xp": 2415
+    },
+    "cooking_mixed": {
+      "stage": "Cooking 6 to 15",
+      "xp": 1900,
+      "active_seconds": 4332.712,
+      "effective_xp_per_hour": 1578.688,
+      "successful_cooks": {
+        "Sardine": 124,
+        "Shrimp": 132
+      },
+      "expected_raw_needed": {
+        "Sardine": 166.743,
+        "Shrimp": 165.874
+      },
+      "expected_fishing_casts": 416.858,
+      "expected_fishing_seconds": 3334.861,
+      "expected_cooking_seconds": 997.852,
+      "expected_fishing_xp": 5419.149,
+      "end_xp": 2415
+    },
+    "cooking_early_gate": {
+      "raw_shrimp": 20,
+      "expected_fishing_seconds": 150.0,
+      "successful_shrimp_for_combat": 10
+    },
+    "first_tools": {
+      "CopperPickaxeHead": {
+        "copper_bars": 15,
+        "gold_pieces": 1000,
+        "active_seconds": 94.493,
+        "active_seconds_including_gp_at_10511_per_hour": 436.991,
+        "seconds_saved_per_copper_ore": 0.7761,
+        "copper_ore_payback_without_gp": 122,
+        "copper_ore_payback_at_10511_gp_per_hour": 564
+      },
+      "CopperPickaxe": {
+        "copper_bars": 25,
+        "gold_pieces": 2000,
+        "active_seconds": 157.488,
+        "active_seconds_including_gp_at_10511_per_hour": 842.484
+      },
+      "CopperAxe": {
+        "copper_bars": 25,
+        "gold_pieces": 2000,
+        "active_seconds": 157.488,
+        "active_seconds_including_gp_at_10511_per_hour": 842.484
+      },
+      "CopperFishingRod": {
+        "copper_bars": 25,
+        "gold_pieces": 2000,
+        "active_seconds": 157.488,
+        "active_seconds_including_gp_at_10511_per_hour": 842.484
+      },
+      "CopperAnvil": {
+        "copper_bars": 25,
+        "gold_pieces": 2000,
+        "active_seconds": 157.488,
+        "active_seconds_including_gp_at_10511_per_hour": 842.484
+      }
+    },
+    "mining_copper_to_8": {
+      "stage": "Mining 5 to 8",
+      "xp": 414,
+      "active_seconds": 262.166,
+      "effective_xp_per_hour": 5684.959,
+      "copper_ore": 69,
+      "starting_xp": 390,
+      "ending_xp": 804
+    },
+    "first_runes": {
+      "stage": "Runecrafting 1 to 5",
+      "xp": 388,
+      "active_seconds": 695.178,
+      "effective_xp_per_hour": 2009.27,
+      "essence": 194,
+      "rune_crafts": 194,
+      "essence_breaks": 97,
+      "incidental_mining_xp": 485
+    },
+    "astrology": [
+      {
+        "stage": "Deedree",
+        "xp": 1156,
+        "active_seconds": 867.0,
+        "effective_xp_per_hour": 4800.0,
+        "actions": 289,
+        "target_level": 10,
+        "knowledge": 301.54,
+        "baseline_minor_nodes": 4,
+        "cumulative_xp": 1156
+      },
+      {
+        "stage": "Terra",
+        "xp": 1953,
+        "active_seconds": 837.0,
+        "effective_xp_per_hour": 8400.0,
+        "actions": 279,
+        "target_level": null,
+        "knowledge": 290.74,
+        "baseline_minor_nodes": 4,
+        "cumulative_xp": 3109
+      },
+      {
+        "stage": "Terra",
+        "xp": 4732,
+        "active_seconds": 2028.0,
+        "effective_xp_per_hour": 8400.0,
+        "actions": 676,
+        "target_level": 25,
+        "knowledge": 1020.82,
+        "baseline_minor_nodes": 4,
+        "cumulative_xp": 7841
+      },
+      {
+        "stage": "Ameria",
+        "xp": 14570,
+        "active_seconds": 4371.0,
+        "effective_xp_per_hour": 12000.0,
+        "actions": 1457,
+        "target_level": 35,
+        "knowledge": 1562.98,
+        "baseline_minor_nodes": 4,
+        "cumulative_xp": 22411
+      },
+      {
+        "stage": "Ceedyr",
+        "xp": 39108,
+        "active_seconds": 9777.0,
+        "effective_xp_per_hour": 14400.0,
+        "actions": 3259,
+        "target_level": 45,
+        "knowledge": 3509.14,
+        "baseline_minor_nodes": 4,
+        "cumulative_xp": 61519
+      },
+      {
+        "stage": "Iridan",
+        "xp": 4185,
+        "active_seconds": 837.0,
+        "effective_xp_per_hour": 18000.0,
+        "actions": 279,
+        "target_level": null,
+        "knowledge": 290.74,
+        "baseline_minor_nodes": 4,
+        "cumulative_xp": 65704
+      },
+      {
+        "stage": "Iridan",
+        "xp": 100935,
+        "active_seconds": 20187.0,
+        "effective_xp_per_hour": 18000.0,
+        "actions": 6729,
+        "target_level": 55,
+        "knowledge": 7558.06,
+        "baseline_minor_nodes": 4,
+        "cumulative_xp": 166639
+      },
+      {
+        "stage": "Syllia",
+        "xp": 5859,
+        "active_seconds": 837.0,
+        "effective_xp_per_hour": 25200.0,
+        "actions": 279,
+        "target_level": null,
+        "knowledge": 290.74,
+        "baseline_minor_nodes": 4,
+        "cumulative_xp": 172498
+      }
+    ],
+    "astrology_checkpoints": {
+      "through_terra_and_deedree_major": 1704.0,
+      "through_astrology_45_and_iridan_major": 18717.0,
+      "optional_syllia_major_after_iridan": 21024.0,
+      "four_new_slots_on_fresh_constellation": 837.0
+    },
+    "firemaking": [
+      {
+        "stage": "Firemaking to 10",
+        "xp": 1158,
+        "active_seconds": 1351.0,
+        "effective_xp_per_hour": 3085.714,
+        "logs": 193,
+        "fuel": "NormalLog",
+        "gathering_seconds": 579.0,
+        "burning_seconds": 772.0,
+        "start_xp": 0,
+        "end_xp": 1158,
+        "incidental_woodcutting_xp": 579
+      },
+      {
+        "stage": "Firemaking to 25",
+        "xp": 6690,
+        "active_seconds": 4460.0,
+        "effective_xp_per_hour": 5400.0,
+        "logs": 446,
+        "fuel": "OakLog",
+        "gathering_seconds": 1784.0,
+        "burning_seconds": 2676.0,
+        "start_xp": 1158,
+        "end_xp": 7848,
+        "incidental_woodcutting_xp": 3568
+      },
+      {
+        "stage": "Firemaking to 35",
+        "xp": 14586,
+        "active_seconds": 5746.0,
+        "effective_xp_per_hour": 9138.462,
+        "logs": 442,
+        "fuel": "WillowLog",
+        "gathering_seconds": 2210.0,
+        "burning_seconds": 3536.0,
+        "start_xp": 7848,
+        "end_xp": 22434,
+        "incidental_woodcutting_xp": 7514
+      },
+      {
+        "stage": "Firemaking to 42",
+        "xp": 23124,
+        "active_seconds": 7872.0,
+        "effective_xp_per_hour": 10575.0,
+        "logs": 492,
+        "fuel": "TeakLog",
+        "gathering_seconds": 2952.0,
+        "burning_seconds": 4920.0,
+        "start_xp": 22434,
+        "end_xp": 45558,
+        "incidental_woodcutting_xp": 10824
+      }
+    ],
+    "maple_bow_45_to_60": {
+      "stage": "Fletching 45 to 60",
+      "xp": 212280,
+      "active_seconds": 117120.0,
+      "effective_xp_per_hour": 6525.0,
+      "recipe": "MapleBow",
+      "crafts": 3660,
+      "logs": 7320,
+      "flax": 3660,
+      "bowstrings": 3660,
+      "log_gathering_seconds": 58560.0,
+      "flax_gathering_seconds": 7320.0,
+      "bowstring_processing_seconds": 7320.0,
+      "assembly_seconds": 43920.0,
+      "conditional_incidental_woodcutting_xp": 267180,
+      "conditional_incidental_crafting_xp": 7320
+    },
+    "maple_bow_45_to_50": {
+      "stage": "Fletching 45 to 50",
+      "xp": 39846,
+      "active_seconds": 21984.0,
+      "effective_xp_per_hour": 6525.0,
+      "recipe": "MapleBow",
+      "crafts": 687,
+      "logs": 1374,
+      "flax": 687,
+      "bowstrings": 687,
+      "log_gathering_seconds": 10992.0,
+      "flax_gathering_seconds": 1374.0,
+      "bowstring_processing_seconds": 1374.0,
+      "assembly_seconds": 8244.0,
+      "conditional_incidental_woodcutting_xp": 50151,
+      "conditional_incidental_crafting_xp": 1374
+    },
+    "maple_bow_50_to_60": {
+      "stage": "Fletching 50 to 60",
+      "xp": 172434,
+      "active_seconds": 95136.0,
+      "effective_xp_per_hour": 6525.0,
+      "recipe": "MapleBow",
+      "crafts": 2973,
+      "logs": 5946,
+      "flax": 2973,
+      "bowstrings": 2973,
+      "log_gathering_seconds": 47568.0,
+      "flax_gathering_seconds": 5946.0,
+      "bowstring_processing_seconds": 5946.0,
+      "assembly_seconds": 35676.0,
+      "conditional_incidental_woodcutting_xp": 217029,
+      "conditional_incidental_crafting_xp": 5946
+    },
+    "death_runes_45_to_50": {
+      "stage": "Runecrafting 45 to 50",
+      "xp": 39824,
+      "active_seconds": 17838.124,
+      "effective_xp_per_hour": 8037.078,
+      "essence": 4978,
+      "essence_breaks": 2489,
+      "incidental_mining_xp": 12445
+    },
+    "agility_paths": [
+      {
+        "path": "Climb1SimplePath",
+        "requirements": "Agility 1",
+        "base_experience": 3,
+        "base_seconds": 5.0,
+        "obstacle_seconds": [
+          2.0,
+          3.0
+        ],
+        "obstacle_difficulties": [
+          2,
+          3
+        ],
+        "maximum_unmitigated_failure_damage": 25,
+        "one_spawned_mark_reward_quantity": 1,
+        "base_mark_spawn_chance": 0.1,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 5.514,
+            "expected_xp_per_hour": 1958.804
+          },
+          {
+            "technique_level": 4,
+            "expected_seconds_per_completion": 5.0,
+            "expected_xp_per_hour": 2160.0
+          }
+        ]
+      },
+      {
+        "path": "Climb2SimplePath",
+        "requirements": "Agility 5",
+        "base_experience": 3,
+        "base_seconds": 6.0,
+        "obstacle_seconds": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "obstacle_difficulties": [
+          5,
+          4,
+          5
+        ],
+        "maximum_unmitigated_failure_damage": 32,
+        "one_spawned_mark_reward_quantity": 1,
+        "base_mark_spawn_chance": 0.1,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 7.657,
+            "expected_xp_per_hour": 1410.502
+          },
+          {
+            "technique_level": 6,
+            "expected_seconds_per_completion": 6.0,
+            "expected_xp_per_hour": 1800.0
+          }
+        ]
+      },
+      {
+        "path": "Climb3SimplePath",
+        "requirements": "Agility 10",
+        "base_experience": 13,
+        "base_seconds": 10.0,
+        "obstacle_seconds": [
+          4.0,
+          2.0,
+          4.0
+        ],
+        "obstacle_difficulties": [
+          6,
+          7,
+          8
+        ],
+        "maximum_unmitigated_failure_damage": 42,
+        "one_spawned_mark_reward_quantity": 2,
+        "base_mark_spawn_chance": 0.1,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 14.704,
+            "expected_xp_per_hour": 3182.898
+          },
+          {
+            "technique_level": 3,
+            "expected_seconds_per_completion": 13.194,
+            "expected_xp_per_hour": 3547.08
+          },
+          {
+            "technique_level": 9,
+            "expected_seconds_per_completion": 10.0,
+            "expected_xp_per_hour": 4680.0
+          }
+        ]
+      },
+      {
+        "path": "Climb3AdvancedPath",
+        "requirements": "Agility 10",
+        "base_experience": 10,
+        "base_seconds": 9.0,
+        "obstacle_seconds": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "obstacle_difficulties": [
+          7,
+          8,
+          7
+        ],
+        "maximum_unmitigated_failure_damage": 42,
+        "one_spawned_mark_reward_quantity": 2,
+        "base_mark_spawn_chance": 0.15,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 13.272,
+            "expected_xp_per_hour": 2712.532
+          },
+          {
+            "technique_level": 3,
+            "expected_seconds_per_completion": 11.91,
+            "expected_xp_per_hour": 3022.604
+          },
+          {
+            "technique_level": 9,
+            "expected_seconds_per_completion": 9.0,
+            "expected_xp_per_hour": 4000.0
+          }
+        ]
+      },
+      {
+        "path": "Jump1SimplePath",
+        "requirements": "Agility 10",
+        "base_experience": 8,
+        "base_seconds": 6.0,
+        "obstacle_seconds": [
+          2.0,
+          4.0
+        ],
+        "obstacle_difficulties": [
+          3,
+          4
+        ],
+        "maximum_unmitigated_failure_damage": 42,
+        "one_spawned_mark_reward_quantity": 1,
+        "base_mark_spawn_chance": 0.1,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 6.825,
+            "expected_xp_per_hour": 4219.512
+          },
+          {
+            "technique_level": 5,
+            "expected_seconds_per_completion": 6.0,
+            "expected_xp_per_hour": 4800.0
+          }
+        ]
+      },
+      {
+        "path": "Jump2SimplePath",
+        "requirements": "Agility 25",
+        "base_experience": 34,
+        "base_seconds": 14.0,
+        "obstacle_seconds": [
+          4.0,
+          5.0,
+          5.0
+        ],
+        "obstacle_difficulties": [
+          13,
+          14,
+          14
+        ],
+        "maximum_unmitigated_failure_damage": 72,
+        "one_spawned_mark_reward_quantity": 2,
+        "base_mark_spawn_chance": 0.15,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 28.861,
+            "expected_xp_per_hour": 4241.091
+          },
+          {
+            "technique_level": 9,
+            "expected_seconds_per_completion": 18.82,
+            "expected_xp_per_hour": 6503.852
+          },
+          {
+            "technique_level": 15,
+            "expected_seconds_per_completion": 14.0,
+            "expected_xp_per_hour": 8742.857
+          }
+        ]
+      },
+      {
+        "path": "Jump2AdvancedPath",
+        "requirements": "Agility 25",
+        "base_experience": 24,
+        "base_seconds": 11.0,
+        "obstacle_seconds": [
+          3.0,
+          3.0,
+          5.0
+        ],
+        "obstacle_difficulties": [
+          14,
+          15,
+          12
+        ],
+        "maximum_unmitigated_failure_damage": 72,
+        "one_spawned_mark_reward_quantity": 2,
+        "base_mark_spawn_chance": 0.2,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 21.384,
+            "expected_xp_per_hour": 4040.465
+          },
+          {
+            "technique_level": 10,
+            "expected_seconds_per_completion": 13.475,
+            "expected_xp_per_hour": 6412.016
+          },
+          {
+            "technique_level": 16,
+            "expected_seconds_per_completion": 11.0,
+            "expected_xp_per_hour": 7854.545
+          }
+        ]
+      },
+      {
+        "path": "Evade1SimplePath",
+        "requirements": "Agility 25",
+        "base_experience": 17,
+        "base_seconds": 7.0,
+        "obstacle_seconds": [
+          3.0,
+          4.0
+        ],
+        "obstacle_difficulties": [
+          3,
+          4
+        ],
+        "maximum_unmitigated_failure_damage": 72,
+        "one_spawned_mark_reward_quantity": 1,
+        "base_mark_spawn_chance": 0.15,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 8.022,
+            "expected_xp_per_hour": 7628.939
+          },
+          {
+            "technique_level": 5,
+            "expected_seconds_per_completion": 7.0,
+            "expected_xp_per_hour": 8742.857
+          }
+        ]
+      },
+      {
+        "path": "Climb4SimplePath",
+        "requirements": "Agility 30",
+        "base_experience": 55,
+        "base_seconds": 20.0,
+        "obstacle_seconds": [
+          5.0,
+          5.0,
+          6.0,
+          4.0
+        ],
+        "obstacle_difficulties": [
+          19,
+          18,
+          18,
+          18
+        ],
+        "maximum_unmitigated_failure_damage": 82,
+        "one_spawned_mark_reward_quantity": 3,
+        "base_mark_spawn_chance": 0.2,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 73.938,
+            "expected_xp_per_hour": 2677.937
+          },
+          {
+            "technique_level": 14,
+            "expected_seconds_per_completion": 28.215,
+            "expected_xp_per_hour": 7017.512
+          },
+          {
+            "technique_level": 20,
+            "expected_seconds_per_completion": 20.0,
+            "expected_xp_per_hour": 9900.0
+          }
+        ]
+      },
+      {
+        "path": "Climb4AdvancedPath",
+        "requirements": "Agility 30",
+        "base_experience": 52,
+        "base_seconds": 21.0,
+        "obstacle_seconds": [
+          5.0,
+          5.0,
+          5.0,
+          6.0
+        ],
+        "obstacle_difficulties": [
+          20,
+          19,
+          16,
+          19
+        ],
+        "maximum_unmitigated_failure_damage": 82,
+        "one_spawned_mark_reward_quantity": 3,
+        "base_mark_spawn_chance": 0.25,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 75.367,
+            "expected_xp_per_hour": 2483.861
+          },
+          {
+            "technique_level": 15,
+            "expected_seconds_per_completion": 27.539,
+            "expected_xp_per_hour": 6797.534
+          },
+          {
+            "technique_level": 21,
+            "expected_seconds_per_completion": 21.0,
+            "expected_xp_per_hour": 8914.286
+          }
+        ]
+      },
+      {
+        "path": "Evade2SimplePath",
+        "requirements": "Agility 40",
+        "base_experience": 74,
+        "base_seconds": 19.0,
+        "obstacle_seconds": [
+          4.0,
+          4.0,
+          6.0,
+          5.0
+        ],
+        "obstacle_difficulties": [
+          15,
+          12,
+          14,
+          14
+        ],
+        "maximum_unmitigated_failure_damage": 102,
+        "one_spawned_mark_reward_quantity": 3,
+        "base_mark_spawn_chance": 0.2,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 47.014,
+            "expected_xp_per_hour": 5666.365
+          },
+          {
+            "technique_level": 10,
+            "expected_seconds_per_completion": 25.533,
+            "expected_xp_per_hour": 10433.699
+          },
+          {
+            "technique_level": 16,
+            "expected_seconds_per_completion": 19.0,
+            "expected_xp_per_hour": 14021.053
+          }
+        ]
+      },
+      {
+        "path": "Evade2AdvancedPath",
+        "requirements": "Agility 40",
+        "base_experience": 102,
+        "base_seconds": 28.0,
+        "obstacle_seconds": [
+          7.0,
+          7.0,
+          7.0,
+          7.0
+        ],
+        "obstacle_difficulties": [
+          16,
+          13,
+          12,
+          15
+        ],
+        "maximum_unmitigated_failure_damage": 102,
+        "one_spawned_mark_reward_quantity": 4,
+        "base_mark_spawn_chance": 0.25,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 73.234,
+            "expected_xp_per_hour": 5014.042
+          },
+          {
+            "technique_level": 11,
+            "expected_seconds_per_completion": 35.932,
+            "expected_xp_per_hour": 10219.261
+          },
+          {
+            "technique_level": 17,
+            "expected_seconds_per_completion": 28.0,
+            "expected_xp_per_hour": 13114.286
+          }
+        ]
+      },
+      {
+        "path": "Jump3SimplePath",
+        "requirements": "Agility 45",
+        "base_experience": 91,
+        "base_seconds": 21.0,
+        "obstacle_seconds": [
+          5.0,
+          4.0,
+          5.0,
+          7.0
+        ],
+        "obstacle_difficulties": [
+          18,
+          19,
+          19,
+          16
+        ],
+        "maximum_unmitigated_failure_damage": 112,
+        "one_spawned_mark_reward_quantity": 3,
+        "base_mark_spawn_chance": 0.2,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 70.488,
+            "expected_xp_per_hour": 4647.588
+          },
+          {
+            "technique_level": 14,
+            "expected_seconds_per_completion": 28.086,
+            "expected_xp_per_hour": 11664.338
+          },
+          {
+            "technique_level": 20,
+            "expected_seconds_per_completion": 21.0,
+            "expected_xp_per_hour": 15600.0
+          }
+        ]
+      },
+      {
+        "path": "Jump3AdvancedPath",
+        "requirements": "Agility 45",
+        "base_experience": 92,
+        "base_seconds": 22.0,
+        "obstacle_seconds": [
+          4.0,
+          6.0,
+          7.0,
+          5.0
+        ],
+        "obstacle_difficulties": [
+          19,
+          20,
+          16,
+          17
+        ],
+        "maximum_unmitigated_failure_damage": 112,
+        "one_spawned_mark_reward_quantity": 3,
+        "base_mark_spawn_chance": 0.25,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 72.762,
+            "expected_xp_per_hour": 4551.813
+          },
+          {
+            "technique_level": 15,
+            "expected_seconds_per_completion": 27.343,
+            "expected_xp_per_hour": 12112.991
+          },
+          {
+            "technique_level": 21,
+            "expected_seconds_per_completion": 22.0,
+            "expected_xp_per_hour": 15054.545
+          }
+        ]
+      },
+      {
+        "path": "Climb5SimplePath",
+        "requirements": "Agility 50",
+        "base_experience": 185,
+        "base_seconds": 33.0,
+        "obstacle_seconds": [
+          7.0,
+          4.0,
+          6.0,
+          6.0,
+          4.0,
+          6.0
+        ],
+        "obstacle_difficulties": [
+          25,
+          23,
+          27,
+          23,
+          22,
+          24
+        ],
+        "maximum_unmitigated_failure_damage": 147,
+        "one_spawned_mark_reward_quantity": 5,
+        "base_mark_spawn_chance": 0.25,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 495.52,
+            "expected_xp_per_hour": 1344.043
+          },
+          {
+            "technique_level": 22,
+            "expected_seconds_per_completion": 42.907,
+            "expected_xp_per_hour": 15521.961
+          },
+          {
+            "technique_level": 28,
+            "expected_seconds_per_completion": 33.0,
+            "expected_xp_per_hour": 20181.818
+          }
+        ]
+      },
+      {
+        "path": "Climb5AdvancedPath",
+        "requirements": "Agility 50",
+        "base_experience": 196,
+        "base_seconds": 33.0,
+        "obstacle_seconds": [
+          4.0,
+          7.0,
+          7.0,
+          5.0,
+          6.0,
+          4.0
+        ],
+        "obstacle_difficulties": [
+          26,
+          24,
+          22,
+          24,
+          23,
+          22
+        ],
+        "maximum_unmitigated_failure_damage": 147,
+        "one_spawned_mark_reward_quantity": 5,
+        "base_mark_spawn_chance": 0.3,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 410.062,
+            "expected_xp_per_hour": 1720.714
+          },
+          {
+            "technique_level": 21,
+            "expected_seconds_per_completion": 43.75,
+            "expected_xp_per_hour": 16128.15
+          },
+          {
+            "technique_level": 27,
+            "expected_seconds_per_completion": 33.0,
+            "expected_xp_per_hour": 21381.818
+          }
+        ]
+      },
+      {
+        "path": "Balance1SimplePath",
+        "requirements": "Agility 55",
+        "base_experience": 74,
+        "base_seconds": 12.0,
+        "obstacle_seconds": [
+          6.0,
+          6.0
+        ],
+        "obstacle_difficulties": [
+          4,
+          5
+        ],
+        "maximum_unmitigated_failure_damage": 159,
+        "one_spawned_mark_reward_quantity": 2,
+        "base_mark_spawn_chance": 0.2,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 14.379,
+            "expected_xp_per_hour": 18527.402
+          },
+          {
+            "technique_level": 6,
+            "expected_seconds_per_completion": 12.0,
+            "expected_xp_per_hour": 22200.0
+          }
+        ]
+      },
+      {
+        "path": "Evade3SimplePath",
+        "requirements": "Agility 60",
+        "base_experience": 244,
+        "base_seconds": 32.0,
+        "obstacle_seconds": [
+          7.0,
+          8.0,
+          7.0,
+          5.0,
+          5.0
+        ],
+        "obstacle_difficulties": [
+          22,
+          20,
+          24,
+          21,
+          21
+        ],
+        "maximum_unmitigated_failure_damage": 171,
+        "one_spawned_mark_reward_quantity": 5,
+        "base_mark_spawn_chance": 0.25,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 245.586,
+            "expected_xp_per_hour": 3576.746
+          },
+          {
+            "technique_level": 19,
+            "expected_seconds_per_completion": 43.317,
+            "expected_xp_per_hour": 20278.527
+          },
+          {
+            "technique_level": 25,
+            "expected_seconds_per_completion": 32.0,
+            "expected_xp_per_hour": 27450.0
+          }
+        ]
+      },
+      {
+        "path": "Evade3AdvancedPath",
+        "requirements": "Agility 60",
+        "base_experience": 238,
+        "base_seconds": 31.0,
+        "obstacle_seconds": [
+          8.0,
+          4.0,
+          8.0,
+          6.0,
+          5.0
+        ],
+        "obstacle_difficulties": [
+          23,
+          21,
+          20,
+          22,
+          22
+        ],
+        "maximum_unmitigated_failure_damage": 171,
+        "one_spawned_mark_reward_quantity": 5,
+        "base_mark_spawn_chance": 0.3,
+        "fixed_technique_scenarios": [
+          {
+            "technique_level": 1,
+            "expected_seconds_per_completion": 231.667,
+            "expected_xp_per_hour": 3698.419
+          },
+          {
+            "technique_level": 18,
+            "expected_seconds_per_completion": 45.22,
+            "expected_xp_per_hour": 18947.367
+          },
+          {
+            "technique_level": 24,
+            "expected_seconds_per_completion": 31.0,
+            "expected_xp_per_hour": 27638.71
+          }
+        ]
+      }
+    ],
+    "farming_and_ranching": {
+      "grain_mill": {
+        "farming_level": 10,
+        "oak_logs": 750,
+        "stone": 750,
+        "molten_glass": 750,
+        "sand_gp": 3750,
+        "active_seconds_without_gp_or_gathering_bonuses": 7080.0,
+        "active_seconds_at_10511_gp_per_hour": 8364.368756540767
+      },
+      "potato_to_farming_5": {
+        "successful_harvests": 12,
+        "seeds_without_returns_or_preservation": 36,
+        "potatoes_at_base_yield": 600,
+        "two_plot_perfect_wall_clock_seconds": 32400,
+        "two_plot_gp": 6000,
+        "normal_plot_interval_seconds": 5400
+      },
+      "first_penril": {
+        "farm_level": 5,
+        "seeds": 2,
+        "plot_gp": 4000,
+        "base_wall_clock_seconds": 7200,
+        "base_yield": 100
+      },
+      "start_two_sheep": {
+        "land_gp": 5000,
+        "two_sheep_gp": 26000,
+        "enclosure_normal_logs": 200,
+        "land_purchase_count": 1,
+        "base_interval_seconds": 3600,
+        "base_wool_per_hour_two_sheep": 8,
+        "base_fertiliser_per_hour_two_sheep": 4
+      },
+      "silk_for_ivory_athenaeum": {
+        "ranching_level": 45,
+        "maple_logs_for_worm_enclosure_i": 750,
+        "base_silk_each_per_hour": 3,
+        "silk_needed": 15,
+        "body_runes_needed": 90,
+        "one_silkworm_base_wall_clock_seconds": 18000,
+        "maple_log_gathering_seconds_at_base": 6000.0
+      }
+    },
+    "quest_material_examples": {
+      "rocky_rumble": {
+        "steel_rock_anchors": 10,
+        "canyon_supports": 10,
+        "steel_bars_for_both": 200,
+        "willow_logs_for_supports": 100,
+        "rope_for_supports": 50,
+        "coal_for_anchors": 200,
+        "sulfur_for_volatile_runes": 125
+      },
+      "path_to_melvor": {
+        "bog_bloomer_base_glove_chance": 0.002,
+        "toadskin_for_gloves": 25,
+        "mithril_bars_for_gloves": 25,
+        "weighted_rock_net_crafting_level": 45,
+        "toad_hunting_level": 45,
+        "toxic_resin_for_three_smoke_outs": 3,
+        "copper_slayer_permit": {
+          "harvest_farm_completions": 10,
+          "satsgar_tasks": 5,
+          "gold_pieces": 25000,
+          "slayer_coins": 10000
+        }
+      },
+      "the_big_city": {
+        "sea_griffin_arrows": 100,
+        "adamant_arrowtips": 100,
+        "arrow_shafts": 100,
+        "sea_griffin_feathers": 100,
+        "toxic_butterflies": 4,
+        "nomel_herb": 1,
+        "spikemoss_leaves": 4,
+        "empty_vials": 1
+      }
+    }
+  },
+  "sources": [
+    {
+      "url": "https://steamdb.info/app/3218350/depots/#branches",
+      "role": "Public build ID"
+    },
+    {
+      "url": "https://news.melvoridle.com/game-update-v0-11-7-alpha/",
+      "role": "Official build notes"
+    },
+    {
+      "url": "https://melvor2.com/xp-table/",
+      "role": "XP comparison checked against installed StandardExperienceTable"
+    },
+    {
+      "url": "https://melvor2.wiki/w/Astrology/",
+      "role": "Launch-build comparison for node names and effects"
+    },
+    {
+      "url": "https://wikily.gg/melvor-idle-2/agility",
+      "role": "Early Access course-mechanics cross-reference, build identifier unavailable"
+    },
+    {
+      "url": "https://db.melvor.aevv.net/enemy/GiantChicken",
+      "role": "Combat drop cross-reference, build identifier unavailable"
+    },
+    {
+      "url": "https://playmelvor2.wiki/guides/act-1-act-2-quest-walkthrough",
+      "role": "Early Access quest cross-reference, build identifier unavailable"
+    },
+    {
+      "url": "https://melvoridle2.th.gl/db/shop/shoppurchase-unlockbonfire",
+      "role": "Bonfire display condition cross-reference, build identifier unavailable"
+    },
+    {
+      "url": "https://thegameswiki.com/melvor-idle-2/wiki/auto-eat",
+      "role": "Auto Eat interface cross-reference, build identifier unavailable"
+    }
+  ]
+}
