@@ -216,6 +216,71 @@ code { overflow-wrap: anywhere; }
 }
 .guide-footer { border-block-start: 1px solid var(--line); margin-block-start: 3rem; padding-block-start: 1rem; }
 
+.progression-phases {
+  padding-inline-start: 1.7rem;
+  margin-block: 1.25rem;
+}
+.progression-phases > li + li {
+  margin-block-start: 1.35rem;
+  padding-block-start: 1.35rem;
+  border-block-start: 1px solid var(--line);
+}
+.progression-phases > li::marker { color: var(--link); font-weight: 700; }
+.progression-phases h3 { margin-block-start: 0; }
+.progression-route > li > :is(h4, h5) {
+  margin: 0 0 0.5rem;
+  font: 500 1.4rem/1.2 var(--display);
+}
+.progression-route > li > p { margin-block: 0.4rem; }
+.progression-route + :is(h3, h4) { scroll-margin-block-start: 1.25rem; }
+.progression-branch {
+  margin-block: 1.4rem 0;
+  font-size: 1.0625rem;
+}
+.progression-actions {
+  max-inline-size: var(--measure);
+  margin-block: 0.6rem;
+}
+.progression-actions > div {
+  display: grid;
+  grid-template-columns: minmax(7.75rem, 24%) minmax(0, 1fr);
+  gap: 0.125rem 1rem;
+  padding-block: 0.3rem;
+}
+.progression-actions dt { font-weight: 700; }
+.progression-actions dd { margin: 0; }
+.progression-notes { max-inline-size: var(--measure); margin-block: 0.35rem 0; }
+.progression-phases .progression-notes { border-block-end: 0; }
+.progression-notes > summary { font-size: 0.9375rem; }
+.progression-notes > ul { margin-block-start: 0.25rem; }
+.progression-skill-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1.1rem;
+  list-style: none;
+  padding: 0;
+}
+.progression-skill-index li { margin: 0; }
+.progression-skill-index a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+}
+.progression-skill-list > div {
+  border-block-start: 1px solid var(--line);
+  padding-block: 0.7rem;
+}
+.progression-skill-list > div:has(dt:target) { background: var(--field); }
+.progression-skill-list dd p { margin: 0; }
+.progression-skill-list dd p + p { margin-block-start: 0.25rem; }
+.progression-skill-list dt[id] { scroll-margin-block-start: 1.5rem; }
+.progression-act h4 {
+  margin-block: 1.25rem 0.3rem;
+  font-size: 1.0625rem;
+}
+.progression-act h4 + ul { margin-block-start: 0.3rem; }
+.progression-rate-table td.num small { display: block; }
+
 .table-wrap {
   position: relative;
   max-width: 100%;
@@ -310,6 +375,11 @@ output:not(:empty) { margin-block-start: 0.8rem; }
   .guide-sidebar nav .guide-primary { text-decoration: underline; }
   .guide-secondary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.75rem; }
   .guide-sidebar a, .print-button { min-height: 2.75rem; }
+  .progression-actions > div { grid-template-columns: minmax(0, 1fr); }
+  .progression-actions dd { margin-block-end: 0.2rem; }
+  .progression-skill-index a { min-block-size: 2.75rem; }
+  .progression-rate-table table { font-size: 0.875rem; }
+  .progression-rate-table :is(th, td) { padding-inline: 0.45rem; }
   th, td { padding: 0.55rem 0.6rem; }
   .table-wrap--wide :is(thead, tbody) tr > :first-child {
     position: sticky;
@@ -337,13 +407,15 @@ output:not(:empty) { margin-block-start: 0.8rem; }
   h1 { font-size: 27pt; }
   h2 { font-size: 18pt; }
   h3 { font-size: 13pt; }
-  h1, h2, h3, summary { break-after: avoid; }
+  h1, h2, h3, summary, .progression-act h4, .progression-branch, .progression-route :is(h4, h5) { break-after: avoid; }
+  .progression-route > li > :is(h4, h5) { font-size: 12pt; }
   .guide-wrap { width: 100%; }
   .guide-layout, .guide-heading { display: block; padding-block: 0.75rem; }
   .guide-facts { margin-block-start: 0.5rem; }
   .guide-article > section + section { margin-block-start: 1rem; }
   .guide-article > section { padding-block-start: 0.75rem; }
-  .skip-link, .guide-sidebar, .guide-masthead a, .calculator, #refresh-controls, .table-scroll-hint { display: none; }
+  .skip-link, .guide-sidebar, .guide-masthead a, .calculator, #refresh-controls, .table-scroll-hint, .progression-skill-index { display: none; }
+  .progression-actions > div { break-inside: avoid; }
   .table-wrap { overflow: visible; }
   .table-wrap--wide table { min-width: 0; }
   .table-wrap--wide :is(thead, tbody) tr > :first-child { position: static; width: auto; border-inline-end: 0; }

@@ -75,6 +75,30 @@
     },
     {
       "schema_version": 2,
+      "id": "general-progression-60-80",
+      "game": "Melvor Idle 2",
+      "skill": "General Progression",
+      "slug": "general-progression",
+      "level_start": 60,
+      "level_end": 80,
+      "range_label": "Midgame continuation · skill milestones 55–80",
+      "title": "General leveling from 60 to 80",
+      "summary": "Finish Act 2 with linked skill steps, then choose the level 70–80 upgrades and routes that serve your equipment, runes or supplies.",
+      "updated_on": "2026-11-30",
+      "status": "reference",
+      "artifact": "general-progression/60-80/guide.html",
+      "calculations": "general-progression/60-80/calculations.json",
+      "tags": [
+        "leveling order",
+        "gathering included",
+        "Act 2",
+        "quest materials",
+        "buff priorities"
+      ],
+      "metadata": "general-progression/60-80/metadata.json"
+    },
+    {
+      "schema_version": 2,
       "id": "money-making-1-40",
       "game": "Melvor Idle 2",
       "skill": "Money-making",
