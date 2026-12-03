@@ -216,6 +216,110 @@ code { overflow-wrap: anywhere; }
 }
 .guide-footer { border-block-start: 1px solid var(--line); margin-block-start: 3rem; padding-block-start: 1rem; }
 
+.progression-phases {
+  padding-inline-start: 1.7rem;
+  margin-block: 1.25rem;
+}
+.progression-phases > li + li {
+  margin-block-start: 1.35rem;
+  padding-block-start: 1.35rem;
+  border-block-start: 1px solid var(--line);
+}
+.progression-phases > li::marker { color: var(--link); font-weight: 700; }
+.progression-phases h3 { margin-block-start: 0; }
+.progression-route > li > :is(h4, h5) {
+  margin: 0 0 0.5rem;
+  font: 500 1.4rem/1.2 var(--display);
+}
+.progression-route > li > p { margin-block: 0.4rem; }
+.progression-route + :is(h3, h4) { scroll-margin-block-start: 1.25rem; }
+.progression-branch {
+  margin-block: 1.4rem 0;
+  font-size: 1.0625rem;
+}
+.progression-actions {
+  max-inline-size: var(--measure);
+  margin-block: 0.6rem;
+}
+.progression-actions > div {
+  display: grid;
+  grid-template-columns: minmax(7.75rem, 24%) minmax(0, 1fr);
+  gap: 0.125rem 1rem;
+  padding-block: 0.3rem;
+}
+.progression-actions dt { font-weight: 700; }
+.progression-actions dd { margin: 0; }
+.progression-notes { max-inline-size: var(--measure); margin-block: 0.35rem 0; }
+.progression-phases .progression-notes { border-block-end: 0; }
+.progression-notes > summary { font-size: 0.9375rem; }
+.progression-notes > ul { margin-block-start: 0.25rem; }
+.progression-skill-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1.1rem;
+  list-style: none;
+  padding: 0;
+}
+.progression-skill-index li { margin: 0; }
+.progression-skill-index a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+}
+.progression-skill-list > div {
+  border-block-start: 1px solid var(--line);
+  padding-block: 0.7rem;
+}
+.progression-skill-list > div:has(dt:target) { background: var(--field); }
+.progression-skill-list dd p { margin: 0; }
+.progression-skill-list dd p + p { margin-block-start: 0.25rem; }
+.progression-skill-list dt[id] { scroll-margin-block-start: 1.5rem; }
+.progression-act h4 {
+  margin-block: 1.25rem 0.3rem;
+  font-size: 1.0625rem;
+}
+.progression-act h4 + ul { margin-block-start: 0.3rem; }
+.progression-rate-table td.num small { display: block; }
+
+/* General progression: focus on one actionable step at a time. */
+.progression-enhanced .guide-sidebar a[aria-current] {
+  color: var(--pine);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.progression-viewer {
+  margin-block: 1.25rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+.progression-viewer label { display: grid; gap: 0.35rem; font-size: 0.875rem; font-weight: 700; }
+.progression-viewer select {
+  width: 100%; min-height: 2.75rem; padding: 0.55rem 0.75rem;
+  color: var(--ink); background: white; border: 1px solid var(--control);
+  border-radius: 0.25rem; font: inherit;
+}
+.progression-step { min-height: 12rem; padding-block: 1.5rem 1rem; }
+.progression-step :is(h3, h4, h5) {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 0.75rem;
+  margin: 0 0 0.8rem; font: 500 1.8rem/1.15 var(--display);
+}
+.progression-step .level-range { color: var(--link); font: 700 1rem/1.3 system-ui, sans-serif; }
+.progression-step p { max-width: 65ch; margin-block: 0.75rem; }
+.progression-step p + p { border-block-start: 1px solid var(--line); padding-block-start: 0.75rem; }
+.progression-step p + p > strong:first-child { display: block; color: var(--link); font-size: 0.875rem; }
+.progression-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border-block-start: 1px solid var(--line); padding-block-start: 1rem; }
+.progression-controls span { color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
+.progression-controls button {
+  min-height: 2.75rem; padding: 0.5rem 0.8rem; border: 1px solid var(--pine);
+  border-radius: 0.25rem; background: var(--pine); color: var(--cover-text);
+  font: 650 0.875rem/1.2 system-ui, sans-serif; cursor: pointer;
+}
+.progression-controls button:hover:not(:disabled) { background: var(--link); }
+.progression-controls button:disabled { background: transparent; border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+.progression-full { margin-block: 1.25rem; }
+.progression-full > summary { color: var(--link); cursor: pointer; font-weight: 700; }
+
 .table-wrap {
   position: relative;
   max-width: 100%;
@@ -310,6 +414,11 @@ output:not(:empty) { margin-block-start: 0.8rem; }
   .guide-sidebar nav .guide-primary { text-decoration: underline; }
   .guide-secondary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.75rem; }
   .guide-sidebar a, .print-button { min-height: 2.75rem; }
+  .progression-actions > div { grid-template-columns: minmax(0, 1fr); }
+  .progression-actions dd { margin-block-end: 0.2rem; }
+  .progression-skill-index a { min-block-size: 2.75rem; }
+  .progression-rate-table table { font-size: 0.875rem; }
+  .progression-rate-table :is(th, td) { padding-inline: 0.45rem; }
   th, td { padding: 0.55rem 0.6rem; }
   .table-wrap--wide :is(thead, tbody) tr > :first-child {
     position: sticky;
@@ -322,6 +431,8 @@ output:not(:empty) { margin-block-start: 0.8rem; }
 }
 
 @media print {
+  .progression-viewer { display: none; }
+  .progression-full > summary { display: none; }
   :root {
     --paper: #fff;
     --field: #fff;
@@ -337,13 +448,15 @@ output:not(:empty) { margin-block-start: 0.8rem; }
   h1 { font-size: 27pt; }
   h2 { font-size: 18pt; }
   h3 { font-size: 13pt; }
-  h1, h2, h3, summary { break-after: avoid; }
+  h1, h2, h3, summary, .progression-act h4, .progression-branch, .progression-route :is(h4, h5) { break-after: avoid; }
+  .progression-route > li > :is(h4, h5) { font-size: 12pt; }
   .guide-wrap { width: 100%; }
   .guide-layout, .guide-heading { display: block; padding-block: 0.75rem; }
   .guide-facts { margin-block-start: 0.5rem; }
   .guide-article > section + section { margin-block-start: 1rem; }
   .guide-article > section { padding-block-start: 0.75rem; }
-  .skip-link, .guide-sidebar, .guide-masthead a, .calculator, #refresh-controls, .table-scroll-hint { display: none; }
+  .skip-link, .guide-sidebar, .guide-masthead a, .calculator, #refresh-controls, .table-scroll-hint, .progression-skill-index { display: none; }
+  .progression-actions > div { break-inside: avoid; }
   .table-wrap { overflow: visible; }
   .table-wrap--wide table { min-width: 0; }
   .table-wrap--wide :is(thead, tbody) tr > :first-child { position: static; width: auto; border-inline-end: 0; }
