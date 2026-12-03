@@ -1,0 +1,3525 @@
+{
+  "guide_id": "smithing-1-60",
+  "game": {
+    "name": "Melvor Idle 2",
+    "version": "0.11.8-alpha",
+    "steam_build": 27079290,
+    "branch": "public",
+    "channel": "Early Access",
+    "platform": "Windows",
+    "package_sha256": "7bdd9a6dbcd3c5f86f741822c30f8aeb37833f71c129f10aa1162d7e1edd560a"
+  },
+  "units": {
+    "time": "seconds",
+    "experience": "XP",
+    "money": "GP",
+    "chance": "fraction",
+    "actions": "recipe batches",
+    "raw": "individual items"
+  },
+  "assumptions": [
+    "Begin with 0 Smithing XP, 0 GP and no stock. Mining 55 and Crafting 30 are already available. Leveling auxiliary skills is outside the estimate.",
+    "Base times exclude gear, shop upgrades, guild bonuses, potions, pets, and random bonus events. The pickaxe-head, Dense Coal, and shop-exchange scenarios list the changes each applies.",
+    "Mine, smelt, craft, and forge sequentially. Count no interaction time for selling, buying or switching actions. Mine only the listed main products and assign no value or time credit to incidental loot.",
+    "Sell final products at the base bank price after each stage. Pay for each stage of sand upfront using only these proceeds. No external GP time is needed in the reference route.",
+    "Use whole recipe batches and carry XP and leftover Empty Lanterns forward. The final product count is ten times the batch count for filled lanterns.",
+    "Compare recipes using steady-state full-chain XP/hour before building practical level bands. Quest recipes and methods requiring unlisted prerequisites are outside the reference comparison.",
+    "The mine-and-forge estimate includes no combat, Thieving, quests, stock, or character-specific simulation."
+  ],
+  "mechanics": {
+    "mining_seconds_per_unit": "interval_seconds * sum((1 - p)^i for i from 0 through ceil((0.9999 - minimum_prospecting) / p) - 1) / product_quantity",
+    "mining_model": "Each swing either breaks early with probability p or adds p to prospecting. A break resets progress. Base minimum prospecting is zero. There is no separate respawn delay in this action loop.",
+    "artisan_seconds_per_batch": "steps * interval_seconds, before skip-step bonuses",
+    "xp_threshold": "floor(0.25 * sum(floor(i + 300 * (2^(1/7))^i), i = 1 to level - 1))",
+    "effective_xp_per_hour": "3600 * total Smithing XP / total chain seconds",
+    "coin_flow": "stage end GP = stage start GP - sand purchases + bank sale value of final outputs"
+  },
+  "smithing_thresholds_xp": {
+    "1": 0,
+    "2": 83,
+    "3": 174,
+    "4": 276,
+    "5": 388,
+    "6": 512,
+    "7": 650,
+    "8": 801,
+    "9": 969,
+    "10": 1154,
+    "11": 1358,
+    "12": 1583,
+    "13": 1832,
+    "14": 2107,
+    "15": 2410,
+    "16": 2745,
+    "17": 3115,
+    "18": 3523,
+    "19": 3973,
+    "20": 4470,
+    "21": 5018,
+    "22": 5623,
+    "23": 6291,
+    "24": 7028,
+    "25": 7841,
+    "26": 8739,
+    "27": 9730,
+    "28": 10823,
+    "29": 12030,
+    "30": 13362,
+    "31": 14832,
+    "32": 16455,
+    "33": 18246,
+    "34": 20223,
+    "35": 22405,
+    "36": 24813,
+    "37": 27472,
+    "38": 30407,
+    "39": 33646,
+    "40": 37222,
+    "41": 41170,
+    "42": 45527,
+    "43": 50338,
+    "44": 55648,
+    "45": 61510,
+    "46": 67982,
+    "47": 75126,
+    "48": 83013,
+    "49": 91719,
+    "50": 101331,
+    "51": 111943,
+    "52": 123658,
+    "53": 136592,
+    "54": 150871,
+    "55": 166634,
+    "56": 184038,
+    "57": 203252,
+    "58": 224464,
+    "59": 247884,
+    "60": 273740
+  },
+  "mining_inputs": {
+    "Stone": {
+      "mining_level": 1,
+      "swing_seconds": 1.5,
+      "break_chance": 0.4,
+      "product_quantity": 1,
+      "expected_seconds_per_unit": 2.94
+    },
+    "CopperOre": {
+      "mining_level": 5,
+      "swing_seconds": 1.5,
+      "break_chance": 0.3,
+      "product_quantity": 1,
+      "expected_seconds_per_unit": 3.7995
+    },
+    "IronOre": {
+      "mining_level": 10,
+      "swing_seconds": 1.5,
+      "break_chance": 0.24,
+      "product_quantity": 1,
+      "expected_seconds_per_unit": 4.66529664
+    },
+    "SilverOre": {
+      "mining_level": 18,
+      "swing_seconds": 1.5,
+      "break_chance": 0.22,
+      "product_quantity": 1,
+      "expected_seconds_per_unit": 4.84965384
+    },
+    "GoldOre": {
+      "mining_level": 38,
+      "swing_seconds": 1.5,
+      "break_chance": 0.18,
+      "product_quantity": 1,
+      "expected_seconds_per_unit": 5.799944404800001
+    },
+    "Coal": {
+      "mining_level": 25,
+      "swing_seconds": 1.5,
+      "break_chance": 0.33,
+      "product_quantity": 1,
+      "expected_seconds_per_unit": 3.6294945
+    },
+    "MithrilOre": {
+      "mining_level": 35,
+      "swing_seconds": 1.5,
+      "break_chance": 0.15,
+      "product_quantity": 1,
+      "expected_seconds_per_unit": 6.7942291171874984
+    },
+    "AdamantiteOre": {
+      "mining_level": 45,
+      "swing_seconds": 1.5,
+      "break_chance": 0.125,
+      "product_quantity": 1,
+      "expected_seconds_per_unit": 7.8766930103302
+    },
+    "RuniteOre": {
+      "mining_level": 55,
+      "swing_seconds": 1.5,
+      "break_chance": 0.1,
+      "product_quantity": 1,
+      "expected_seconds_per_unit": 9.7698233985
+    }
+  },
+  "recipe_inputs": {
+    "AdamantDagger": {
+      "game_id": "MelvorBase:AdamantDagger",
+      "display_name": "Adamant Dagger",
+      "skill": "Smithing",
+      "level": 45,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 45,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 63,
+      "ingredients": {
+        "AdamantiteBar": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:AdamantDagger",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 178
+    },
+    "AdamantLantern": {
+      "game_id": "MelvorBase:AdamantLantern",
+      "display_name": "Adamant Lantern",
+      "skill": "Smithing",
+      "level": 48,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 48,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 118,
+      "ingredients": {
+        "EmptyLantern": 10,
+        "AdamantiteBar": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:AdamantLantern",
+          "Quantity": 10,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 70
+    },
+    "AdamantiteBar": {
+      "game_id": "MelvorBase:AdamantiteBar",
+      "display_name": "Adamantite Bar",
+      "skill": "Smithing",
+      "level": 45,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 45,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "xp_per_batch": 16,
+      "ingredients": {
+        "AdamantiteOre": 1,
+        "Coal": 4
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:AdamantiteBar",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 76
+    },
+    "CopperBar": {
+      "game_id": "MelvorBase:CopperBar",
+      "display_name": "Copper Bar",
+      "skill": "Smithing",
+      "level": 5,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 5,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "xp_per_batch": 3,
+      "ingredients": {
+        "CopperOre": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:CopperBar",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 7
+    },
+    "CopperDagger": {
+      "game_id": "MelvorBase:CopperDagger",
+      "display_name": "Copper Dagger",
+      "skill": "Smithing",
+      "level": 5,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 5,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 2,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 8,
+      "ingredients": {
+        "CopperBar": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:CopperDagger",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 15
+    },
+    "EmptyLantern": {
+      "game_id": "MelvorBase:EmptyLantern",
+      "display_name": "Empty Lantern",
+      "skill": "Crafting",
+      "level": 30,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Crafting",
+              "Component": "Experience"
+            },
+            "Level": 30,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 1,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 23,
+      "ingredients": {
+        "MoltenGlass": 5
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:EmptyLantern",
+          "Quantity": 8,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 48
+    },
+    "IronBar": {
+      "game_id": "MelvorBase:IronBar",
+      "display_name": "Iron Bar",
+      "skill": "Smithing",
+      "level": 10,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 10,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "xp_per_batch": 4,
+      "ingredients": {
+        "IronOre": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:IronBar",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 12
+    },
+    "IronDagger": {
+      "game_id": "MelvorBase:IronDagger",
+      "display_name": "Iron Dagger",
+      "skill": "Smithing",
+      "level": 10,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 10,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 2,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 10,
+      "ingredients": {
+        "IronBar": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:IronDagger",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 23
+    },
+    "IronPlatebody": {
+      "game_id": "MelvorBase:IronPlatebody",
+      "display_name": "Iron Platebody",
+      "skill": "Smithing",
+      "level": 20,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 20,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 44,
+      "ingredients": {
+        "IronBar": 5
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:IronPlatebody",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 177
+    },
+    "IronPlatelegs": {
+      "game_id": "MelvorBase:IronPlatelegs",
+      "display_name": "Iron Platelegs",
+      "skill": "Smithing",
+      "level": 18,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 18,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 5,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 34,
+      "ingredients": {
+        "IronBar": 4
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:IronPlatelegs",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 157
+    },
+    "IronsteelBar": {
+      "game_id": "MelvorBase:IronsteelBar",
+      "display_name": "Ironsteel Bar",
+      "skill": "Smithing",
+      "level": 50,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "IsOr": false,
+            "Level": 50
+          }
+        },
+        {
+          "Type": "MelvorBase:AstrologyMajorNodeUnlocked",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Astrology",
+              "Component": "Action"
+            },
+            "MajorNode": "MelvorBase:IridanMajor2",
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "xp_per_batch": 23,
+      "ingredients": {
+        "IronOre": 3,
+        "Coal": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:IronsteelBar",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 66
+    },
+    "IronsteelBoots": {
+      "game_id": "MelvorBase:IronsteelBoots",
+      "display_name": "Ironsteel Boots",
+      "skill": "Smithing",
+      "level": 52,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "IsOr": false,
+            "Level": 52
+          }
+        }
+      ],
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 87,
+      "ingredients": {
+        "IronsteelBar": 2
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:IronsteelBoots",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 241
+    },
+    "IronsteelGloves": {
+      "game_id": "MelvorBase:IronsteelGloves",
+      "display_name": "Ironsteel Gloves",
+      "skill": "Smithing",
+      "level": 51,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "IsOr": false,
+            "Level": 51
+          }
+        }
+      ],
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 84,
+      "ingredients": {
+        "IronsteelBar": 2
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:IronsteelGloves",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 194
+    },
+    "IronsteelSpike": {
+      "game_id": "MelvorBase:IronsteelSpike",
+      "display_name": "Ironsteel Spike",
+      "skill": "Smithing",
+      "level": 54,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "IsOr": false,
+            "Level": 54
+          }
+        }
+      ],
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 29,
+      "ingredients": {
+        "IronsteelBar": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:IronsteelSpike",
+          "Quantity": 2,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 70
+    },
+    "IronsteelSpikeShield": {
+      "game_id": "MelvorBase:IronsteelSpikeShield",
+      "display_name": "Ironsteel Spike Shield",
+      "skill": "Smithing",
+      "level": 54,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "IsOr": false,
+            "Level": 54
+          }
+        }
+      ],
+      "steps": 7,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 151,
+      "ingredients": {
+        "IronsteelBar": 3,
+        "IronsteelSpike": 3
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:IronsteelSpikeShield",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 504
+    },
+    "MithrilBar": {
+      "game_id": "MelvorBase:MithrilBar",
+      "display_name": "Mithril Bar",
+      "skill": "Smithing",
+      "level": 35,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 35,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "xp_per_batch": 9,
+      "ingredients": {
+        "MithrilOre": 1,
+        "Coal": 2
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:MithrilBar",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 56
+    },
+    "MithrilDagger": {
+      "game_id": "MelvorBase:MithrilDagger",
+      "display_name": "Mithril Dagger",
+      "skill": "Smithing",
+      "level": 35,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 35,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 4,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 40,
+      "ingredients": {
+        "MithrilBar": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:MithrilDagger",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 94
+    },
+    "MithrilLantern": {
+      "game_id": "MelvorBase:MithrilLantern",
+      "display_name": "Mithril Lantern",
+      "skill": "Smithing",
+      "level": 38,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 38,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 84,
+      "ingredients": {
+        "EmptyLantern": 10,
+        "MithrilBar": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:MithrilLantern",
+          "Quantity": 10,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 50
+    },
+    "MoltenGlass": {
+      "game_id": "MelvorBase:MoltenGlass",
+      "display_name": "Molten Glass",
+      "skill": "Smithing",
+      "level": 2,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 2,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "xp_per_batch": 2,
+      "ingredients": {
+        "BucketofSand": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:MoltenGlass",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 2
+    },
+    "RuneDagger": {
+      "game_id": "MelvorBase:RuneDagger",
+      "display_name": "Rune Dagger",
+      "skill": "Smithing",
+      "level": 55,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 55,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 6,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 99,
+      "ingredients": {
+        "RuniteBar": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:RuneDagger",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 233
+    },
+    "RuneLantern": {
+      "game_id": "MelvorBase:RuneLantern",
+      "display_name": "Rune Lantern",
+      "skill": "Smithing",
+      "level": 58,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 58,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 168,
+      "ingredients": {
+        "EmptyLantern": 10,
+        "RuniteBar": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:RuneLantern",
+          "Quantity": 10,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 70
+    },
+    "RuniteBar": {
+      "game_id": "MelvorBase:RuniteBar",
+      "display_name": "Runite Bar",
+      "skill": "Smithing",
+      "level": 55,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 55,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "xp_per_batch": 25,
+      "ingredients": {
+        "RuniteOre": 1,
+        "Coal": 6
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:RuniteBar",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 137
+    },
+    "SteelBar": {
+      "game_id": "MelvorBase:SteelBar",
+      "display_name": "Steel Bar",
+      "skill": "Smithing",
+      "level": 25,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 25,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 1,
+      "seconds_per_step": 2.5,
+      "xp_per_batch": 7,
+      "ingredients": {
+        "IronOre": 1,
+        "Coal": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:SteelBar",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 29
+    },
+    "SteelDagger": {
+      "game_id": "MelvorBase:SteelDagger",
+      "display_name": "Steel Dagger",
+      "skill": "Smithing",
+      "level": 25,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 25,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 23,
+      "ingredients": {
+        "SteelBar": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:SteelDagger",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 73
+    },
+    "SteelLantern": {
+      "game_id": "MelvorBase:SteelLantern",
+      "display_name": "Steel Lantern",
+      "skill": "Smithing",
+      "level": 28,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 28,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 3,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 58,
+      "ingredients": {
+        "EmptyLantern": 10,
+        "SteelBar": 1
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:SteelLantern",
+          "Quantity": 10,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 50
+    },
+    "SteelPlatebody": {
+      "game_id": "MelvorBase:SteelPlatebody",
+      "display_name": "Steel Platebody",
+      "skill": "Smithing",
+      "level": 35,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 35,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 7,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 100,
+      "ingredients": {
+        "SteelBar": 5
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:SteelPlatebody",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 325
+    },
+    "StoneSword": {
+      "game_id": "MelvorBase:StoneSword",
+      "display_name": "Stone Sword",
+      "skill": "Smithing",
+      "level": 1,
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 1,
+            "IsOr": false
+          }
+        }
+      ],
+      "steps": 2,
+      "seconds_per_step": 2.0,
+      "xp_per_batch": 6,
+      "ingredients": {
+        "Stone": 2
+      },
+      "products": [
+        {
+          "Item": "MelvorBase:StoneSword",
+          "Quantity": 1,
+          "Chance": 1
+        }
+      ],
+      "sale_gp_per_batch": 11
+    }
+  },
+  "shop_inputs": {
+    "BucketofSand": {
+      "requirements": [],
+      "costs": {
+        "GoldPieces": 5
+      },
+      "provided_items": [
+        {
+          "Item": "MelvorBase:BucketofSand",
+          "Quantity": 1
+        }
+      ],
+      "bonuses": null
+    },
+    "EmptyLantern": {
+      "requirements": [
+        {
+          "Type": "MelvorBase:MasteryGuildRank",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Crafting",
+              "Component": "MasteryGuild"
+            },
+            "Rank": "MelvorBase:SkilledCrafter",
+            "IsOr": false
+          }
+        }
+      ],
+      "costs": {
+        "MoltenGlass": 5
+      },
+      "provided_items": [
+        {
+          "Item": "MelvorBase:EmptyLantern",
+          "Quantity": 8
+        }
+      ],
+      "bonuses": null
+    },
+    "CopperPickaxeHead": {
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Mining",
+              "Component": "Experience"
+            },
+            "Level": 5,
+            "IsOr": false
+          }
+        }
+      ],
+      "costs": {
+        "CopperBar": 15,
+        "GoldPieces": 1000
+      },
+      "provided_items": [],
+      "bonuses": {
+        "Global": [],
+        "Component": [
+          {
+            "Stat": {
+              "StatsType": "MelvorBase:MiningAction",
+              "Name": "PercentIncreaseRockBreakChance"
+            },
+            "FromContext": null,
+            "Value": 0.25,
+            "Condition": null,
+            "LocalContext": {
+              "Component": {
+                "Entity": "MelvorBase:Mining",
+                "Component": "Action"
+              },
+              "Category": "MelvorBase:Ore",
+              "Recipe": null,
+              "Item": null
+            },
+            "Scaling": null
+          }
+        ],
+        "CombatEffect": []
+      }
+    },
+    "IronPickaxeHead": {
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Mining",
+              "Component": "Experience"
+            },
+            "Level": 10,
+            "IsOr": false
+          }
+        },
+        {
+          "Type": "MelvorBase:ShopPurchase",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Shop",
+              "Component": "Shop"
+            },
+            "ShopPurchase": "MelvorBase:CopperPickaxeHead",
+            "Amount": 1,
+            "IsOr": false
+          }
+        }
+      ],
+      "costs": {
+        "IronBar": 25,
+        "GoldPieces": 5000
+      },
+      "provided_items": [],
+      "bonuses": {
+        "Global": [],
+        "Component": [
+          {
+            "Stat": {
+              "StatsType": "MelvorBase:MiningAction",
+              "Name": "PercentIncreaseRockBreakChance"
+            },
+            "FromContext": null,
+            "Value": 0.25,
+            "Condition": null,
+            "LocalContext": {
+              "Component": {
+                "Entity": "MelvorBase:Mining",
+                "Component": "Action"
+              },
+              "Category": "MelvorBase:Essence",
+              "Recipe": null,
+              "Item": null
+            },
+            "Scaling": null
+          }
+        ],
+        "CombatEffect": []
+      }
+    },
+    "SteelPickaxeHead": {
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Mining",
+              "Component": "Experience"
+            },
+            "Level": 25,
+            "IsOr": false
+          }
+        },
+        {
+          "Type": "MelvorBase:ShopPurchase",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Shop",
+              "Component": "Shop"
+            },
+            "ShopPurchase": "MelvorBase:IronPickaxeHead",
+            "Amount": 1,
+            "IsOr": false
+          }
+        }
+      ],
+      "costs": {
+        "SteelBar": 40,
+        "GoldPieces": 15000
+      },
+      "provided_items": [],
+      "bonuses": {
+        "Global": [],
+        "Component": [
+          {
+            "Stat": {
+              "StatsType": "MelvorBase:MiningAction",
+              "Name": "PercentIncreaseRockBreakChance"
+            },
+            "FromContext": null,
+            "Value": 0.25,
+            "Condition": null,
+            "LocalContext": {
+              "Component": {
+                "Entity": "MelvorBase:Mining",
+                "Component": "Action"
+              },
+              "Category": "MelvorBase:Ore",
+              "Recipe": null,
+              "Item": null
+            },
+            "Scaling": null
+          }
+        ],
+        "CombatEffect": []
+      }
+    },
+    "CopperAnvil": {
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Smithing",
+              "Component": "Experience"
+            },
+            "Level": 5,
+            "IsOr": false
+          }
+        }
+      ],
+      "costs": {
+        "CopperBar": 25,
+        "GoldPieces": 2000
+      },
+      "provided_items": [],
+      "bonuses": {
+        "Global": [],
+        "Component": [
+          {
+            "Stat": {
+              "StatsType": "MelvorBase:ArtisanAction",
+              "Name": "SkipStepChance"
+            },
+            "Value": 0.05,
+            "LocalContext": {
+              "Component": {
+                "Entity": "MelvorBase:Smithing",
+                "Component": "Action"
+              },
+              "Category": null,
+              "Recipe": null,
+              "Item": null,
+              "Subcategory": null
+            },
+            "FromContext": null,
+            "Condition": null,
+            "Scaling": null
+          }
+        ],
+        "CombatEffect": []
+      }
+    }
+  },
+  "reference": {
+    "stages": [
+      {
+        "raw": {
+          "Stone": 130
+        },
+        "actions": {
+          "StoneSword": 65
+        },
+        "stock": {},
+        "smithing_xp_by_action": {
+          "StoneSword": 390
+        },
+        "seconds_by_activity": {
+          "Mining": 382.2,
+          "Smithing": 260.0
+        },
+        "xp": 390,
+        "seconds": 642.2,
+        "gp_spent": 0,
+        "gp_sale_value": 715,
+        "start_level": 1,
+        "target_level": 5,
+        "recipe": "StoneSword",
+        "batches": 65,
+        "start_xp": 0,
+        "target_xp": 388,
+        "end_xp": 390,
+        "starting_stock": {},
+        "gp_before_sales": 0,
+        "gp_after_sales": 715,
+        "effective_xp_per_hour": 2186.234817813765
+      },
+      {
+        "raw": {
+          "CopperOre": 70
+        },
+        "actions": {
+          "CopperBar": 70,
+          "CopperDagger": 70
+        },
+        "stock": {},
+        "smithing_xp_by_action": {
+          "CopperBar": 210,
+          "CopperDagger": 560
+        },
+        "seconds_by_activity": {
+          "Mining": 265.96500000000003,
+          "Smithing": 455.0
+        },
+        "xp": 770,
+        "seconds": 720.965,
+        "gp_spent": 0,
+        "gp_sale_value": 1050,
+        "start_level": 5,
+        "target_level": 10,
+        "recipe": "CopperDagger",
+        "batches": 70,
+        "start_xp": 390,
+        "target_xp": 1154,
+        "end_xp": 1160,
+        "starting_stock": {},
+        "gp_before_sales": 715,
+        "gp_after_sales": 1765,
+        "effective_xp_per_hour": 3844.8468372251077
+      },
+      {
+        "raw": {
+          "IronOre": 169
+        },
+        "actions": {
+          "IronBar": 169,
+          "IronDagger": 169
+        },
+        "stock": {},
+        "smithing_xp_by_action": {
+          "IronBar": 676,
+          "IronDagger": 1690
+        },
+        "seconds_by_activity": {
+          "Mining": 788.4351321600001,
+          "Smithing": 1098.5
+        },
+        "xp": 2366,
+        "seconds": 1886.9351321600002,
+        "gp_spent": 0,
+        "gp_sale_value": 3887,
+        "start_level": 10,
+        "target_level": 18,
+        "recipe": "IronDagger",
+        "batches": 169,
+        "start_xp": 1160,
+        "target_xp": 3523,
+        "end_xp": 3526,
+        "starting_stock": {},
+        "gp_before_sales": 1765,
+        "gp_after_sales": 5652,
+        "effective_xp_per_hour": 4513.986652127139
+      },
+      {
+        "raw": {
+          "IronOre": 76
+        },
+        "actions": {
+          "IronBar": 76,
+          "IronPlatelegs": 19
+        },
+        "stock": {},
+        "smithing_xp_by_action": {
+          "IronBar": 304,
+          "IronPlatelegs": 646
+        },
+        "seconds_by_activity": {
+          "Mining": 354.56254464,
+          "Smithing": 380.0
+        },
+        "xp": 950,
+        "seconds": 734.5625446399999,
+        "gp_spent": 0,
+        "gp_sale_value": 2983,
+        "start_level": 18,
+        "target_level": 20,
+        "recipe": "IronPlatelegs",
+        "batches": 19,
+        "start_xp": 3526,
+        "target_xp": 4470,
+        "end_xp": 4476,
+        "starting_stock": {},
+        "gp_before_sales": 5652,
+        "gp_after_sales": 8635,
+        "effective_xp_per_hour": 4655.83227045166
+      },
+      {
+        "raw": {
+          "IronOre": 265
+        },
+        "actions": {
+          "IronBar": 265,
+          "IronPlatebody": 53
+        },
+        "stock": {},
+        "smithing_xp_by_action": {
+          "IronBar": 1060,
+          "IronPlatebody": 2332
+        },
+        "seconds_by_activity": {
+          "Mining": 1236.3036096,
+          "Smithing": 1298.5
+        },
+        "xp": 3392,
+        "seconds": 2534.8036096,
+        "gp_spent": 0,
+        "gp_sale_value": 9381,
+        "start_level": 20,
+        "target_level": 25,
+        "recipe": "IronPlatebody",
+        "batches": 53,
+        "start_xp": 4476,
+        "target_xp": 7841,
+        "end_xp": 7868,
+        "starting_stock": {},
+        "gp_before_sales": 8635,
+        "gp_after_sales": 18016,
+        "effective_xp_per_hour": 4817.414632736366
+      },
+      {
+        "raw": {
+          "IronOre": 99,
+          "Coal": 99
+        },
+        "actions": {
+          "SteelBar": 99,
+          "SteelDagger": 99
+        },
+        "stock": {},
+        "smithing_xp_by_action": {
+          "SteelBar": 693,
+          "SteelDagger": 2277
+        },
+        "seconds_by_activity": {
+          "Mining": 821.1843228600001,
+          "Smithing": 841.5
+        },
+        "xp": 2970,
+        "seconds": 1662.68432286,
+        "gp_spent": 0,
+        "gp_sale_value": 7227,
+        "start_level": 25,
+        "target_level": 28,
+        "recipe": "SteelDagger",
+        "batches": 99,
+        "start_xp": 7868,
+        "target_xp": 10823,
+        "end_xp": 10838,
+        "starting_stock": {},
+        "gp_before_sales": 18016,
+        "gp_after_sales": 25243,
+        "effective_xp_per_hour": 6430.5652329773475
+      },
+      {
+        "raw": {
+          "BucketofSand": 1585,
+          "IronOre": 253,
+          "Coal": 253
+        },
+        "actions": {
+          "MoltenGlass": 1585,
+          "EmptyLantern": 317,
+          "SteelBar": 253,
+          "SteelLantern": 253
+        },
+        "stock": {
+          "EmptyLantern": 6
+        },
+        "smithing_xp_by_action": {
+          "MoltenGlass": 3170,
+          "EmptyLantern": 0,
+          "SteelBar": 1771,
+          "SteelLantern": 14674
+        },
+        "seconds_by_activity": {
+          "Smithing": 6113.0,
+          "Crafting": 634.0,
+          "Mining": 2098.58215842
+        },
+        "xp": 19615,
+        "seconds": 8845.58215842,
+        "gp_spent": 7925,
+        "gp_sale_value": 12650,
+        "start_level": 28,
+        "target_level": 38,
+        "recipe": "SteelLantern",
+        "batches": 253,
+        "start_xp": 10838,
+        "target_xp": 30407,
+        "end_xp": 30453,
+        "starting_stock": {},
+        "gp_before_sales": 25243,
+        "gp_after_sales": 29968,
+        "effective_xp_per_hour": 7982.968077774667
+      },
+      {
+        "raw": {
+          "BucketofSand": 3115,
+          "MithrilOre": 499,
+          "Coal": 998
+        },
+        "actions": {
+          "MoltenGlass": 3115,
+          "EmptyLantern": 623,
+          "MithrilBar": 499,
+          "MithrilLantern": 499
+        },
+        "stock": {},
+        "smithing_xp_by_action": {
+          "MoltenGlass": 6230,
+          "EmptyLantern": 0,
+          "MithrilBar": 4491,
+          "MithrilLantern": 41916
+        },
+        "seconds_by_activity": {
+          "Smithing": 12029.0,
+          "Crafting": 1246.0,
+          "Mining": 7012.555840476562
+        },
+        "xp": 52637,
+        "seconds": 20287.55584047656,
+        "gp_spent": 15575,
+        "gp_sale_value": 24950,
+        "start_level": 38,
+        "target_level": 48,
+        "recipe": "MithrilLantern",
+        "batches": 499,
+        "start_xp": 30453,
+        "target_xp": 83013,
+        "end_xp": 83090,
+        "starting_stock": {
+          "EmptyLantern": 6
+        },
+        "gp_before_sales": 29968,
+        "gp_after_sales": 39343,
+        "effective_xp_per_hour": 9340.366157954528
+      },
+      {
+        "raw": {
+          "BucketofSand": 6035,
+          "AdamantiteOre": 965,
+          "Coal": 3860
+        },
+        "actions": {
+          "MoltenGlass": 6035,
+          "EmptyLantern": 1207,
+          "AdamantiteBar": 965,
+          "AdamantLantern": 965
+        },
+        "stock": {
+          "EmptyLantern": 6
+        },
+        "smithing_xp_by_action": {
+          "MoltenGlass": 12070,
+          "EmptyLantern": 0,
+          "AdamantiteBar": 15440,
+          "AdamantLantern": 113870
+        },
+        "seconds_by_activity": {
+          "Smithing": 23290.0,
+          "Crafting": 2414.0,
+          "Mining": 21610.85752496864
+        },
+        "xp": 141380,
+        "seconds": 47314.85752496864,
+        "gp_spent": 30175,
+        "gp_sale_value": 67550,
+        "start_level": 48,
+        "target_level": 58,
+        "recipe": "AdamantLantern",
+        "batches": 965,
+        "start_xp": 83090,
+        "target_xp": 224464,
+        "end_xp": 224470,
+        "starting_stock": {},
+        "gp_before_sales": 39343,
+        "gp_after_sales": 76718,
+        "effective_xp_per_hour": 10757.043910180037
+      },
+      {
+        "raw": {
+          "BucketofSand": 1500,
+          "RuniteOre": 240,
+          "Coal": 1440
+        },
+        "actions": {
+          "MoltenGlass": 1500,
+          "EmptyLantern": 300,
+          "RuniteBar": 240,
+          "RuneLantern": 240
+        },
+        "stock": {
+          "EmptyLantern": 6
+        },
+        "smithing_xp_by_action": {
+          "MoltenGlass": 3000,
+          "EmptyLantern": 0,
+          "RuniteBar": 6000,
+          "RuneLantern": 40320
+        },
+        "seconds_by_activity": {
+          "Smithing": 5790.0,
+          "Crafting": 600.0,
+          "Mining": 7571.22969564
+        },
+        "xp": 49320,
+        "seconds": 13961.229695639999,
+        "gp_spent": 7500,
+        "gp_sale_value": 16800,
+        "start_level": 58,
+        "target_level": 60,
+        "recipe": "RuneLantern",
+        "batches": 240,
+        "start_xp": 224470,
+        "target_xp": 273740,
+        "end_xp": 273790,
+        "starting_stock": {
+          "EmptyLantern": 6
+        },
+        "gp_before_sales": 76718,
+        "gp_after_sales": 86018,
+        "effective_xp_per_hour": 12717.504394003941
+      }
+    ],
+    "seconds": 98591.3758287652,
+    "seconds_by_activity": {
+      "Mining": 42141.8758287652,
+      "Smithing": 51555.5,
+      "Crafting": 4894.0
+    },
+    "xp": 273790,
+    "effective_xp_per_hour": 9997.263875411167,
+    "raw": {
+      "Stone": 130,
+      "CopperOre": 70,
+      "IronOre": 862,
+      "Coal": 6650,
+      "BucketofSand": 12235,
+      "MithrilOre": 499,
+      "AdamantiteOre": 965,
+      "RuniteOre": 240
+    },
+    "actions": {
+      "StoneSword": 65,
+      "CopperBar": 70,
+      "CopperDagger": 70,
+      "IronBar": 510,
+      "IronDagger": 169,
+      "IronPlatelegs": 19,
+      "IronPlatebody": 53,
+      "SteelBar": 352,
+      "SteelDagger": 99,
+      "MoltenGlass": 12235,
+      "EmptyLantern": 2447,
+      "SteelLantern": 253,
+      "MithrilBar": 499,
+      "MithrilLantern": 499,
+      "AdamantiteBar": 965,
+      "AdamantLantern": 965,
+      "RuniteBar": 240,
+      "RuneLantern": 240
+    },
+    "stock": {
+      "EmptyLantern": 6
+    },
+    "gp_spent": 61175,
+    "gp_sale_value": 147193
+  },
+  "scenarios": {
+    "mine_and_forge": {
+      "stages": [
+        {
+          "raw": {
+            "Stone": 130
+          },
+          "actions": {
+            "StoneSword": 65
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "StoneSword": 390
+          },
+          "seconds_by_activity": {
+            "Mining": 382.2,
+            "Smithing": 260.0
+          },
+          "xp": 390,
+          "seconds": 642.2,
+          "gp_spent": 0,
+          "gp_sale_value": 715,
+          "start_level": 1,
+          "target_level": 5,
+          "recipe": "StoneSword",
+          "batches": 65,
+          "start_xp": 0,
+          "target_xp": 388,
+          "end_xp": 390,
+          "starting_stock": {},
+          "gp_before_sales": 0,
+          "gp_after_sales": 715,
+          "effective_xp_per_hour": 2186.234817813765
+        },
+        {
+          "raw": {
+            "CopperOre": 70
+          },
+          "actions": {
+            "CopperBar": 70,
+            "CopperDagger": 70
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "CopperBar": 210,
+            "CopperDagger": 560
+          },
+          "seconds_by_activity": {
+            "Mining": 265.96500000000003,
+            "Smithing": 455.0
+          },
+          "xp": 770,
+          "seconds": 720.965,
+          "gp_spent": 0,
+          "gp_sale_value": 1050,
+          "start_level": 5,
+          "target_level": 10,
+          "recipe": "CopperDagger",
+          "batches": 70,
+          "start_xp": 390,
+          "target_xp": 1154,
+          "end_xp": 1160,
+          "starting_stock": {},
+          "gp_before_sales": 715,
+          "gp_after_sales": 1765,
+          "effective_xp_per_hour": 3844.8468372251077
+        },
+        {
+          "raw": {
+            "IronOre": 169
+          },
+          "actions": {
+            "IronBar": 169,
+            "IronDagger": 169
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "IronBar": 676,
+            "IronDagger": 1690
+          },
+          "seconds_by_activity": {
+            "Mining": 788.4351321600001,
+            "Smithing": 1098.5
+          },
+          "xp": 2366,
+          "seconds": 1886.9351321600002,
+          "gp_spent": 0,
+          "gp_sale_value": 3887,
+          "start_level": 10,
+          "target_level": 18,
+          "recipe": "IronDagger",
+          "batches": 169,
+          "start_xp": 1160,
+          "target_xp": 3523,
+          "end_xp": 3526,
+          "starting_stock": {},
+          "gp_before_sales": 1765,
+          "gp_after_sales": 5652,
+          "effective_xp_per_hour": 4513.986652127139
+        },
+        {
+          "raw": {
+            "IronOre": 76
+          },
+          "actions": {
+            "IronBar": 76,
+            "IronPlatelegs": 19
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "IronBar": 304,
+            "IronPlatelegs": 646
+          },
+          "seconds_by_activity": {
+            "Mining": 354.56254464,
+            "Smithing": 380.0
+          },
+          "xp": 950,
+          "seconds": 734.5625446399999,
+          "gp_spent": 0,
+          "gp_sale_value": 2983,
+          "start_level": 18,
+          "target_level": 20,
+          "recipe": "IronPlatelegs",
+          "batches": 19,
+          "start_xp": 3526,
+          "target_xp": 4470,
+          "end_xp": 4476,
+          "starting_stock": {},
+          "gp_before_sales": 5652,
+          "gp_after_sales": 8635,
+          "effective_xp_per_hour": 4655.83227045166
+        },
+        {
+          "raw": {
+            "IronOre": 265
+          },
+          "actions": {
+            "IronBar": 265,
+            "IronPlatebody": 53
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "IronBar": 1060,
+            "IronPlatebody": 2332
+          },
+          "seconds_by_activity": {
+            "Mining": 1236.3036096,
+            "Smithing": 1298.5
+          },
+          "xp": 3392,
+          "seconds": 2534.8036096,
+          "gp_spent": 0,
+          "gp_sale_value": 9381,
+          "start_level": 20,
+          "target_level": 25,
+          "recipe": "IronPlatebody",
+          "batches": 53,
+          "start_xp": 4476,
+          "target_xp": 7841,
+          "end_xp": 7868,
+          "starting_stock": {},
+          "gp_before_sales": 8635,
+          "gp_after_sales": 18016,
+          "effective_xp_per_hour": 4817.414632736366
+        },
+        {
+          "raw": {
+            "IronOre": 485,
+            "Coal": 485
+          },
+          "actions": {
+            "SteelBar": 485,
+            "SteelDagger": 485
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "SteelBar": 3395,
+            "SteelDagger": 11155
+          },
+          "seconds_by_activity": {
+            "Mining": 4022.9737029000003,
+            "Smithing": 4122.5
+          },
+          "xp": 14550,
+          "seconds": 8145.473702900001,
+          "gp_spent": 0,
+          "gp_sale_value": 35405,
+          "start_level": 25,
+          "target_level": 35,
+          "recipe": "SteelDagger",
+          "batches": 485,
+          "start_xp": 7868,
+          "target_xp": 22405,
+          "end_xp": 22418,
+          "starting_stock": {},
+          "gp_before_sales": 18016,
+          "gp_after_sales": 53421,
+          "effective_xp_per_hour": 6430.5652329773475
+        },
+        {
+          "raw": {
+            "MithrilOre": 798,
+            "Coal": 1596
+          },
+          "actions": {
+            "MithrilBar": 798,
+            "MithrilDagger": 798
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "MithrilBar": 7182,
+            "MithrilDagger": 31920
+          },
+          "seconds_by_activity": {
+            "Mining": 11214.468057515624,
+            "Smithing": 8379.0
+          },
+          "xp": 39102,
+          "seconds": 19593.468057515624,
+          "gp_spent": 0,
+          "gp_sale_value": 75012,
+          "start_level": 35,
+          "target_level": 45,
+          "recipe": "MithrilDagger",
+          "batches": 798,
+          "start_xp": 22418,
+          "target_xp": 61510,
+          "end_xp": 61520,
+          "starting_stock": {},
+          "gp_before_sales": 53421,
+          "gp_after_sales": 128433,
+          "effective_xp_per_hour": 7184.3942882793945
+        },
+        {
+          "raw": {
+            "AdamantiteOre": 1331,
+            "Coal": 5324
+          },
+          "actions": {
+            "AdamantiteBar": 1331,
+            "AdamantDagger": 1331
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "AdamantiteBar": 21296,
+            "AdamantDagger": 83853
+          },
+          "seconds_by_activity": {
+            "Mining": 29807.307114749496,
+            "Smithing": 16637.5
+          },
+          "xp": 105149,
+          "seconds": 46444.80711474949,
+          "gp_spent": 0,
+          "gp_sale_value": 236918,
+          "start_level": 45,
+          "target_level": 55,
+          "recipe": "AdamantDagger",
+          "batches": 1331,
+          "start_xp": 61520,
+          "target_xp": 166634,
+          "end_xp": 166669,
+          "starting_stock": {},
+          "gp_before_sales": 128433,
+          "gp_after_sales": 365351,
+          "effective_xp_per_hour": 8150.24162044131
+        },
+        {
+          "raw": {
+            "RuniteOre": 864,
+            "Coal": 5184
+          },
+          "actions": {
+            "RuniteBar": 864,
+            "RuneDagger": 864
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "RuniteBar": 21600,
+            "RuneDagger": 85536
+          },
+          "seconds_by_activity": {
+            "Mining": 27256.426904304,
+            "Smithing": 12528.0
+          },
+          "xp": 107136,
+          "seconds": 39784.426904304,
+          "gp_spent": 0,
+          "gp_sale_value": 201312,
+          "start_level": 55,
+          "target_level": 60,
+          "recipe": "RuneDagger",
+          "batches": 864,
+          "start_xp": 166669,
+          "target_xp": 273740,
+          "end_xp": 273805,
+          "starting_stock": {},
+          "gp_before_sales": 365351,
+          "gp_after_sales": 566663,
+          "effective_xp_per_hour": 9694.48676306746
+        }
+      ],
+      "seconds": 120487.64206586912,
+      "seconds_by_activity": {
+        "Mining": 75328.64206586912,
+        "Smithing": 45159.0
+      },
+      "xp": 273805,
+      "effective_xp_per_hour": 8180.905386638166,
+      "raw": {
+        "Stone": 130,
+        "CopperOre": 70,
+        "IronOre": 995,
+        "Coal": 12589,
+        "MithrilOre": 798,
+        "AdamantiteOre": 1331,
+        "RuniteOre": 864
+      },
+      "actions": {
+        "StoneSword": 65,
+        "CopperBar": 70,
+        "CopperDagger": 70,
+        "IronBar": 510,
+        "IronDagger": 169,
+        "IronPlatelegs": 19,
+        "IronPlatebody": 53,
+        "SteelBar": 485,
+        "SteelDagger": 485,
+        "MithrilBar": 798,
+        "MithrilDagger": 798,
+        "AdamantiteBar": 1331,
+        "AdamantDagger": 1331,
+        "RuniteBar": 864,
+        "RuneDagger": 864
+      },
+      "stock": {},
+      "gp_spent": 0,
+      "gp_sale_value": 566663
+    },
+    "star_forge_without_lanterns": {
+      "stages": [
+        {
+          "raw": {
+            "Stone": 130
+          },
+          "actions": {
+            "StoneSword": 65
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "StoneSword": 390
+          },
+          "seconds_by_activity": {
+            "Mining": 382.2,
+            "Smithing": 260.0
+          },
+          "xp": 390,
+          "seconds": 642.2,
+          "gp_spent": 0,
+          "gp_sale_value": 715,
+          "start_level": 1,
+          "target_level": 5,
+          "recipe": "StoneSword",
+          "batches": 65,
+          "start_xp": 0,
+          "target_xp": 388,
+          "end_xp": 390,
+          "starting_stock": {},
+          "gp_before_sales": 0,
+          "gp_after_sales": 715,
+          "effective_xp_per_hour": 2186.234817813765
+        },
+        {
+          "raw": {
+            "CopperOre": 70
+          },
+          "actions": {
+            "CopperBar": 70,
+            "CopperDagger": 70
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "CopperBar": 210,
+            "CopperDagger": 560
+          },
+          "seconds_by_activity": {
+            "Mining": 265.96500000000003,
+            "Smithing": 455.0
+          },
+          "xp": 770,
+          "seconds": 720.965,
+          "gp_spent": 0,
+          "gp_sale_value": 1050,
+          "start_level": 5,
+          "target_level": 10,
+          "recipe": "CopperDagger",
+          "batches": 70,
+          "start_xp": 390,
+          "target_xp": 1154,
+          "end_xp": 1160,
+          "starting_stock": {},
+          "gp_before_sales": 715,
+          "gp_after_sales": 1765,
+          "effective_xp_per_hour": 3844.8468372251077
+        },
+        {
+          "raw": {
+            "IronOre": 169
+          },
+          "actions": {
+            "IronBar": 169,
+            "IronDagger": 169
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "IronBar": 676,
+            "IronDagger": 1690
+          },
+          "seconds_by_activity": {
+            "Mining": 788.4351321600001,
+            "Smithing": 1098.5
+          },
+          "xp": 2366,
+          "seconds": 1886.9351321600002,
+          "gp_spent": 0,
+          "gp_sale_value": 3887,
+          "start_level": 10,
+          "target_level": 18,
+          "recipe": "IronDagger",
+          "batches": 169,
+          "start_xp": 1160,
+          "target_xp": 3523,
+          "end_xp": 3526,
+          "starting_stock": {},
+          "gp_before_sales": 1765,
+          "gp_after_sales": 5652,
+          "effective_xp_per_hour": 4513.986652127139
+        },
+        {
+          "raw": {
+            "IronOre": 76
+          },
+          "actions": {
+            "IronBar": 76,
+            "IronPlatelegs": 19
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "IronBar": 304,
+            "IronPlatelegs": 646
+          },
+          "seconds_by_activity": {
+            "Mining": 354.56254464,
+            "Smithing": 380.0
+          },
+          "xp": 950,
+          "seconds": 734.5625446399999,
+          "gp_spent": 0,
+          "gp_sale_value": 2983,
+          "start_level": 18,
+          "target_level": 20,
+          "recipe": "IronPlatelegs",
+          "batches": 19,
+          "start_xp": 3526,
+          "target_xp": 4470,
+          "end_xp": 4476,
+          "starting_stock": {},
+          "gp_before_sales": 5652,
+          "gp_after_sales": 8635,
+          "effective_xp_per_hour": 4655.83227045166
+        },
+        {
+          "raw": {
+            "IronOre": 265
+          },
+          "actions": {
+            "IronBar": 265,
+            "IronPlatebody": 53
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "IronBar": 1060,
+            "IronPlatebody": 2332
+          },
+          "seconds_by_activity": {
+            "Mining": 1236.3036096,
+            "Smithing": 1298.5
+          },
+          "xp": 3392,
+          "seconds": 2534.8036096,
+          "gp_spent": 0,
+          "gp_sale_value": 9381,
+          "start_level": 20,
+          "target_level": 25,
+          "recipe": "IronPlatebody",
+          "batches": 53,
+          "start_xp": 4476,
+          "target_xp": 7841,
+          "end_xp": 7868,
+          "starting_stock": {},
+          "gp_before_sales": 8635,
+          "gp_after_sales": 18016,
+          "effective_xp_per_hour": 4817.414632736366
+        },
+        {
+          "raw": {
+            "IronOre": 485,
+            "Coal": 485
+          },
+          "actions": {
+            "SteelBar": 485,
+            "SteelDagger": 485
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "SteelBar": 3395,
+            "SteelDagger": 11155
+          },
+          "seconds_by_activity": {
+            "Mining": 4022.9737029000003,
+            "Smithing": 4122.5
+          },
+          "xp": 14550,
+          "seconds": 8145.473702900001,
+          "gp_spent": 0,
+          "gp_sale_value": 35405,
+          "start_level": 25,
+          "target_level": 35,
+          "recipe": "SteelDagger",
+          "batches": 485,
+          "start_xp": 7868,
+          "target_xp": 22405,
+          "end_xp": 22418,
+          "starting_stock": {},
+          "gp_before_sales": 18016,
+          "gp_after_sales": 53421,
+          "effective_xp_per_hour": 6430.5652329773475
+        },
+        {
+          "raw": {
+            "MithrilOre": 798,
+            "Coal": 1596
+          },
+          "actions": {
+            "MithrilBar": 798,
+            "MithrilDagger": 798
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "MithrilBar": 7182,
+            "MithrilDagger": 31920
+          },
+          "seconds_by_activity": {
+            "Mining": 11214.468057515624,
+            "Smithing": 8379.0
+          },
+          "xp": 39102,
+          "seconds": 19593.468057515624,
+          "gp_spent": 0,
+          "gp_sale_value": 75012,
+          "start_level": 35,
+          "target_level": 45,
+          "recipe": "MithrilDagger",
+          "batches": 798,
+          "start_xp": 22418,
+          "target_xp": 61510,
+          "end_xp": 61520,
+          "starting_stock": {},
+          "gp_before_sales": 53421,
+          "gp_after_sales": 128433,
+          "effective_xp_per_hour": 7184.3942882793945
+        },
+        {
+          "raw": {
+            "AdamantiteOre": 639,
+            "Coal": 2556
+          },
+          "actions": {
+            "AdamantiteBar": 639,
+            "AdamantDagger": 639
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "AdamantiteBar": 10224,
+            "AdamantDagger": 40257
+          },
+          "seconds_by_activity": {
+            "Mining": 14310.194775600998,
+            "Smithing": 7987.5
+          },
+          "xp": 50481,
+          "seconds": 22297.694775600998,
+          "gp_spent": 0,
+          "gp_sale_value": 113742,
+          "start_level": 45,
+          "target_level": 51,
+          "recipe": "AdamantDagger",
+          "batches": 639,
+          "start_xp": 61520,
+          "target_xp": 111943,
+          "end_xp": 112001,
+          "starting_stock": {},
+          "gp_before_sales": 128433,
+          "gp_after_sales": 242175,
+          "effective_xp_per_hour": 8150.241620441309
+        },
+        {
+          "raw": {
+            "IronOre": 540,
+            "Coal": 180
+          },
+          "actions": {
+            "IronsteelBar": 180,
+            "IronsteelGloves": 90
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "IronsteelBar": 4140,
+            "IronsteelGloves": 7560
+          },
+          "seconds_by_activity": {
+            "Mining": 3172.5691956,
+            "Smithing": 1530.0
+          },
+          "xp": 11700,
+          "seconds": 4702.5691956,
+          "gp_spent": 0,
+          "gp_sale_value": 17460,
+          "start_level": 51,
+          "target_level": 52,
+          "recipe": "IronsteelGloves",
+          "batches": 90,
+          "start_xp": 112001,
+          "target_xp": 123658,
+          "end_xp": 123701,
+          "starting_stock": {},
+          "gp_before_sales": 242175,
+          "gp_after_sales": 259635,
+          "effective_xp_per_hour": 8956.806002856894
+        },
+        {
+          "raw": {
+            "IronOre": 1230,
+            "Coal": 410
+          },
+          "actions": {
+            "IronsteelBar": 410,
+            "IronsteelBoots": 205
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "IronsteelBar": 9430,
+            "IronsteelBoots": 17835
+          },
+          "seconds_by_activity": {
+            "Mining": 7226.407612200001,
+            "Smithing": 3485.0
+          },
+          "xp": 27265,
+          "seconds": 10711.4076122,
+          "gp_spent": 0,
+          "gp_sale_value": 49405,
+          "start_level": 52,
+          "target_level": 54,
+          "recipe": "IronsteelBoots",
+          "batches": 205,
+          "start_xp": 123701,
+          "target_xp": 150871,
+          "end_xp": 150966,
+          "starting_stock": {},
+          "gp_before_sales": 259635,
+          "gp_after_sales": 309040,
+          "effective_xp_per_hour": 9163.501525999745
+        },
+        {
+          "raw": {
+            "IronOre": 717,
+            "Coal": 239
+          },
+          "actions": {
+            "IronsteelBar": 239,
+            "IronsteelSpike": 80,
+            "IronsteelSpikeShield": 53
+          },
+          "stock": {
+            "IronsteelSpike": 1
+          },
+          "smithing_xp_by_action": {
+            "IronsteelBar": 5497,
+            "IronsteelSpike": 2320,
+            "IronsteelSpikeShield": 8003
+          },
+          "seconds_by_activity": {
+            "Mining": 4212.46687638,
+            "Smithing": 1819.5
+          },
+          "xp": 15820,
+          "seconds": 6031.96687638,
+          "gp_spent": 0,
+          "gp_sale_value": 26712,
+          "start_level": 54,
+          "target_level": 55,
+          "recipe": "IronsteelSpikeShield",
+          "batches": 53,
+          "start_xp": 150966,
+          "target_xp": 166634,
+          "end_xp": 166786,
+          "starting_stock": {},
+          "gp_before_sales": 309040,
+          "gp_after_sales": 335752,
+          "effective_xp_per_hour": 9441.696409675735
+        },
+        {
+          "raw": {
+            "RuniteOre": 863,
+            "Coal": 5178
+          },
+          "actions": {
+            "RuniteBar": 863,
+            "RuneDagger": 863
+          },
+          "stock": {
+            "IronsteelSpike": 1
+          },
+          "smithing_xp_by_action": {
+            "RuniteBar": 21575,
+            "RuneDagger": 85437
+          },
+          "seconds_by_activity": {
+            "Mining": 27224.8801139055,
+            "Smithing": 12513.5
+          },
+          "xp": 107012,
+          "seconds": 39738.3801139055,
+          "gp_spent": 0,
+          "gp_sale_value": 201079,
+          "start_level": 55,
+          "target_level": 60,
+          "recipe": "RuneDagger",
+          "batches": 863,
+          "start_xp": 166786,
+          "target_xp": 273740,
+          "end_xp": 273798,
+          "starting_stock": {
+            "IronsteelSpike": 1
+          },
+          "gp_before_sales": 335752,
+          "gp_after_sales": 536831,
+          "effective_xp_per_hour": 9694.486763067458
+        }
+      ],
+      "seconds": 117740.42662050213,
+      "seconds_by_activity": {
+        "Mining": 74411.42662050213,
+        "Smithing": 43329.0
+      },
+      "xp": 273798,
+      "effective_xp_per_hour": 8371.574898203782,
+      "raw": {
+        "Stone": 130,
+        "CopperOre": 70,
+        "IronOre": 3482,
+        "Coal": 10644,
+        "MithrilOre": 798,
+        "AdamantiteOre": 639,
+        "RuniteOre": 863
+      },
+      "actions": {
+        "StoneSword": 65,
+        "CopperBar": 70,
+        "CopperDagger": 70,
+        "IronBar": 510,
+        "IronDagger": 169,
+        "IronPlatelegs": 19,
+        "IronPlatebody": 53,
+        "SteelBar": 485,
+        "SteelDagger": 485,
+        "MithrilBar": 798,
+        "MithrilDagger": 798,
+        "AdamantiteBar": 639,
+        "AdamantDagger": 639,
+        "IronsteelBar": 829,
+        "IronsteelGloves": 90,
+        "IronsteelBoots": 205,
+        "IronsteelSpike": 80,
+        "IronsteelSpikeShield": 53,
+        "RuniteBar": 863,
+        "RuneDagger": 863
+      },
+      "stock": {
+        "IronsteelSpike": 1
+      },
+      "gp_spent": 0,
+      "gp_sale_value": 536831
+    },
+    "empty_lantern_shop_exchange": {
+      "shop_requirement": "Skilled Crafter",
+      "exchanges": 2447,
+      "crafting_seconds_saved": 4894.0,
+      "seconds": 93697.3758287652
+    },
+    "self_funded_copper_through_steel_pickaxe_heads": {
+      "stages": [
+        {
+          "raw": {
+            "Stone": 130
+          },
+          "actions": {
+            "StoneSword": 65
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "StoneSword": 390
+          },
+          "seconds_by_activity": {
+            "Mining": 382.2,
+            "Smithing": 260.0
+          },
+          "xp": 390,
+          "seconds": 642.2,
+          "gp_spent": 0,
+          "gp_sale_value": 715,
+          "start_level": 1,
+          "target_level": 5,
+          "recipe": "StoneSword",
+          "batches": 65,
+          "end_xp": 390,
+          "gp_after_sales": 715,
+          "gp_before_sales": 0,
+          "preceding_segments": [],
+          "total_stage_seconds": 642.2,
+          "ore_break_chance_increase": 0
+        },
+        {
+          "raw": {
+            "CopperOre": 47
+          },
+          "actions": {
+            "CopperBar": 47,
+            "CopperDagger": 47
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "CopperBar": 141,
+            "CopperDagger": 376
+          },
+          "seconds_by_activity": {
+            "Mining": 142.1015625,
+            "Smithing": 305.5
+          },
+          "xp": 517,
+          "seconds": 447.6015625,
+          "gp_spent": 0,
+          "gp_sale_value": 705,
+          "start_level": 5,
+          "target_level": 10,
+          "recipe": "CopperDagger",
+          "batches": 47,
+          "end_xp": 1161,
+          "gp_after_sales": 705,
+          "gp_before_sales": 0,
+          "preceding_segments": [
+            {
+              "raw": {
+                "CopperOre": 19
+              },
+              "actions": {
+                "CopperBar": 19,
+                "CopperDagger": 19
+              },
+              "stock": {},
+              "smithing_xp_by_action": {
+                "CopperBar": 57,
+                "CopperDagger": 152
+              },
+              "seconds_by_activity": {
+                "Mining": 72.1905,
+                "Smithing": 123.5
+              },
+              "xp": 209,
+              "seconds": 195.6905,
+              "gp_spent": 0,
+              "gp_sale_value": 285,
+              "recipe": "CopperDagger",
+              "shop_fee": 0,
+              "end_xp": 599,
+              "gp_before_sales": 715,
+              "gp_after_sales": 1000,
+              "ore_break_chance_increase_after_segment": 0
+            },
+            {
+              "raw": {
+                "CopperOre": 15
+              },
+              "actions": {
+                "CopperBar": 15
+              },
+              "stock": {},
+              "smithing_xp_by_action": {
+                "CopperBar": 45
+              },
+              "seconds_by_activity": {
+                "Mining": 56.9925,
+                "Smithing": 37.5
+              },
+              "xp": 45,
+              "seconds": 94.4925,
+              "gp_spent": 0,
+              "gp_sale_value": 105,
+              "recipe": "CopperBar",
+              "shop_fee": 1000,
+              "end_xp": 644,
+              "gp_before_sales": 1000,
+              "gp_after_sales": 0,
+              "ore_break_chance_increase_after_segment": 0.25
+            }
+          ],
+          "total_stage_seconds": 737.7845625,
+          "ore_break_chance_increase": 0.25
+        },
+        {
+          "raw": {
+            "IronOre": 169
+          },
+          "actions": {
+            "IronBar": 169,
+            "IronDagger": 169
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "IronBar": 676,
+            "IronDagger": 1690
+          },
+          "seconds_by_activity": {
+            "Mining": 642.1155,
+            "Smithing": 1098.5
+          },
+          "xp": 2366,
+          "seconds": 1740.6154999999999,
+          "gp_spent": 0,
+          "gp_sale_value": 3887,
+          "start_level": 10,
+          "target_level": 18,
+          "recipe": "IronDagger",
+          "batches": 169,
+          "end_xp": 3527,
+          "gp_after_sales": 4592,
+          "gp_before_sales": 705,
+          "preceding_segments": [],
+          "total_stage_seconds": 1740.6154999999999,
+          "ore_break_chance_increase": 0.25
+        },
+        {
+          "raw": {
+            "IronOre": 76
+          },
+          "actions": {
+            "IronBar": 76,
+            "IronPlatelegs": 19
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "IronBar": 304,
+            "IronPlatelegs": 646
+          },
+          "seconds_by_activity": {
+            "Mining": 288.762,
+            "Smithing": 380.0
+          },
+          "xp": 950,
+          "seconds": 668.762,
+          "gp_spent": 0,
+          "gp_sale_value": 2983,
+          "start_level": 18,
+          "target_level": 20,
+          "recipe": "IronPlatelegs",
+          "batches": 19,
+          "end_xp": 4477,
+          "gp_after_sales": 7575,
+          "gp_before_sales": 4592,
+          "preceding_segments": [],
+          "total_stage_seconds": 668.762,
+          "ore_break_chance_increase": 0.25
+        },
+        {
+          "raw": {
+            "IronOre": 255
+          },
+          "actions": {
+            "IronBar": 255,
+            "IronPlatebody": 51
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "IronBar": 1020,
+            "IronPlatebody": 2244
+          },
+          "seconds_by_activity": {
+            "Mining": 968.8725000000001,
+            "Smithing": 1249.5
+          },
+          "xp": 3264,
+          "seconds": 2218.3725,
+          "gp_spent": 0,
+          "gp_sale_value": 9027,
+          "start_level": 20,
+          "target_level": 25,
+          "recipe": "IronPlatebody",
+          "batches": 51,
+          "end_xp": 7841,
+          "gp_after_sales": 11602,
+          "gp_before_sales": 2575,
+          "preceding_segments": [
+            {
+              "raw": {
+                "IronOre": 25
+              },
+              "actions": {
+                "IronBar": 25
+              },
+              "stock": {},
+              "smithing_xp_by_action": {
+                "IronBar": 100
+              },
+              "seconds_by_activity": {
+                "Mining": 94.9875,
+                "Smithing": 62.5
+              },
+              "xp": 100,
+              "seconds": 157.4875,
+              "gp_spent": 0,
+              "gp_sale_value": 300,
+              "recipe": "IronBar",
+              "shop_fee": 5000,
+              "end_xp": 4577,
+              "gp_before_sales": 7575,
+              "gp_after_sales": 2575,
+              "ore_break_chance_increase_after_segment": 0.25
+            }
+          ],
+          "total_stage_seconds": 2375.86,
+          "ore_break_chance_increase": 0.25
+        },
+        {
+          "raw": {
+            "IronOre": 100,
+            "Coal": 100
+          },
+          "actions": {
+            "SteelBar": 100,
+            "SteelDagger": 100
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "SteelBar": 700,
+            "SteelDagger": 2300
+          },
+          "seconds_by_activity": {
+            "Mining": 669.8484374999999,
+            "Smithing": 850.0
+          },
+          "xp": 3000,
+          "seconds": 1519.8484374999998,
+          "gp_spent": 0,
+          "gp_sale_value": 7300,
+          "start_level": 25,
+          "target_level": 28,
+          "recipe": "SteelDagger",
+          "batches": 100,
+          "end_xp": 10841,
+          "gp_after_sales": 18902,
+          "gp_before_sales": 11602,
+          "preceding_segments": [],
+          "total_stage_seconds": 1519.8484374999998,
+          "ore_break_chance_increase": 0.25
+        },
+        {
+          "raw": {
+            "BucketofSand": 935,
+            "IronOre": 149,
+            "Coal": 149
+          },
+          "actions": {
+            "MoltenGlass": 935,
+            "EmptyLantern": 187,
+            "SteelBar": 149,
+            "SteelLantern": 149
+          },
+          "stock": {
+            "EmptyLantern": 6
+          },
+          "smithing_xp_by_action": {
+            "MoltenGlass": 1870,
+            "EmptyLantern": 0,
+            "SteelBar": 1043,
+            "SteelLantern": 8642
+          },
+          "seconds_by_activity": {
+            "Smithing": 3604.0,
+            "Crafting": 374.0,
+            "Mining": 851.4511875000001
+          },
+          "xp": 11555,
+          "seconds": 4829.4511875,
+          "gp_spent": 4675,
+          "gp_sale_value": 7450,
+          "start_level": 28,
+          "target_level": 38,
+          "recipe": "SteelLantern",
+          "batches": 149,
+          "end_xp": 30426,
+          "gp_after_sales": 8552,
+          "gp_before_sales": 5777,
+          "preceding_segments": [
+            {
+              "raw": {
+                "IronOre": 40,
+                "Coal": 40
+              },
+              "actions": {
+                "SteelBar": 40
+              },
+              "stock": {},
+              "smithing_xp_by_action": {
+                "SteelBar": 280
+              },
+              "seconds_by_activity": {
+                "Mining": 267.939375,
+                "Smithing": 100.0
+              },
+              "xp": 280,
+              "seconds": 367.939375,
+              "gp_spent": 0,
+              "gp_sale_value": 1160,
+              "recipe": "SteelBar",
+              "shop_fee": 15000,
+              "end_xp": 11121,
+              "gp_before_sales": 18902,
+              "gp_after_sales": 3902,
+              "ore_break_chance_increase_after_segment": 0.5
+            },
+            {
+              "raw": {
+                "BucketofSand": 625,
+                "IronOre": 100,
+                "Coal": 100
+              },
+              "actions": {
+                "MoltenGlass": 625,
+                "EmptyLantern": 125,
+                "SteelBar": 100,
+                "SteelLantern": 100
+              },
+              "stock": {},
+              "smithing_xp_by_action": {
+                "MoltenGlass": 1250,
+                "EmptyLantern": 0,
+                "SteelBar": 700,
+                "SteelLantern": 5800
+              },
+              "seconds_by_activity": {
+                "Smithing": 2412.5,
+                "Crafting": 250.0,
+                "Mining": 571.4437500000001
+              },
+              "xp": 7750,
+              "seconds": 3233.9437500000004,
+              "gp_spent": 3125,
+              "gp_sale_value": 5000,
+              "recipe": "SteelLantern",
+              "shop_fee": 0,
+              "end_xp": 18871,
+              "gp_before_sales": 3902,
+              "gp_after_sales": 5777,
+              "ore_break_chance_increase_after_segment": 0.5
+            }
+          ],
+          "total_stage_seconds": 8431.3343125,
+          "ore_break_chance_increase": 0.5
+        },
+        {
+          "raw": {
+            "BucketofSand": 1865,
+            "MithrilOre": 299,
+            "Coal": 598
+          },
+          "actions": {
+            "MoltenGlass": 1865,
+            "EmptyLantern": 373,
+            "MithrilBar": 299,
+            "MithrilLantern": 299
+          },
+          "stock": {},
+          "smithing_xp_by_action": {
+            "MoltenGlass": 3730,
+            "EmptyLantern": 0,
+            "MithrilBar": 2691,
+            "MithrilLantern": 25116
+          },
+          "seconds_by_activity": {
+            "Smithing": 7204.0,
+            "Crafting": 746.0,
+            "Mining": 3014.7765298828126
+          },
+          "xp": 31537,
+          "seconds": 10964.776529882813,
+          "gp_spent": 9325,
+          "gp_sale_value": 14950,
+          "start_level": 38,
+          "target_level": 48,
+          "recipe": "MithrilLantern",
+          "batches": 299,
+          "end_xp": 83063,
+          "gp_after_sales": 17927,
+          "gp_before_sales": 12302,
+          "preceding_segments": [
+            {
+              "raw": {
+                "BucketofSand": 1250,
+                "MithrilOre": 200,
+                "Coal": 400
+              },
+              "actions": {
+                "MoltenGlass": 1250,
+                "EmptyLantern": 250,
+                "MithrilBar": 200,
+                "MithrilLantern": 200
+              },
+              "stock": {
+                "EmptyLantern": 6
+              },
+              "smithing_xp_by_action": {
+                "MoltenGlass": 2500,
+                "EmptyLantern": 0,
+                "MithrilBar": 1800,
+                "MithrilLantern": 16800
+              },
+              "seconds_by_activity": {
+                "Smithing": 4825.0,
+                "Crafting": 500.0,
+                "Mining": 2016.5729296875002
+              },
+              "xp": 21100,
+              "seconds": 7341.5729296875,
+              "gp_spent": 6250,
+              "gp_sale_value": 10000,
+              "recipe": "MithrilLantern",
+              "shop_fee": 0,
+              "end_xp": 51526,
+              "gp_before_sales": 8552,
+              "gp_after_sales": 12302,
+              "ore_break_chance_increase_after_segment": 0.5
+            }
+          ],
+          "total_stage_seconds": 18306.349459570312,
+          "ore_break_chance_increase": 0.5
+        },
+        {
+          "raw": {
+            "BucketofSand": 4165,
+            "AdamantiteOre": 666,
+            "Coal": 2664
+          },
+          "actions": {
+            "MoltenGlass": 4165,
+            "EmptyLantern": 833,
+            "AdamantiteBar": 666,
+            "AdamantLantern": 666
+          },
+          "stock": {
+            "EmptyLantern": 4
+          },
+          "smithing_xp_by_action": {
+            "MoltenGlass": 8330,
+            "EmptyLantern": 0,
+            "AdamantiteBar": 10656,
+            "AdamantLantern": 78588
+          },
+          "seconds_by_activity": {
+            "Smithing": 16073.5,
+            "Crafting": 1666.0,
+            "Mining": 10828.193043424988
+          },
+          "xp": 97574,
+          "seconds": 28567.693043424988,
+          "gp_spent": 20825,
+          "gp_sale_value": 46620,
+          "start_level": 48,
+          "target_level": 58,
+          "recipe": "AdamantLantern",
+          "batches": 666,
+          "end_xp": 224587,
+          "gp_after_sales": 55347,
+          "gp_before_sales": 29552,
+          "preceding_segments": [
+            {
+              "raw": {
+                "BucketofSand": 1875,
+                "AdamantiteOre": 300,
+                "Coal": 1200
+              },
+              "actions": {
+                "MoltenGlass": 1875,
+                "EmptyLantern": 375,
+                "AdamantiteBar": 300,
+                "AdamantLantern": 300
+              },
+              "stock": {},
+              "smithing_xp_by_action": {
+                "MoltenGlass": 3750,
+                "EmptyLantern": 0,
+                "AdamantiteBar": 4800,
+                "AdamantLantern": 35400
+              },
+              "seconds_by_activity": {
+                "Smithing": 7237.5,
+                "Crafting": 750.0,
+                "Mining": 4877.56443397522
+              },
+              "xp": 43950,
+              "seconds": 12865.06443397522,
+              "gp_spent": 9375,
+              "gp_sale_value": 21000,
+              "recipe": "AdamantLantern",
+              "shop_fee": 0,
+              "end_xp": 127013,
+              "gp_before_sales": 17927,
+              "gp_after_sales": 29552,
+              "ore_break_chance_increase_after_segment": 0.5
+            }
+          ],
+          "total_stage_seconds": 41432.757477400206,
+          "ore_break_chance_increase": 0.5
+        },
+        {
+          "raw": {
+            "BucketofSand": 1500,
+            "RuniteOre": 240,
+            "Coal": 1440
+          },
+          "actions": {
+            "MoltenGlass": 1500,
+            "EmptyLantern": 300,
+            "RuniteBar": 240,
+            "RuneLantern": 240
+          },
+          "stock": {
+            "EmptyLantern": 4
+          },
+          "smithing_xp_by_action": {
+            "MoltenGlass": 3000,
+            "EmptyLantern": 0,
+            "RuniteBar": 6000,
+            "RuneLantern": 40320
+          },
+          "seconds_by_activity": {
+            "Smithing": 5790.0,
+            "Crafting": 600.0,
+            "Mining": 5432.268988125
+          },
+          "xp": 49320,
+          "seconds": 11822.268988125,
+          "gp_spent": 7500,
+          "gp_sale_value": 16800,
+          "start_level": 58,
+          "target_level": 60,
+          "recipe": "RuneLantern",
+          "batches": 240,
+          "end_xp": 273907,
+          "gp_after_sales": 64647,
+          "gp_before_sales": 55347,
+          "preceding_segments": [],
+          "total_stage_seconds": 11822.268988125,
+          "ore_break_chance_increase": 0.5
+        }
+      ],
+      "seconds": 87677.78073759552,
+      "xp": 273907,
+      "gp_after_sales": 64647
+    },
+    "dense_coal_same_recipe_plan": {
+      "requirements": [
+        {
+          "Type": "MelvorBase:Level",
+          "Data": {
+            "Component": {
+              "Entity": "MelvorBase:Mining",
+              "Component": "Experience"
+            },
+            "Level": 80,
+            "IsOr": false
+          }
+        },
+        {
+          "Type": "MelvorBase:AgilityCourseStatistic",
+          "Data": {
+            "Value": 50,
+            "Statistic": "MelvorBase:AgilityCourseCompleted",
+            "Course": "MelvorBase:DenseCaveTrail",
+            "IsOr": false
+          }
+        }
+      ],
+      "chance": 0.24,
+      "swing_seconds": 1.5,
+      "product_quantity": 3,
+      "expected_seconds_per_coal": 1.55509888,
+      "seconds_with_same_batches": 84796.64495576521
+    }
+  },
+  "steady_state_comparisons": {
+    "SteelBar": {
+      "raw": {
+        "IronOre": 1,
+        "Coal": 1
+      },
+      "actions": {
+        "SteelBar": 1
+      },
+      "stock": {},
+      "smithing_xp_by_action": {
+        "SteelBar": 7
+      },
+      "seconds_by_activity": {
+        "Mining": 8.294791140000001,
+        "Smithing": 2.5
+      },
+      "xp": 7,
+      "seconds": 10.794791140000001,
+      "gp_spent": 0,
+      "gp_sale_value": 29,
+      "effective_xp_per_hour": 2334.4592473514035
+    },
+    "SteelDagger": {
+      "raw": {
+        "IronOre": 1.0,
+        "Coal": 1.0
+      },
+      "actions": {
+        "SteelBar": 1.0,
+        "SteelDagger": 1
+      },
+      "stock": {},
+      "smithing_xp_by_action": {
+        "SteelBar": 7.0,
+        "SteelDagger": 23
+      },
+      "seconds_by_activity": {
+        "Mining": 8.294791140000001,
+        "Smithing": 8.5
+      },
+      "xp": 30.0,
+      "seconds": 16.79479114,
+      "gp_spent": 0,
+      "gp_sale_value": 73,
+      "effective_xp_per_hour": 6430.5652329773475
+    },
+    "SteelPlatebody": {
+      "raw": {
+        "IronOre": 5.0,
+        "Coal": 5.0
+      },
+      "actions": {
+        "SteelBar": 5.0,
+        "SteelPlatebody": 1
+      },
+      "stock": {},
+      "smithing_xp_by_action": {
+        "SteelBar": 35.0,
+        "SteelPlatebody": 100
+      },
+      "seconds_by_activity": {
+        "Mining": 41.473955700000005,
+        "Smithing": 26.5
+      },
+      "xp": 135.0,
+      "seconds": 67.9739557,
+      "gp_spent": 0,
+      "gp_sale_value": 325,
+      "effective_xp_per_hour": 7149.797227410732
+    },
+    "MithrilDagger": {
+      "raw": {
+        "MithrilOre": 1.0,
+        "Coal": 2.0
+      },
+      "actions": {
+        "MithrilBar": 1.0,
+        "MithrilDagger": 1
+      },
+      "stock": {},
+      "smithing_xp_by_action": {
+        "MithrilBar": 9.0,
+        "MithrilDagger": 40
+      },
+      "seconds_by_activity": {
+        "Mining": 14.053218117187498,
+        "Smithing": 10.5
+      },
+      "xp": 49.0,
+      "seconds": 24.553218117187498,
+      "gp_spent": 0,
+      "gp_sale_value": 94,
+      "effective_xp_per_hour": 7184.3942882793945
+    },
+    "AdamantDagger": {
+      "raw": {
+        "AdamantiteOre": 1.0,
+        "Coal": 4.0
+      },
+      "actions": {
+        "AdamantiteBar": 1.0,
+        "AdamantDagger": 1
+      },
+      "stock": {},
+      "smithing_xp_by_action": {
+        "AdamantiteBar": 16.0,
+        "AdamantDagger": 63
+      },
+      "seconds_by_activity": {
+        "Mining": 22.3946710103302,
+        "Smithing": 12.5
+      },
+      "xp": 79.0,
+      "seconds": 34.8946710103302,
+      "gp_spent": 0,
+      "gp_sale_value": 178,
+      "effective_xp_per_hour": 8150.241620441309
+    },
+    "RuneDagger": {
+      "raw": {
+        "RuniteOre": 1.0,
+        "Coal": 6.0
+      },
+      "actions": {
+        "RuniteBar": 1.0,
+        "RuneDagger": 1
+      },
+      "stock": {},
+      "smithing_xp_by_action": {
+        "RuniteBar": 25.0,
+        "RuneDagger": 99
+      },
+      "seconds_by_activity": {
+        "Mining": 31.5467903985,
+        "Smithing": 14.5
+      },
+      "xp": 124.0,
+      "seconds": 46.0467903985,
+      "gp_spent": 0,
+      "gp_sale_value": 233,
+      "effective_xp_per_hour": 9694.486763067458
+    },
+    "SteelLantern": {
+      "raw": {
+        "BucketofSand": 6.25,
+        "IronOre": 1.0,
+        "Coal": 1.0
+      },
+      "actions": {
+        "MoltenGlass": 6.25,
+        "EmptyLantern": 1.25,
+        "SteelBar": 1.0,
+        "SteelLantern": 1
+      },
+      "stock": {},
+      "smithing_xp_by_action": {
+        "MoltenGlass": 12.5,
+        "EmptyLantern": 0,
+        "SteelBar": 7.0,
+        "SteelLantern": 58
+      },
+      "seconds_by_activity": {
+        "Smithing": 24.125,
+        "Crafting": 2.5,
+        "Mining": 8.294791140000001
+      },
+      "xp": 77.5,
+      "seconds": 34.91979114,
+      "gp_spent": 31.25,
+      "gp_sale_value": 50,
+      "effective_xp_per_hour": 7989.738509071735
+    },
+    "MithrilLantern": {
+      "raw": {
+        "BucketofSand": 6.25,
+        "MithrilOre": 1.0,
+        "Coal": 2.0
+      },
+      "actions": {
+        "MoltenGlass": 6.25,
+        "EmptyLantern": 1.25,
+        "MithrilBar": 1.0,
+        "MithrilLantern": 1
+      },
+      "stock": {},
+      "smithing_xp_by_action": {
+        "MoltenGlass": 12.5,
+        "EmptyLantern": 0,
+        "MithrilBar": 9.0,
+        "MithrilLantern": 84
+      },
+      "seconds_by_activity": {
+        "Smithing": 24.125,
+        "Crafting": 2.5,
+        "Mining": 14.053218117187498
+      },
+      "xp": 105.5,
+      "seconds": 40.6782181171875,
+      "gp_spent": 31.25,
+      "gp_sale_value": 50,
+      "effective_xp_per_hour": 9336.69215563613
+    },
+    "AdamantLantern": {
+      "raw": {
+        "BucketofSand": 6.25,
+        "AdamantiteOre": 1.0,
+        "Coal": 4.0
+      },
+      "actions": {
+        "MoltenGlass": 6.25,
+        "EmptyLantern": 1.25,
+        "AdamantiteBar": 1.0,
+        "AdamantLantern": 1
+      },
+      "stock": {},
+      "smithing_xp_by_action": {
+        "MoltenGlass": 12.5,
+        "EmptyLantern": 0,
+        "AdamantiteBar": 16.0,
+        "AdamantLantern": 118
+      },
+      "seconds_by_activity": {
+        "Smithing": 24.125,
+        "Crafting": 2.5,
+        "Mining": 22.3946710103302
+      },
+      "xp": 146.5,
+      "seconds": 49.0196710103302,
+      "gp_spent": 31.25,
+      "gp_sale_value": 70,
+      "effective_xp_per_hour": 10758.9461359065
+    },
+    "RuneLantern": {
+      "raw": {
+        "BucketofSand": 6.25,
+        "RuniteOre": 1.0,
+        "Coal": 6.0
+      },
+      "actions": {
+        "MoltenGlass": 6.25,
+        "EmptyLantern": 1.25,
+        "RuniteBar": 1.0,
+        "RuneLantern": 1
+      },
+      "stock": {},
+      "smithing_xp_by_action": {
+        "MoltenGlass": 12.5,
+        "EmptyLantern": 0,
+        "RuniteBar": 25.0,
+        "RuneLantern": 168
+      },
+      "seconds_by_activity": {
+        "Smithing": 24.125,
+        "Crafting": 2.5,
+        "Mining": 31.5467903985
+      },
+      "xp": 205.5,
+      "seconds": 58.1717903985,
+      "gp_spent": 31.25,
+      "gp_sale_value": 70,
+      "effective_xp_per_hour": 12717.504394003941
+    }
+  },
+  "alternative_suppliers": {
+    "StoneElemental": {
+      "source": "Towering Divide",
+      "drop_table": {
+        "Chance": 0.75,
+        "Table": [
+          {
+            "Item": "MelvorBase:Stone",
+            "MinQuantity": 25,
+            "MaxQuantity": 50,
+            "Weight": 30
+          },
+          {
+            "Item": "MelvorBase:AdamantJavelin",
+            "MinQuantity": 10,
+            "MaxQuantity": 30,
+            "Weight": 15
+          },
+          {
+            "Item": "MelvorBase:Adamant2HThrowHammer",
+            "MinQuantity": 10,
+            "MaxQuantity": 30,
+            "Weight": 12
+          },
+          {
+            "Item": "MelvorBase:RuneJavelin",
+            "MinQuantity": 10,
+            "MaxQuantity": 30,
+            "Weight": 10
+          },
+          {
+            "Item": "MelvorBase:Rune2HThrowHammer",
+            "MinQuantity": 10,
+            "MaxQuantity": 30,
+            "Weight": 8
+          },
+          {
+            "Item": "MelvorBase:RockBarrageGloves",
+            "MinQuantity": 1,
+            "MaxQuantity": 1,
+            "Weight": 1
+          }
+        ]
+      },
+      "stone_per_kill": 11.101973684210526,
+      "break_even_seconds_per_kill": 32.639802631578945
+    },
+    "Craftsman": {
+      "thieving_level": 17,
+      "swing_seconds": 3.0,
+      "rare_loot_chance": 0.01,
+      "rare_drop_table": [
+        {
+          "Item": "MelvorBase:UnpoweredOrb",
+          "MinQuantity": 15,
+          "MaxQuantity": 25,
+          "Weight": 400
+        },
+        {
+          "Item": "MelvorBase:EmptyLantern",
+          "MinQuantity": 15,
+          "MaxQuantity": 25,
+          "Weight": 350
+        },
+        {
+          "Item": "MelvorBase:CraftmansMonocle",
+          "MinQuantity": 1,
+          "MaxQuantity": 1,
+          "Weight": 200
+        }
+      ],
+      "lanterns_per_hour_at_guaranteed_success_no_stuns": 88.42105263157896
+    },
+    "external_lanterns_break_even_seconds_each_for_adamant": 1.3942434214135653
+  },
+  "sources": [
+    {
+      "source": "Installed Steam/Windows app 3218350 · Data/Packages/MelvorBase.json and GamesByMalcs.Melvor2.dll",
+      "accessed_on": "2026-12-03",
+      "steam_build": 27079290,
+      "use": "Requirements, ingredients, loot, prices, modifiers and runtime timing. Runtime types consulted include StandardExperienceTable, MiningActionComponent, MiningActionStats, ArtisanActionComponent and ThievingActionComponent."
+    },
+    {
+      "source": "Official v0.11.8-alpha patch notes",
+      "url": "https://news.melvoridle.com/game-update-v0-11-8-alpha/",
+      "accessed_on": "2026-12-03",
+      "use": "Release and relevant changes, including the new Blessed Core recipes."
+    },
+    {
+      "source": "SteamDB public branch",
+      "url": "https://steamdb.info/app/3218350/depots/#branches",
+      "accessed_on": "2026-12-03",
+      "use": "Public Windows Early Access build 27079290, matching the installed Steam manifest."
+    },
+    {
+      "source": "Melvor Idle 2 Smithing data index",
+      "url": "https://melvor2.wiki/w/Smithing/",
+      "accessed_on": "2026-12-03",
+      "use": "Smithing recipe lookup. Build is unspecified. Recipe values were checked against the installed package."
+    },
+    {
+      "source": "Melvor Idle 2 Mining data index",
+      "url": "https://melvor2.wiki/w/Mining/",
+      "accessed_on": "2026-12-03",
+      "use": "Mining recipe lookup. Build is unspecified. The model uses the installed game’s prospecting logic."
+    },
+    {
+      "source": "Melvor2 XP table",
+      "url": "https://melvor2.com/xp-table/",
+      "accessed_on": "2026-12-03",
+      "use": "Early Access build 26886380. The level 60 threshold agrees with the installed build’s XP code."
+    }
+  ]
+}

@@ -141,6 +141,27 @@
         "no starting stock"
       ],
       "metadata": "runecrafting/1-50/metadata.json"
+    },
+    {
+      "schema_version": 2,
+      "id": "smithing-1-60",
+      "game": "Melvor Idle 2",
+      "skill": "Smithing",
+      "slug": "smithing",
+      "level_start": 1,
+      "level_end": 60,
+      "title": "Smithing from level 1 to 60",
+      "summary": "Mine and forge gear to 28, then turn shop sand and mined bars into lanterns to 60. Includes a gear-only route and self-funded Mining upgrades.",
+      "updated_on": "2026-12-03",
+      "status": "reference",
+      "artifact": "smithing/1-60/guide.html",
+      "calculations": "smithing/1-60/calculations.json",
+      "tags": [
+        "gathering included",
+        "base rates",
+        "self-funded"
+      ],
+      "metadata": "smithing/1-60/metadata.json"
     }
   ]
 }

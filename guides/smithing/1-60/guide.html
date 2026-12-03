@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Smithing 1–60 reference guide for Melvor Idle 2, with a self-funded lantern route, materials by stage, and a gear alternative.">
+  <title>Smithing 1–60 · Melvor Idle 2</title>
+  <link rel="stylesheet" href="../../assets/guide.css">
+  <script src="../../assets/guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#guide-content">Skip to guide content</a>
+<header class="guide-cover">
+  <div class="guide-wrap">
+    <div class="guide-masthead">
+      <span class="guide-wordmark">Melvor Idle 2</span>
+      <a href="../../index.html">Route library</a>
+    </div>
+    <div class="guide-heading">
+      <div>
+        <h1>Smithing from level 1 to 60</h1>
+        <p class="guide-lead"><strong>Forge gear to 28, then make Steel, Mithril, Adamant and Rune Lanterns.</strong> Sell the finished items to pay for the sand. Use the equipment route if you lack Crafting 30.</p>
+        <p class="guide-context">Starts from 0 XP, 0 GP and an empty bank. Assumes Mining 55 for all ores and Crafting 30 for Empty Lanterns. Times include gathering and processing at base rates.</p>
+      </div>
+      <dl class="guide-facts">
+        <div><dt>Base route total</dt><dd>≈ 27 h 23 min</dd></div>
+        <div><dt>With Pickaxe Heads through Steel</dt><dd>≈ 24 h 21 min</dd></div>
+        <div><dt>Level 60 threshold</dt><dd>273,740 XP</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+<main class="guide-wrap guide-layout">
+  <aside class="guide-sidebar">
+    <p id="guide-contents">On this page</p>
+    <nav aria-labelledby="guide-contents">
+      <a class="guide-primary" href="#route">Recommended route</a>
+      <details class="guide-jump" open>
+        <summary>More sections and files</summary>
+        <div class="guide-secondary">
+          <a href="#materials">Materials and purchases</a>
+          <a href="#alternatives">Equipment route and suppliers</a>
+          <a href="#upgrades">Upgrades and stock</a>
+          <a href="#method">Rates and calculation</a>
+          <a href="#sources">Sources</a>
+        </div>
+        <div class="guide-resources">
+          <a href="calculations.json">Calculations JSON</a>
+          <button class="print-button" type="button" onclick="window.print()" hidden>Print / save as PDF</button>
+        </div>
+      </details>
+    </nav>
+  </aside>
+  <article class="guide-article" id="guide-content" tabindex="-1">
+    <section id="route">
+      <h2>Recommended route</h2>
+      <div class="table-wrap" role="region" aria-label="Recommended route by Smithing level" tabindex="0"><table>
+        <thead><tr><th scope="col">Levels</th><th scope="col">Smithing batches</th><th scope="col" class="num">Effective XP/h</th><th scope="col" class="num">Time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 → 5</th><td>65 × Stone Sword</td><td class="num">2,186</td><td class="num">11 min</td></tr>
+          <tr><th scope="row">5 → 10</th><td>70 × Copper Dagger</td><td class="num">3,845</td><td class="num">12 min</td></tr>
+          <tr><th scope="row">10 → 18</th><td>169 × Iron Dagger</td><td class="num">4,514</td><td class="num">31 min</td></tr>
+          <tr><th scope="row">18 → 20</th><td>19 × Iron Platelegs</td><td class="num">4,656</td><td class="num">12 min</td></tr>
+          <tr><th scope="row">20 → 25</th><td>53 × Iron Platebody</td><td class="num">4,817</td><td class="num">42 min</td></tr>
+          <tr><th scope="row">25 → 28</th><td>99 × Steel Dagger</td><td class="num">6,431</td><td class="num">28 min</td></tr>
+          <tr><th scope="row">28 → 38</th><td>253 × Steel Lantern</td><td class="num">7,983</td><td class="num">2 h 27 min</td></tr>
+          <tr><th scope="row">38 → 48</th><td>499 × Mithril Lantern</td><td class="num">9,340</td><td class="num">5 h 38 min</td></tr>
+          <tr><th scope="row">48 → 58</th><td>965 × Adamant Lantern</td><td class="num">10,757</td><td class="num">13 h 09 min</td></tr>
+          <tr><th scope="row">58 → 60</th><td>240 × Rune Lantern</td><td class="num">12,718</td><td class="num">3 h 53 min</td></tr>
+        </tbody>
+      </table></div>
+      <ol>
+        <li><strong>Levels 1–28.</strong> Mine Stone for the opening swords. From Copper onward, mine and smelt the quantities below before forging. Sell the finished gear as you go. The base route has <strong>25,243 GP at 28</strong>, enough to buy the entire first batch of sand.</li>
+        <li><strong>From level 28.</strong> Buy Buckets of Sand for <strong>5 GP each</strong>. Smelt them into Molten Glass in Smithing. In Crafting, turn five glass into eight Empty Lanterns. At the required Smithing level, finish ten lanterns at a time using ten Empty Lanterns and one bar.</li>
+        <li><strong>At 38, 48 and 58.</strong> Switch to the next lantern in the table. Sell filled lanterns to fund the next stage and carry any Empty Lanterns forward. Each filled lantern sells for 5 GP in Steel or Mithril, and 7 GP in Adamant or Rune.</li>
+      </ol>
+      <p>Stage times and XP/h include Mining, Smithing and Crafting. Batch counts assume base rates. If a bonus takes you to the next level early, switch at that milestone and use any surplus from the bank.</p>
+    </section>
+
+    <section id="materials">
+      <h2>Materials and purchases</h2>
+      <div class="table-wrap" role="region" aria-label="Mining and processing by stage" tabindex="0"><table>
+        <thead><tr><th scope="col">Levels</th><th scope="col">Mine</th><th scope="col">Buy</th><th scope="col">Prepare before final recipe</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 → 5</th><td>130 Stone</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">5 → 10</th><td>70 Copper Ore</td><td>—</td><td>70 Copper Bars</td></tr>
+          <tr><th scope="row">10 → 18</th><td>169 Iron Ore</td><td>—</td><td>169 Iron Bars</td></tr>
+          <tr><th scope="row">18 → 20</th><td>76 Iron Ore</td><td>—</td><td>76 Iron Bars</td></tr>
+          <tr><th scope="row">20 → 25</th><td>265 Iron Ore</td><td>—</td><td>265 Iron Bars</td></tr>
+          <tr><th scope="row">25 → 28</th><td>99 Iron Ore + 99 Coal</td><td>—</td><td>99 Steel Bars</td></tr>
+          <tr><th scope="row">28 → 38</th><td>253 Iron Ore + 253 Coal</td><td>1,585 Buckets of Sand</td><td>1,585 Molten Glass + 317 Crafting batches (2,536 Empty Lanterns) + 253 Steel Bars</td></tr>
+          <tr><th scope="row">38 → 48</th><td>499 Mithril Ore + 998 Coal</td><td>3,115 Buckets of Sand</td><td>3,115 Molten Glass + 623 Crafting batches (4,984 Empty Lanterns) + 499 Mithril Bars</td></tr>
+          <tr><th scope="row">48 → 58</th><td>965 Adamantite Ore + 3,860 Coal</td><td>6,035 Buckets of Sand</td><td>6,035 Molten Glass + 1,207 Crafting batches (9,656 Empty Lanterns) + 965 Adamantite Bars</td></tr>
+          <tr><th scope="row">58 → 60</th><td>240 Runite Ore + 1,440 Coal</td><td>1,500 Buckets of Sand</td><td>1,500 Molten Glass + 300 Crafting batches (2,400 Empty Lanterns) + 240 Runite Bars</td></tr>
+        </tbody>
+      </table></div>
+      <p>The Steel stage uses 2,530 Empty Lanterns and carries six into Mithril. The Adamant stage also leaves six for Rune. Six remain at level 60.</p>
+      <p><strong>Mine for the full route.</strong> 130 Stone, 70 Copper Ore, 862 Iron Ore, 6,650 Coal, 499 Mithril Ore, 965 Adamantite Ore, 240 Runite Ore.</p>
+      <p><strong>Buy for the full route.</strong> 12,235 Buckets of Sand for 61,175 GP, spread across stages. The modeled bank balance after buying sand before each stage and selling the finished products is <strong>86,018 GP</strong> at level 60. Keep at least 7,925 GP for the first sand order if you keep any early gear.</p>
+    </section>
+
+    <section id="alternatives">
+      <h2>Equipment route and suppliers</h2>
+      <h3>Skip Crafting and sand purchases</h3>
+      <p>Use the recommended route through level 25, then follow this table. The full mine-and-forge route takes <strong>≈ 33 h 28 min</strong>. Each row smelts one bar per dagger. The matching Defender has the same requirements, XP and timing. Steel Platebodies at 35 also offer almost the same full-chain rate as Mithril Daggers if you are still mining Iron Ore and Coal.</p>
+      <div class="table-wrap" role="region" aria-label="Equipment route after Smithing 25" tabindex="0"><table>
+        <thead><tr><th scope="col">Levels</th><th scope="col">Smithing batches</th><th scope="col">Mine</th><th scope="col" class="num">Time</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">25 → 35</th><td>485 Steel Daggers</td><td>485 Iron Ore + 485 Coal</td><td class="num">2 h 16 min</td></tr>
+          <tr><th scope="row">35 → 45</th><td>798 Mithril Daggers</td><td>798 Mithril Ore + 1,596 Coal</td><td class="num">5 h 27 min</td></tr>
+          <tr><th scope="row">45 → 55</th><td>1,331 Adamant Daggers</td><td>1,331 Adamantite Ore + 5,324 Coal</td><td class="num">12 h 54 min</td></tr>
+          <tr><th scope="row">55 → 60</th><td>864 Rune Daggers</td><td>864 Runite Ore + 5,184 Coal</td><td class="num">11 h 03 min</td></tr>
+        </tbody>
+      </table></div>
+      <p>If <strong>Iridan Major Node 2</strong> is already unlocked, you can use the Star Forge from Smithing 50. In the equipment route, the modeled switches are Ironsteel Gloves at 51, Ironsteel Boots at 52, Ironsteel Spike Shields at 54, and Rune Daggers at 55. The variant takes ≈ 32 h 42 min with the node available. Unlocking it has a separate Astrology cost. See the calculations for batch counts.</p>
+
+      <h3>Shop, combat and Thieving</h3>
+      <ul>
+        <li><strong>Skilled Crafter.</strong> The shop exchange trades five Molten Glass for eight Empty Lanterns. If the guild rank is unlocked, use the same materials and replace 2,447 Crafting batches with exchanges. The same route takes ≈ 26 h 02 min before interaction time.</li>
+        <li><strong>Stone Elemental in Towering Divide.</strong> Its drop table averages 11.1 Stone per kill. It beats base Stone mining for the opening if your full cycle averages under 32.6 seconds, including respawn and replenishing supplies. Kill speed and access depend on the character.</li>
+        <li><strong>Thieving.</strong> Craftsman at Thieving 17 can drop Empty Lanterns and Bucket of Sand. At the base loot chance and interval, even with guaranteed success and zero stun time, the direct lantern drop yields about 88/h. Replacing the sand-to-lantern chain for Adamant requires about 2,582/h from an external supplier when other rates stay at base. Credit any useful sand and GP separately when timing Thieving. Miner at Thieving 61 can also supply Coal and ores if you already train there.</li>
+      </ul>
+      <p>Blessed Core and Blessed Iron Core now give Molten Glass through Firemaking. They require Smithing 72 and 82 respectively, so they cannot supply this leveling route before the target.</p>
+    </section>
+
+    <section id="upgrades">
+      <h2>Upgrades and stock</h2>
+      <h3>Self-funded Pickaxe Heads through Steel</h3>
+      <p>Buying the Copper, Iron and Steel Pickaxe Heads saves about 3 h 02 min on this lantern route after accounting for purchase materials and smelting XP. Copper and Steel each add +25% relative break chance to ore rocks. Iron boosts essence and is a prerequisite for Steel.</p>
+      <ol>
+        <li>At Smithing 5, start Copper Daggers. Sell the 65 Stone Swords and the first 19 Copper Daggers for 1,000 GP. Mine and smelt 15 additional Copper Bars for Copper Pickaxe Head, then make 47 more Copper Daggers to reach 10.</li>
+        <li>At Smithing 20, smelt 25 additional Iron Bars and spend 5,000 GP on Iron Pickaxe Head. Forge 51 Iron Platebodies for level 25 and 100 Steel Daggers for level 28.</li>
+        <li>At Smithing 28, smelt 40 additional Steel Bars and spend 15,000 GP on Steel Pickaxe Head. Make 249 batches of Steel Lanterns using 1,560 sand and 249 more Steel Bars. Sell the first 100 batches before making the remaining 149.</li>
+        <li>At 38, make the same 499 Mithril batches in two lots of 200 and 299. At 48, make 966 Adamant batches in lots of 300 and 666 using 6,040 sand, 966 Adamantite Ore and 3,864 Coal in total. Sell the first lot at each level before buying the rest of the sand. The Rune stage still uses 240 batches.</li>
+      </ol>
+      <p>Buy the separate Pickaxe Head upgrades under Mining at Mining 5, 10 and 25, in that order. The calculations give the materials and GP balance for each lot.</p>
+
+      <h3>Other bonuses and items already in the bank</h3>
+      <ul>
+        <li><strong>Dense Coal.</strong> At Mining 80 with 50 Dense Cave Trail clears, Dense Coal yields three Coal per break. It averages 1.56 seconds per Coal at base, bringing the same lantern plan to ≈ 23 h 33 min with the unlock already in place.</li>
+        <li><strong>Copper Anvil.</strong> At Smithing 5, 25 Copper Bars and 2,000 GP buy +5 percentage points of Skip Step Chance. It can save time on multi-step forging. Single-step bars and glass have no step to skip. The head and base totals omit anvil costs and effects.</li>
+        <li><strong>Guild and toolbelt.</strong> Apprentice Smith gives +10% Smithing XP at 5% of available guild points. Hobforge Gloves from the Hobgolbin Chest give +2% Smithing XP and +1 percentage point each to doubling and step skip. Use the in-game bonuses to reduce the required batches.</li>
+        <li><strong>Ore, bars or lanterns in the bank.</strong> Subtract stocked inputs from what you need to gather. If a stocked bar or stocked Empty Lantern replaces an intermediate you would have smelted, also remove the lost bar or glass XP. Recalculate from XP remaining to your next milestone.</li>
+      </ul>
+    </section>
+
+    <section id="method">
+      <h2>Rates and calculation</h2>
+      <p>A Mining swing takes 1.5 seconds at base. A swing either breaks the rock early or adds progress until a break is guaranteed. For a rock with break chance <var>p</var>, the expected number of swings is the sum of powers of <var>1 − p</var>, from zero through one less than the guaranteed swing count. Divide the expected time per break by its yield. Smithing time per batch is the number of steps times the step interval.</p>
+      <div class="table-wrap" role="region" aria-label="Base Mining rates for the recommended route" tabindex="0"><table>
+        <thead><tr><th scope="col">Material</th><th scope="col" class="num">Mining level</th><th scope="col" class="num">Break chance per swing</th><th scope="col" class="num">Expected seconds / unit</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Stone</th><td class="num">1</td><td class="num">40%</td><td class="num">2.94</td></tr>
+          <tr><th scope="row">Copper Ore</th><td class="num">5</td><td class="num">30%</td><td class="num">3.80</td></tr>
+          <tr><th scope="row">Iron Ore</th><td class="num">10</td><td class="num">24%</td><td class="num">4.67</td></tr>
+          <tr><th scope="row">Coal</th><td class="num">25</td><td class="num">33%</td><td class="num">3.63</td></tr>
+          <tr><th scope="row">Mithril Ore</th><td class="num">35</td><td class="num">15%</td><td class="num">6.79</td></tr>
+          <tr><th scope="row">Adamantite Ore</th><td class="num">45</td><td class="num">12.5%</td><td class="num">7.88</td></tr>
+          <tr><th scope="row">Runite Ore</th><td class="num">55</td><td class="num">10%</td><td class="num">9.77</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Worked example with Adamant Lanterns</h3>
+      <p>Four batches use four Adamantite Bars, 40 Empty Lanterns and therefore 25 Molten Glass. The bars take ≈ 89.58 seconds to mine the ore and 16 Coal, plus 10 seconds to smelt. The glass takes 62.5 seconds to smelt and five Crafting batches take 10 seconds. Forging 40 lanterns takes 24 seconds. Smithing earns <strong>586 XP</strong> from 4 × 16 for the bars, 25 × 2 for the glass and 4 × 118 for the final recipes. The chain takes ≈ 196.08 seconds, or <strong>10,759 XP/h</strong>. Sand costs 125 GP and the finished lanterns sell for 280 GP.</p>
+      <p>Effective XP/h is 3,600 × Smithing XP ÷ total seconds. The table uses long-run batch rates. The route tables round to whole batches and carry the excess XP and material forward.</p>
+      <div class="table-wrap table-wrap--wide" role="region" aria-label="Full-chain Smithing options" tabindex="0"><table>
+        <thead><tr><th scope="col">Complete chain</th><th scope="col" class="num">Unlock</th><th scope="col" class="num">Seconds / batch</th><th scope="col" class="num">XP / batch</th><th scope="col" class="num">Effective XP/h</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Steel Bar</th><td class="num">25</td><td class="num">10.79</td><td class="num">7</td><td class="num">2,334</td></tr>
+          <tr><th scope="row">Steel Dagger</th><td class="num">25</td><td class="num">16.79</td><td class="num">30</td><td class="num">6,431</td></tr>
+          <tr><th scope="row">Steel Platebody</th><td class="num">35</td><td class="num">67.97</td><td class="num">135</td><td class="num">7,150</td></tr>
+          <tr><th scope="row">Mithril Dagger</th><td class="num">35</td><td class="num">24.55</td><td class="num">49</td><td class="num">7,184</td></tr>
+          <tr><th scope="row">Adamant Dagger</th><td class="num">45</td><td class="num">34.89</td><td class="num">79</td><td class="num">8,150</td></tr>
+          <tr><th scope="row">Rune Dagger</th><td class="num">55</td><td class="num">46.05</td><td class="num">124</td><td class="num">9,694</td></tr>
+          <tr><th scope="row">Steel Lantern</th><td class="num">28</td><td class="num">34.92</td><td class="num">77.5</td><td class="num">7,990</td></tr>
+          <tr><th scope="row">Mithril Lantern</th><td class="num">38</td><td class="num">40.68</td><td class="num">105.5</td><td class="num">9,337</td></tr>
+          <tr><th scope="row">Adamant Lantern</th><td class="num">48</td><td class="num">49.02</td><td class="num">146.5</td><td class="num">10,759</td></tr>
+          <tr><th scope="row">Rune Lantern</th><td class="num">58</td><td class="num">58.17</td><td class="num">205.5</td><td class="num">12,718</td></tr>
+        </tbody>
+      </table></div>
+      <p>These are calculated active times. The model leaves out action switching and shop interaction time, random bonus drops, and time spent training auxiliary skills. It compares repeatable production from mined ore and shop sand. Existing stock, combat drops, guild effects, gear and faster resource collection can change the preferred route.</p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <p>Checked on December 3, 2026. Base inputs come from the installed Melvor Idle 2 Windows Steam Early Access package <code>Data/Packages/MelvorBase.json</code> and the action and XP logic in <code>GamesByMalcs.Melvor2.dll</code>, v0.11.8-alpha, public build 27079290.</p>
+      <ul>
+        <li>Release and relevant changes, including the new Blessed Core recipes. <a href="https://news.melvoridle.com/game-update-v0-11-8-alpha/">Official v0.11.8-alpha patch notes</a>.</li>
+        <li>Public Windows Early Access build 27079290, matching the installed Steam manifest. <a href="https://steamdb.info/app/3218350/depots/#branches">SteamDB public branch</a>.</li>
+        <li>Smithing recipe lookup. Build is unspecified. Recipe values were checked against the installed package. <a href="https://melvor2.wiki/w/Smithing/">Melvor Idle 2 Smithing data index</a>.</li>
+        <li>Mining recipe lookup. Build is unspecified. The model uses the installed game’s prospecting logic. <a href="https://melvor2.wiki/w/Mining/">Melvor Idle 2 Mining data index</a>.</li>
+        <li>Early Access build 26886380. The level 60 threshold agrees with the installed build’s XP code. <a href="https://melvor2.com/xp-table/">Melvor2 XP table</a>.</li>
+      </ul>
+    </section>
+  </article>
+</main>
+</body>
+</html>
