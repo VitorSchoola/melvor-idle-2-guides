@@ -281,6 +281,45 @@ code { overflow-wrap: anywhere; }
 .progression-act h4 + ul { margin-block-start: 0.3rem; }
 .progression-rate-table td.num small { display: block; }
 
+/* General progression: focus on one actionable step at a time. */
+.progression-enhanced .guide-sidebar a[aria-current] {
+  color: var(--pine);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.progression-viewer {
+  margin-block: 1.25rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+.progression-viewer label { display: grid; gap: 0.35rem; font-size: 0.875rem; font-weight: 700; }
+.progression-viewer select {
+  width: 100%; min-height: 2.75rem; padding: 0.55rem 0.75rem;
+  color: var(--ink); background: white; border: 1px solid var(--control);
+  border-radius: 0.25rem; font: inherit;
+}
+.progression-step { min-height: 12rem; padding-block: 1.5rem 1rem; }
+.progression-step :is(h3, h4, h5) {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 0.75rem;
+  margin: 0 0 0.8rem; font: 500 1.8rem/1.15 var(--display);
+}
+.progression-step .level-range { color: var(--link); font: 700 1rem/1.3 system-ui, sans-serif; }
+.progression-step p { max-width: 65ch; margin-block: 0.75rem; }
+.progression-step p + p { border-block-start: 1px solid var(--line); padding-block-start: 0.75rem; }
+.progression-step p + p > strong:first-child { display: block; color: var(--link); font-size: 0.875rem; }
+.progression-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border-block-start: 1px solid var(--line); padding-block-start: 1rem; }
+.progression-controls span { color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
+.progression-controls button {
+  min-height: 2.75rem; padding: 0.5rem 0.8rem; border: 1px solid var(--pine);
+  border-radius: 0.25rem; background: var(--pine); color: var(--cover-text);
+  font: 650 0.875rem/1.2 system-ui, sans-serif; cursor: pointer;
+}
+.progression-controls button:hover:not(:disabled) { background: var(--link); }
+.progression-controls button:disabled { background: transparent; border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+.progression-full { margin-block: 1.25rem; }
+.progression-full > summary { color: var(--link); cursor: pointer; font-weight: 700; }
+
 .table-wrap {
   position: relative;
   max-width: 100%;
@@ -392,6 +431,8 @@ output:not(:empty) { margin-block-start: 0.8rem; }
 }
 
 @media print {
+  .progression-viewer { display: none; }
+  .progression-full > summary { display: none; }
   :root {
     --paper: #fff;
     --field: #fff;

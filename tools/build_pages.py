@@ -17,6 +17,7 @@ GUIDE_ASSETS = (
     "assets/forest-trail.jpg",
     "assets/guide.css",
     "assets/guide.js",
+    "assets/progression.js",
 )
 LINK = re.compile(r'''(?P<prefix>\bhref\s*=\s*(?P<quote>["']))(?P<url>.*?)(?P=quote)''', re.IGNORECASE)
 
