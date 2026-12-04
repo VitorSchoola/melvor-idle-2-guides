@@ -519,11 +519,10 @@ def parse_save(path):
     header = read_header(r)
     r.version = header["version"]
     if r.version not in SUPPORTED_VERSIONS:
-        raise ValueError(f"unsupported save version {r.version}; expected 31, 32, or 33")
+        expected = ", ".join(str(v) for v in SUPPORTED_VERSIONS[:-1]) + f", or {SUPPORTED_VERSIONS[-1]}"
+        raise ValueError(f"unsupported save version {r.version}; expected {expected}")
     entities = read_entities(r)
     warnings = []
-    if header["version"] not in SUPPORTED_VERSIONS:
-        warnings.append(f"save version {header['version']} != {SUPPORTED_VERSION}; layouts may have changed")
 
     state = {"save_file": path.name,"header": header, "skills": {}, "toolbelts": {}, "mastery_tasks": {},
              "value_statistics": {}, "item_statistics": {}, "object_statistics": {}}

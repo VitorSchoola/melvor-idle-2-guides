@@ -11,4 +11,4 @@ License: MIT, preserved in `LICENSE`.
 - Propagate the version to region readers and validate region boundaries.
 - Ignore equipment slots occupied by another slot (two-handed weapons) and items without quantity, preventing duplicate bonuses.
 
-The v32 format and Bonfire, RareEvents, and EquipmentSetBonus rules were checked by locally inspecting `GamesByMalcs.Melvor2.dll`, Steam build 26886380. Save v33 compatibility (`total_level == header_total_level` and exact bank tab boundary) was verified against a live v33 save. No proprietary game files are distributed in this project.
+The v32 format and Bonfire, RareEvents, and EquipmentSetBonus rules were checked by locally inspecting `GamesByMalcs.Melvor2.dll`, Steam build 26886380. Save v33 compatibility (`total_level == header_total_level` and the end of the bank tab data, where the bank settings begin) was verified against a live v33 save from Steam build 27079290. No proprietary game files are distributed in this project.
