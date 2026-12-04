@@ -44,6 +44,30 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(d.d_bank(reader)[0]["label"], "Items")
         self.assertEqual(reader.left, 0)
 
+    def test_bank_v33_tab_icon_does_not_desync_next_tab(self):
+        def tab(label, icon):
+            return struct.pack("<iii??i", 20, 1, 100, True, False, 0) + string(label) + struct.pack("<i?", 0, bool(icon)) + (string(icon) if icon else b"")
+        blob = struct.pack("<ii", 0, 2) + tab("Materials", "MelvorBase:OakLog") + tab("Other", None)
+        reader = d.Reader(blob, version=33)
+        tabs = d.d_bank(reader)
+        self.assertEqual([t["label"] for t in tabs], ["Materials", "Other"])
+        self.assertEqual(tabs[0]["icon"], "MelvorBase:OakLog")
+        self.assertEqual(reader.left, 0)
+
+    def test_supported_save_versions_accept_31_to_33_and_reject_34(self):
+        self.assertEqual(d.SUPPORTED_VERSIONS, (31, 32, 33))
+        header = (
+            struct.pack("<i", 34) + (b"\x01" * 16) + string("Foxyez") + string("Test")
+            + struct.pack("<q", 0) + string("Mining") + string("icon1")
+            + string("Silver Ore") + string("icon2") + struct.pack("<iqq?", 766, 0, 0, False)
+        )
+        compressed = d.brotli.compress(header)
+        with __import__("tempfile").TemporaryDirectory() as tmp:
+            save_path = Path(tmp) / "v34.sav"
+            save_path.write_bytes(compressed)
+            with self.assertRaisesRegex(ValueError, "unsupported save version 34"):
+                d.parse_save(save_path)
+
     def test_invalid_regions_fail(self):
         for count in (-1, 100):
             with self.assertRaises((ValueError, EOFError)):
